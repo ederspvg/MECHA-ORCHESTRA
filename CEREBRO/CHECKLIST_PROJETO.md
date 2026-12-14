@@ -103,8 +103,8 @@
 - [x] 6.3.7 API/manifesto/MCP: `tts_engine`/`voice_model` opcionais no item `voice`/`song` (validados, default Edge), tool `mecha_generate_voice`, web (`GenerateRequest`/personagens) e exemplo do manifesto; testes mockados (sem download) + reais (modelos presentes) em `tests/test_tts_engines.py`
 
 ### Sprint 6.4 — Audacity (independente)
-- [ ] 6.4.1 Gerador de macros `.ny` (galeria, K7, rádio) com escape de parâmetros → snapshot tests
-- [ ] 6.4.2 `mod-script-pipe` opcional: detector com aviso estruturado `{available:false}` — nunca bloqueia pipeline → teste com pipe ausente
+- [x] 6.4.1 Gerador `audacity_bridge.build_nyquist_plugin` (presets `radio_lofi`, `cave_echo`, `tape_k7`, `entity_spectral`; parâmetros numéricos validados/clampados, header Nyquist v4) → snapshot tests; `write_macros`/CLI `--export-audacity-macros` (4 `.ny` reais em `output/audacity_macros/`); execução no Audacity é teste final do Mestre (app ausente nesta máquina)
+- [x] 6.4.2 `mod-script-pipe` opcional: detector não-bloqueante (`WaitNamedPipe` timeout 0, nunca abre escrita) com relatório `{available,pipe,checked,reason}` + CLI `--audacity-pipe-check` — nesta máquina `available:false` limpo, pipeline segue headless
 
 ### Sprint 6.5 — 1º caso real: `presets/uuh_tapera.manifest.json` (depende dos assets necessários de 6.1–6.3)
 - [ ] 6.5.1 Inventário aprovado pelo Mestre: trilhas/falas/SFX (id, duração, loop, bpm/key, clima, personagens/mapping de vozes, loudness, path Godot)

@@ -9,6 +9,7 @@ import argparse
 import json
 import uuid
 
+from audacity_bridge import detect_mod_script_pipe, write_macros
 from mcps.mecha_audio import (
     WORK_ROOT,
     MechaError,
@@ -40,6 +41,10 @@ def main(argv=None) -> int:
     parser.add_argument("--top-k", dest="top_k", type=int, default=5, help="Top-K da busca RAG")
     parser.add_argument("--compose-from-references", dest="compose_prompt", default="",
                         help="Planeja manifesto inédito via RAG+Ollama/fallback e imprime o draft")
+    parser.add_argument("--export-audacity-macros", dest="audacity_dir", default="",
+                        help="Exporta macros Nyquist (.ny) do Audacity p/ o diretório")
+    parser.add_argument("--audacity-pipe-check", action="store_true",
+                        help="Verifica (sem conectar) o mod-script-pipe do Audacity")
     args = parser.parse_args(argv)
 
     try:
@@ -70,6 +75,18 @@ def main(argv=None) -> int:
             draft = compose_from_references(prompt=args.compose_prompt, top_k=args.top_k)
             _ndjson({"kind": "compose_draft", **draft})
             print(json.dumps(draft, ensure_ascii=False), flush=True)
+            return 0
+
+        if args.audacity_dir:
+            written = [str(p) for p in write_macros(args.audacity_dir)]
+            _ndjson({"kind": "audacity_macros", "files": written})
+            print(json.dumps({"status": "ok", "files": written}, ensure_ascii=False), flush=True)
+            return 0
+
+        if args.audacity_pipe_check:
+            info = detect_mod_script_pipe()
+            _ndjson({"kind": "audacity_pipe", **info})
+            print(json.dumps({"status": "ok", **info}, ensure_ascii=False), flush=True)
             return 0
 
         if args.selftest:
