@@ -300,6 +300,8 @@ def character_voice_config(character_id: str, pitch_offset: str = "+0Hz", rate_o
         "pitch_offset": format_hz(parse_hz_offset(char.get("pitch_offset", "+0Hz")) + parse_hz_offset(pitch_offset)),
         "rate_offset": format_rate(parse_rate_offset(char.get("rate_offset", "+0%")) + parse_rate_offset(rate_offset)),
         "effect": str(char.get("voice_effect", "") or effect or ""),
+        "tts_engine": str(char.get("tts_engine", "edge") or "edge"),
+        "voice_model": str(char.get("voice_model") or char.get("piper_voice") or char.get("kokoro_voice") or ""),
     }
 
 
@@ -630,6 +632,8 @@ def _gen_voice_like(item: dict[str, Any], work_dir: Path, progress: Callable, ca
             text=chunk, output_wav=cw, voice=cfg["voice"],
             pitch_offset=cfg["pitch_offset"], rate_offset=cfg["rate_offset"],
             effect=cfg["effect"] or None,
+            engine=str(item.get("tts_engine") or cfg.get("tts_engine") or "edge"),
+            voice_model=str(item.get("voice_model") or cfg.get("voice_model") or ""),
         )
         if not res.get("ok"):
             raise _err("GENERATION_FAILED", f"TTS falhou no trecho {i + 1}/{len(chunks)}")
@@ -754,6 +758,8 @@ def _gen_song_like(item: dict[str, Any], work_dir: Path, progress: Callable, can
             text=sec_text, output_wav=cw, voice=cfg["voice"],
             pitch_offset=cfg["pitch_offset"], rate_offset=cfg["rate_offset"],
             effect=cfg["effect"] or None,
+            engine=str(item.get("tts_engine") or cfg.get("tts_engine") or "edge"),
+            voice_model=str(item.get("voice_model") or cfg.get("voice_model") or ""),
         )
         if not res.get("ok"):
             raise _err("GENERATION_FAILED", f"TTS falhou na seção {sec.get('type')}")
@@ -975,6 +981,8 @@ def _resolve_item(raw: dict[str, Any], defaults: dict[str, Any], out_root: Path)
                 "character_id": ch.get("id"),
                 "voice_profile": ch.get("voice_profile"),
                 "voice_effect": ch.get("voice_effect", ""),
+                "tts_engine": tts_engine,
+                "voice_model": raw.get("voice_model", ""),
                 "pitch_offset": ch.get("pitch_offset", "+0Hz"),
                 "rate_offset": ch.get("rate_offset", "+0%"),
             }
@@ -1003,6 +1011,7 @@ def _resolve_item(raw: dict[str, Any], defaults: dict[str, Any], out_root: Path)
         "render_engine": render_engine,
         "soundfont": raw.get("soundfont", ""),
         "tts_engine": tts_engine,
+        "voice_model": raw.get("voice_model", ""),
         "duration_s": duration,
         "loop": bool(loop_val),
         "seed": seed_val,
@@ -1689,6 +1698,8 @@ def mecha_generate_voice(
     voice_effect: str = "",
     pitch_offset: str = "+0Hz",
     rate_offset: str = "+0%",
+    tts_engine: str = "edge",
+    voice_model: str = "",
     seed: int | None = None,
     wait: bool = True,
     timeout_s: float = 600,
@@ -1702,6 +1713,7 @@ def mecha_generate_voice(
         "type": "voice", "out": out, "text": text, "character_id": character_id,
         "emotion": emotion, "voice_effect": voice_effect,
         "pitch_offset": pitch_offset, "rate_offset": rate_offset,
+        "tts_engine": tts_engine, "voice_model": voice_model,
         "seed": seed, "force": force,
     }
     try:

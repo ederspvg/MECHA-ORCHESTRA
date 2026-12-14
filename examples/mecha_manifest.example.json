@@ -16,7 +16,8 @@
       "duration_s": 20,
       "loop": true,
       "stems": ["pad", "pulse", "motif"],
-      "seed": 42
+      "seed": 42,
+      "render_engine": "hybrid"
     },
     {
       "id": "sfx_heartbeat",
@@ -41,7 +42,8 @@
       "out": "voice/fala_clara_01.ogg",
       "character_id": "clara",
       "text": "Tem alguém aí? Eu ouvi um barulho estranho atrás da serra.",
-      "emotion": "assustada"
+      "emotion": "assustada",
+      "tts_engine": "piper"
     },
     {
       "id": "tema_cantado",

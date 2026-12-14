@@ -2,8 +2,11 @@ import asyncio
 import re
 import shutil
 import subprocess
+import wave
 from pathlib import Path
 from typing import Any
+
+import numpy as np
 
 # ---------------------------------------------------------------------------
 # Perfis de voz neurais (pt-BR via edge-tts)
@@ -54,7 +57,18 @@ VOICE_EFFECTS: dict[str, dict[str, Any]] = {
     "robot":   {"label": "Robô futurista",            "filter": "flanger=delay=2:depth=1:regen=0.1:width=50:speed=2,highpass=f=180,aecho=0.8:0.7:40:0.15"},
     "monster": {"label": "Monstro grave",             "filter": "asetrate=33075,aresample=44100,atempo=1.333,aecho=0.8:0.8:90:0.25,lowpass=f=2200"},
     "fina":    {"label": "Fina / esquilo",            "filter": "asetrate=55125,aresample=44100,atempo=0.8"},
+    # Épico 6.3: rádio com cama de estática (processamento dedicado) e entidade (pitch+modulação+eco)
+    "radio_static": {"label": "Rádio com estática",   "filter": ""},
+    "entity_mod":   {"label": "Entidade espectral",   "filter": "asetrate=33075,aresample=44100,atempo=1.333,flanger=delay=2:depth=1:regen=0.3:width=50:speed=0.7,aecho=0.8:0.85:80:0.3,lowpass=f=2600"},
 }
+
+# Motores neurais locais (Épico 6.3): modelos em models/tts/ (gitignored).
+TTS_MODELS_DIR = Path(__file__).resolve().parent / "models" / "tts"
+_PIPER_DEFAULT_BY_LANG = {"pt": "pt_BR-cadu-medium", "en": "en_US-joe-medium", "fr": "fr_FR-siwis-medium"}
+_KOKORO_DEFAULT_BY_LANG = {"pt": "pf_dora", "en": "af_heart", "fr": "ff_siwis"}
+_KOKORO_LANG_CODE = {"pt": "pt-br", "en": "en-us", "fr": "fr-fr"}
+_PIPER_VOICE_CACHE: dict[str, Any] = {}
+_KOKORO_CACHE: dict[str, Any] = {}
 
 
 def list_voice_profiles() -> list[dict[str, Any]]:
@@ -130,9 +144,40 @@ def np_clip(value: float, lo: float, hi: float) -> float:
     return max(lo, min(hi, float(value)))
 
 
+def _apply_radio_static(wav_path: Path) -> bool:
+    """Voz bandpass + cama de estática (anoisesrc) mixada na duração da fala."""
+    ffmpeg_exe = shutil.which("ffmpeg")
+    if not ffmpeg_exe or not wav_path.exists():
+        return False
+    filtered_tmp = wav_path.with_suffix(".static.wav")
+    cmd = [
+        ffmpeg_exe, "-y", "-hide_banner", "-loglevel", "error",
+        "-i", str(wav_path), "-f", "lavfi", "-i", "anoisesrc=color=white:sample_rate=44100",
+        "-filter_complex",
+        "[0:a]highpass=f=350,lowpass=f=3400[voice];"
+        "[1:a]highpass=f=1200,lowpass=f=6000,volume=0.05[noise];"
+        "[voice][noise]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[out]",
+        "-map", "[out]", "-ar", "44100", "-ac", "1", str(filtered_tmp),
+    ]
+    try:
+        res = subprocess.run(cmd, capture_output=True, timeout=60)
+        if res.returncode == 0 and filtered_tmp.exists() and filtered_tmp.stat().st_size > 100:
+            wav_path.unlink()
+            filtered_tmp.rename(wav_path)
+            return True
+        print(f"[RADIO_STATIC] erro: {res.stderr.decode(errors='replace')[-300:]}")
+    except Exception as e:
+        print(f"[RADIO_STATIC] exceção: {e}")
+    if filtered_tmp.exists():
+        filtered_tmp.unlink(missing_ok=True)
+    return False
+
+
 def _apply_voice_effect(wav_path: Path, effect: str) -> bool:
     if not effect or effect == "clean":
         return True
+    if effect == "radio_static":
+        return _apply_radio_static(wav_path)
     chain = VOICE_EFFECTS.get(effect, {}).get("filter", "")
     if not chain:
         return True
@@ -230,6 +275,127 @@ def _try_pyttsx3(text: str, out_path: Path, resolved: dict[str, Any]) -> str | N
         return None
 
 
+def _lang_prefix(edge_voice: str) -> str:
+    return (edge_voice or "pt").split("-")[0].lower()[:2]
+
+
+def _piper_model_path(voice_model: str, edge_voice: str) -> Path:
+    name = (voice_model or "").strip()
+    if name and Path(name).exists():
+        return Path(name)
+    stem = name or _PIPER_DEFAULT_BY_LANG.get(_lang_prefix(edge_voice), "pt_BR-cadu-medium")
+    stem = stem[:-5] if stem.endswith(".onnx") else stem
+    return TTS_MODELS_DIR / f"{stem}.onnx"
+
+
+def _normalize_peak_wav(path: Path, target_dbfs: float = -1.0) -> None:
+    """Normaliza o pico do WAV direto (Piper/Kokoro) p/ <= target (export ainda loudnorm)."""
+    try:
+        from scipy.io import wavfile
+
+        sr, data = wavfile.read(str(path))
+        samples = data.astype(float)
+        peak = float(abs(samples).max()) if samples.size else 0.0
+        if peak <= 0:
+            return
+        ceiling = 10 ** (target_dbfs / 20.0)
+        full = 32767.0 if data.dtype == np.int16 else 1.0
+        gain = (ceiling * full) / peak
+        if gain < 1.0:
+            scaled = np.clip(samples * gain, -full, full)
+            wavfile.write(str(path), sr, scaled.astype(data.dtype))
+    except Exception as e:
+        print(f"[TTS NORMALIZE] {e}")
+
+
+def _convert_wav_44100(path: Path) -> None:
+    """Reamostra o WAV direto p/ 44,1 kHz mono (cadeia do MECHA) via FFmpeg."""
+    ffmpeg_exe = shutil.which("ffmpeg")
+    if not ffmpeg_exe or not path.exists():
+        return
+    tmp = path.with_suffix(".44100.wav")
+    cmd = [ffmpeg_exe, "-y", "-hide_banner", "-loglevel", "error", "-i", str(path),
+           "-ar", "44100", "-ac", "1", str(tmp)]
+    try:
+        res = subprocess.run(cmd, capture_output=True, timeout=60)
+        if res.returncode == 0 and tmp.exists() and tmp.stat().st_size > 100:
+            path.unlink()
+            tmp.rename(path)
+        elif tmp.exists():
+            tmp.unlink(missing_ok=True)
+    except Exception:
+        if tmp.exists():
+            tmp.unlink(missing_ok=True)
+
+
+def _try_piper_speech(text: str, out_path: Path, resolved: dict[str, Any],
+                      voice_model: str = "") -> tuple[str | None, str | None]:
+    """Síntese Piper offline; retorna (voz, None) ou (None, aviso)."""
+    model_path = _piper_model_path(voice_model, resolved.get("edge_voice", ""))
+    if not model_path.exists():
+        return None, f"modelo Piper ausente: {model_path} (rode fetch_piper_voices.py {model_path.stem})"
+    try:
+        from piper_tts import PiperVoice, SynthesisConfig
+
+        cache_key = str(model_path)
+        voice = _PIPER_VOICE_CACHE.get(cache_key)
+        if voice is None:
+            voice = PiperVoice.load(str(model_path))
+            _PIPER_VOICE_CACHE[cache_key] = voice
+        rate_pct = int(resolved.get("rate_pct", 0) or 0)
+        cfg = SynthesisConfig(length_scale=max(0.5, min(2.0, 1.0 / max(0.5, 1.0 + rate_pct / 100.0))))
+        with wave.open(str(out_path), "wb") as wf:
+            voice.synthesize_wav(text, wf, cfg)
+        if out_path.exists() and out_path.stat().st_size > 100:
+            return model_path.stem, None
+        return None, "Piper não produziu áudio"
+    except Exception as e:
+        return None, f"falha Piper: {str(e)[:300]}"
+
+
+def _try_kokoro_speech(text: str, out_path: Path, resolved: dict[str, Any],
+                       voice_model: str = "") -> tuple[str | None, str | None]:
+    """Síntese Kokoro-82M (fonemas via espeak/misaki; pt-BR verificado no spike)."""
+    model_path = TTS_MODELS_DIR / "kokoro-v1.0.onnx"
+    voices_path = TTS_MODELS_DIR / "voices-v1.0.bin"
+    if not model_path.exists() or not voices_path.exists():
+        return None, "modelos Kokoro ausentes em models/tts (rode fetch_kokoro_assets.py)"
+    try:
+        from kokoro_onnx import Kokoro
+
+        lang = _lang_prefix(resolved.get("edge_voice", ""))
+        voice_name = (voice_model or "").strip() or _KOKORO_DEFAULT_BY_LANG.get(lang, "pf_dora")
+        kokoro = _KOKORO_CACHE.get("engine")
+        if kokoro is None:
+            kokoro = Kokoro(str(model_path), str(voices_path))
+            _KOKORO_CACHE["engine"] = kokoro
+        speed = max(0.5, min(1.5, 1.0 + int(resolved.get("rate_pct", 0) or 0) / 100.0))
+        samples = sr = None
+        try:
+            from misaki.espeak import EspeakG2P
+
+            g2p = _KOKORO_CACHE.get(f"g2p:{lang}")
+            if g2p is None:
+                g2p = EspeakG2P(language=_KOKORO_LANG_CODE.get(lang, "pt-br"))
+                _KOKORO_CACHE[f"g2p:{lang}"] = g2p
+            phonemes, _ = g2p(text)
+            try:
+                samples, sr = kokoro.create(phonemes, voice_name, is_phonemes=True, speed=speed)
+            except TypeError:
+                samples, sr = kokoro.create(phonemes, voice_name, is_phonemes=True)
+        except Exception:
+            samples, sr = kokoro.create(text, voice_name, speed=speed,
+                                        lang=_KOKORO_LANG_CODE.get(lang, "pt-br"))
+        from scipy.io import wavfile
+
+        wavfile.write(str(out_path), int(sr), (np.clip(samples, -1, 1) * 32767).astype(np.int16))
+        if out_path.exists() and out_path.stat().st_size > 100:
+            return voice_name, None
+        return None, "Kokoro não produziu áudio"
+    except Exception as e:
+        return None, f"falha Kokoro: {str(e)[:300]}"
+
+
 def generate_neural_speech(
     text: str,
     output_wav: str,
@@ -238,9 +404,13 @@ def generate_neural_speech(
     rate_offset: str = "+0%",
     radio_filter: bool = False,
     effect: str | None = None,
+    engine: str = "edge",
+    voice_model: str = "",
 ) -> dict[str, Any]:
     """
-    Gera fala neural pt-BR via edge-tts resolvendo perfil de voz + efeito.
+    Gera fala neural resolvendo perfil de voz + efeito. `engine` (Épico 6.3):
+    "edge" (default histórico), "piper" ou "kokoro" (offline; falha cai p/ Edge
+    com fallback_warning explícito). `voice_model` = nome da voz do motor local.
     - voice: profile id ('fem_grossa', 'monstro'...) ou nome cru 'pt-BR-...Neural'
     - effect: ''/None = padrão do perfil; 'radio' etc. força um efeito
     - radio_filter=True (legado): força efeito 'radio' se nenhum efeito explícito
@@ -272,19 +442,41 @@ def generate_neural_speech(
 
     import time as _time
 
-    for av in attempts:
-        if temp_mp3.exists():
-            temp_mp3.unlink(missing_ok=True)
-        try:
-            _run_edge_voice(av, text, resolved["pitch"], resolved["rate"], temp_mp3)
-        except Exception as e:
-            print(f"[EDGE-TTS] voz={av} falhou: {str(e)[:220]} — tentando próxima do mesmo gênero")
-            _time.sleep(0.6)
-            continue
-        if temp_mp3.exists() and temp_mp3.stat().st_size > 100:
-            engine_used = "edge-tts"
-            actual_voice = av
-            break
+    engine_norm = (engine or "edge").strip().lower()
+    if engine_norm not in ("edge", "piper", "kokoro"):
+        fallback_warning = f"tts_engine '{engine}' inválido; usando edge."
+        engine_norm = "edge"
+    if engine_norm == "piper":
+        voz_real, aviso = _try_piper_speech(text, out_path, resolved, voice_model)
+        if voz_real:
+            engine_used, actual_voice, produced_direct_wav = "piper", voz_real, True
+            _normalize_peak_wav(out_path)
+            _convert_wav_44100(out_path)
+        else:
+            fallback_warning = f"Piper indisponível ({aviso}); tentando Edge."
+    elif engine_norm == "kokoro":
+        voz_real, aviso = _try_kokoro_speech(text, out_path, resolved, voice_model)
+        if voz_real:
+            engine_used, actual_voice, produced_direct_wav = "kokoro", voz_real, True
+            _normalize_peak_wav(out_path)
+            _convert_wav_44100(out_path)
+        else:
+            fallback_warning = f"Kokoro indisponível ({aviso}); tentando Edge."
+
+    if engine_used is None:
+        for av in attempts:
+            if temp_mp3.exists():
+                temp_mp3.unlink(missing_ok=True)
+            try:
+                _run_edge_voice(av, text, resolved["pitch"], resolved["rate"], temp_mp3)
+            except Exception as e:
+                print(f"[EDGE-TTS] voz={av} falhou: {str(e)[:220]} — tentando próxima do mesmo gênero")
+                _time.sleep(0.6)
+                continue
+            if temp_mp3.exists() and temp_mp3.stat().st_size > 100:
+                engine_used = "edge-tts"
+                actual_voice = av
+                break
 
     if engine_used is None:
         # Fallback offline respeitando o gênero
@@ -339,6 +531,7 @@ def generate_neural_speech(
         "path": str(out_path),
         **resolved,
         "engine": engine_used,
+        "requested_engine": engine_norm,
         "actual_voice": actual_voice,
         "fallback_warning": fallback_warning,
     }

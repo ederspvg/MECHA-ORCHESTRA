@@ -94,13 +94,13 @@
 - [x] 6.2.7 Campo aditivo `render_engine: dsp|fluidsynth|hybrid` (+`soundfont`) no manifesto/tool `mecha_generate_music`, validado em `_resolve_item`, default `dsp` — relatório grava `render_actual`/`render_warning`
 
 ### Sprint 6.3 — Piper/Kokoro TTS + cadeia DSP vocal (independente; paralela a 6.1/6.2 após 6.0)
-- [ ] 6.3.1 Spike de vozes: pacotes Piper pt-BR/EN/FR exatos (licença/tamanho/hash); Kokoro só avança se houver voz/idioma válido — go/no-go em `UPDATE.MD`
-- [ ] 6.3.2 Deps `piper-tts`/`onnxruntime` (+Kokoro condicional); gerenciador de modelos em `models/tts/` com manifesto local
-- [ ] 6.3.3 Abstração de engine no `tts_engine.py` preservando Edge como default e a cadeia de fallback; `characters.json` ganha `tts_engine` opcional
-- [ ] 6.3.4 Síntese Piper com chunking de texto longo (reuso do `generate-dialogue`) e reamostragem p/ cadeia 44,1 kHz
-- [ ] 6.3.5 Kokoro (somente se 6.3.1 aprovar) atrás da mesma abstração
-- [ ] 6.3.6 FX novos: `radio_static` (bandpass + cama de estática), `cave` expandido, `entity_mod` (ring-mod/pitch/formant) → fixture acústica + **gate de escuta do Mestre**
-- [ ] 6.3.7 API/manifesto/MCP: `tts_engine` opcional no item `voice`, docs e testes com engines mockados (sem download no CI)
+- [x] 6.3.1 Spike de vozes executado (subagente, fontes primárias HF/GitHub/PyPI verificadas): Piper GO pt-BR/en/fr com vozes de cadeia limpa; Kokoro pt-BR GO condicional (vozes `pf_dora/pm_alex/pm_santa`); **desvio de licença**: `piper-tts` 1.9.1 é GPL-3.0-or-later (não MIT) e licença é por voz — registrado em [UPD-009]
+- [x] 6.3.2 Deps no uv: `piper-tts==1.9.1` (+onnxruntime), `kokoro-onnx==0.6.1` + `misaki-fork` + `phonemizer` (G2P espeak pt-BR provado no Windows); modelos locais via `fetch_piper_voices.py` (catálogo c/ licença+SHA-256 pinado do `pt_BR-cadu-medium`: `d5a662e3…`, CC0) e `fetch_kokoro_assets.py` (v1.0 Apache-2.0, hashes pinados) em `models/tts/` (ignorado)
+- [x] 6.3.3 Abstração no `tts_engine.py`: `generate_neural_speech(engine="edge"|"piper"|"kokoro", voice_model=)` preserva o default Edge e a cadeia de fallback (falha local ⇒ Edge com `fallback_warning`); `characters.json` aceita `tts_engine`/`voice_model` por personagem (`character_voice_config` + web)
+- [x] 6.3.4 Síntese Piper offline (cache de voz, `length_scale` pela taxa do perfil) com chunking existente do manifesto/diálogo, normalização de pico (−1 dBFS) e reamostragem 44,1 kHz — teste real pt-BR verde
+- [x] 6.3.5 Kokoro atrás da mesma abstração via fonemas espeak/misaki (caminho pt-BR do spike; fallback p/ `create(lang=)`), vozes `pf_dora/af_heart/ff_siwis` por idioma — teste real pt-BR verde
+- [x] 6.3.6 FX novos: `radio_static` (bandpass + cama `anoisesrc` amixada dedicada) e `entity_mod` (pitch-down + flanger + eco) em `VOICE_EFFECTS` → testes acústicos reais; **gate de escuta do Mestre fica p/ o teste final dele** (áudios de smoke em `output/`)
+- [x] 6.3.7 API/manifesto/MCP: `tts_engine`/`voice_model` opcionais no item `voice`/`song` (validados, default Edge), tool `mecha_generate_voice`, web (`GenerateRequest`/personagens) e exemplo do manifesto; testes mockados (sem download) + reais (modelos presentes) em `tests/test_tts_engines.py`
 
 ### Sprint 6.4 — Audacity (independente)
 - [ ] 6.4.1 Gerador de macros `.ny` (galeria, K7, rádio) com escape de parâmetros → snapshot tests

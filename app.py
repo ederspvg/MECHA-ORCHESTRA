@@ -104,6 +104,8 @@ def resolve_character_voice(
             "rate_offset": rate_offset or "+0%",
             "effect": voice_effect or "",
             "character": "",
+            "tts_engine": "edge",
+            "voice_model": "",
         }
     pitch = parse_hz_offset(char.get("pitch_offset", "+0Hz")) + parse_hz_offset(pitch_offset)
     rate = parse_rate_offset(char.get("rate_offset", "+0%")) + parse_rate_offset(rate_offset)
@@ -113,6 +115,8 @@ def resolve_character_voice(
         "rate_offset": format_rate(rate),
         "effect": str(char.get("voice_effect", "") or voice_effect or ""),
         "character": str(char.get("name", character)),
+        "tts_engine": str(char.get("tts_engine", "edge") or "edge"),
+        "voice_model": str(char.get("voice_model") or char.get("piper_voice") or char.get("kokoro_voice") or ""),
     }
 
 
@@ -150,6 +154,8 @@ class GenerateRequest(BaseModel):
     rate_offset: str = "+0%"
     radio_filter: bool = False
     character: str = ""                # nome do personagem (tem prioridade sobre o perfil)
+    tts_engine: str = "edge"           # edge | piper | kokoro (Épico 6.3)
+    voice_model: str = ""              # voz do motor local (ex.: pt_BR-cadu-medium, pf_dora)
     # Música cantada (vazio = somente instrumental)
     lyrics: str = ""
 
@@ -170,6 +176,8 @@ class CharacterRequest(BaseModel):
     name: str
     voice_profile: str = "masc_normal"
     voice_effect: str = ""
+    tts_engine: str = "edge"
+    voice_model: str = ""
     pitch_offset: str = "+0Hz"
     rate_offset: str = "+0%"
     description: str = ""
@@ -307,6 +315,10 @@ def api_save_character(req: CharacterRequest):
         "rate_offset": req.rate_offset or "+0%",
         "description": req.description or "",
     }
+    if req.tts_engine and req.tts_engine != "edge":
+        entry["tts_engine"] = req.tts_engine
+    if req.voice_model:
+        entry["voice_model"] = req.voice_model
     chars = load_characters()
     replaced = False
     for i, c in enumerate(chars):
@@ -369,6 +381,8 @@ def api_generate(req: GenerateRequest):
             rate_offset=voice_cfg["rate_offset"],
             radio_filter=req.radio_filter,
             effect=voice_cfg["effect"] or None,
+            engine=getattr(req, "tts_engine", "edge") or voice_cfg.get("tts_engine", "edge"),
+            voice_model=getattr(req, "voice_model", "") or voice_cfg.get("voice_model", ""),
         )
         if not res_tts.get("ok"):
             return JSONResponse(status_code=400, content={"status": "error", "message": "Falha ao sintetizar voz neural."})
@@ -455,6 +469,8 @@ def api_generate(req: GenerateRequest):
                             rate_offset=voice_cfg["rate_offset"],
                             radio_filter=False,
                             effect=voice_cfg["effect"] or None,
+                            engine=getattr(req, "tts_engine", "edge") or voice_cfg.get("tts_engine", "edge"),
+                            voice_model=getattr(req, "voice_model", "") or voice_cfg.get("voice_model", ""),
                         )
                         if not res_s.get("ok") or not os.path.exists(sec_wav):
                             raise RuntimeError(f"TTS falhou na seção {sec.get('type')}")
@@ -605,6 +621,8 @@ def api_generate_dialogue(req: DialogueRequest):
             pitch_offset=cfg["pitch_offset"],
             rate_offset=cfg["rate_offset"],
             effect=cfg["effect"] or None,
+            engine=cfg.get("tts_engine", "edge"),
+            voice_model=cfg.get("voice_model", ""),
         )
         if not res.get("ok"):
             return JSONResponse(status_code=400, content={"status": "error", "message": f"Falha na voz da fala {i + 1} ({ln.character})."})
