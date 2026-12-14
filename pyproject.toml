@@ -1,0 +1,44 @@
+# MECHA-ORCHESTRA — configuração uv (adotada na Primeira Montagem CB999, Seção 0 Caso B)
+# Escolha confirmada pelo Mestre Éder em 2026-12-14: Python 3.12 via uv
+# (máxima compatibilidade de wheels: librosa/numba/onnxruntime/Piper/pyfluidsynth futuros).
+# Layout atual é "flat" na raiz (app.py, audio_engine.py, tts_engine.py, ffmpeg_tools.py,
+# ollama_bridge.py, mcps/) — por isso NÃO é pacote distribuível: package=false.
+# NÃO mover os engines para src/ sem tarefa atômica aprovada (ver AGENTS.md).
+[project]
+name = "mecha-orchestra"
+version = "3.2.1"
+description = "Motor de áudio procedural para jogos: web studio FastAPI, MCP/CLI mecha-audio, DSP, TTS e blueprint Ollama"
+readme = "README_API.md"
+requires-python = ">=3.12,<3.13"
+# Mesmas dependências já declaradas em requirements.txt (nenhuma removida).
+dependencies = [
+    "aiofiles",
+    "fastapi",
+    "jinja2",
+    "mcp",
+    "midiutil",
+    "mido",
+    "numpy",
+    "ollama",
+    "pydantic",
+    "python-multipart",
+    "requests",
+    "scipy",
+    "uvicorn",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

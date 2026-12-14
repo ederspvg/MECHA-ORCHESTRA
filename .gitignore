@@ -1,14 +1,53 @@
 # Ambiente virtual e caches Python
 venv/
+.venv/
+node_modules/
 __pycache__/
 **/__pycache__/
+.pytest_cache/
 *.py[cod]
 
 # Saídas geradas (áudios, relatórios, proveniência, trabalho temporário)
 output/*
 !output/.gitkeep
+outputs/
 
 # Logs e arquivos locais de sistema
 *.log
 .DS_Store
 Thumbs.db
+
+# Segredos locais (nunca versionar)
+.env
+.env.*
+!.env.example
+
+# --- CB999: proteção legal (anti-plágio) e de SSD ---
+# Pasta canônica com acento (REFERÊNCIAS/): originais NUNCA vão para o GitHub.
+REFERÊNCIAS/*
+!REFERÊNCIAS/README.md
+!REFERÊNCIAS/musicas/
+REFERÊNCIAS/musicas/*
+!REFERÊNCIAS/musicas/.gitkeep
+!REFERÊNCIAS/falas/
+REFERÊNCIAS/falas/*
+!REFERÊNCIAS/falas/.gitkeep
+!REFERÊNCIAS/sfx/
+REFERÊNCIAS/sfx/*
+!REFERÊNCIAS/sfx/.gitkeep
+
+# Alias ASCII previsto no AMBIENTE-BARDO-DEV.MD (mesma regra, por segurança de encoding)
+REFERENCIAS/*
+!REFERENCIAS/README.md
+
+# Banco local reconstruível a partir de reference_library/schemas_catalog.jsonl
+data/reference_library.sqlite*
+
+# Modelos e SoundFonts pesados/baixados localmente (nunca commitar)
+models/tts/
+soundfonts/*.sf2
+
+# Áudios gerados/intermediários
+*.wav
+*.mp3
+*.flac
