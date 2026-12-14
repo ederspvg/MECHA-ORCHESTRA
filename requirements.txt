@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+numpy
+scipy
+mido
+midiutil
+ollama
+aiofiles
+jinja2
+python-multipart
+pydantic
+requests
+mcp

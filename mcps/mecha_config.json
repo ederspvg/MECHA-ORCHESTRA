@@ -1,0 +1,20 @@
+{
+  "allowed_roots": [
+    "<MECHA>/output"
+  ],
+  "ceilings": {
+    "sfx_s": 30,
+    "music_s": 600,
+    "ambience_s": 600,
+    "song_s": 600,
+    "voice_max_chars": 2000
+  },
+  "loudness_lufs": {
+    "music": -16,
+    "ambience": -16,
+    "voice": -16,
+    "sfx": -18,
+    "song": -16
+  },
+  "keep_work": false
+}

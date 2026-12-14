@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Narrador",
+    "voice_profile": "narrador",
+    "voice_effect": "",
+    "pitch_offset": "+0Hz",
+    "rate_offset": "+0%",
+    "description": "Narrador épico grave",
+    "id": "narrador"
+  },
+  {
+    "name": "Capitão",
+    "voice_profile": "masc_normal",
+    "voice_effect": "radio",
+    "pitch_offset": "+0Hz",
+    "rate_offset": "+0%",
+    "description": "Comandante via rádio",
+    "id": "capitao"
+  },
+  {
+    "name": "Heroína",
+    "voice_profile": "fem_jovem",
+    "voice_effect": "",
+    "pitch_offset": "+0Hz",
+    "rate_offset": "+0%",
+    "description": "Protagonista jovem",
+    "id": "heroina"
+  },
+  {
+    "name": "Vilã",
+    "voice_profile": "fem_grossa",
+    "voice_effect": "",
+    "pitch_offset": "+0Hz",
+    "rate_offset": "+0%",
+    "description": "Voz feminina grossa/sombria",
+    "id": "vila"
+  },
+  {
+    "name": "Robô",
+    "voice_profile": "robo_masc",
+    "voice_effect": "robot",
+    "pitch_offset": "+0Hz",
+    "rate_offset": "+0%",
+    "description": "Androide",
+    "id": "robo"
+  },
+  {
+    "name": "Monstro",
+    "voice_profile": "monstro",
+    "voice_effect": "monster",
+    "pitch_offset": "+0Hz",
+    "rate_offset": "+0%",
+    "description": "Fera/criatura",
+    "id": "monstro"
+  },
+  {
+    "name": "Clara",
+    "voice_profile": "fem_jovem",
+    "voice_effect": "",
+    "pitch_offset": "+0Hz",
+    "rate_offset": "+0%",
+    "description": "Personagem de exemplo do manifest",
+    "id": "clara",
+    "lang": "pt-BR"
+  }
+]

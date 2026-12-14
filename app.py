@@ -1,0 +1,625 @@
+import json
+import os
+import time
+import uuid
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+import uvicorn
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from audio_engine import synthesize_ambient, synthesize_music, synthesize_sfx
+from ffmpeg_tools import (
+    assemble_vocal_track,
+    check_ffmpeg_health,
+    export_to_godot_folder,
+    get_audio_info,
+    mix_audio_tracks,
+    mix_vocal_with_music,
+    optimize_and_export,
+)
+from ollama_bridge import check_ollama_health, generate_audio_blueprint, structure_lyrics
+from tts_engine import (
+    format_hz,
+    format_rate,
+    generate_neural_speech,
+    list_voice_effects,
+    list_voice_profiles,
+    parse_hz_offset,
+    parse_rate_offset,
+)
+
+BASE_DIR = Path(__file__).resolve().parent
+OUTPUT_DIR = BASE_DIR / "output"
+STATIC_DIR = BASE_DIR / "static"
+CHARACTERS_FILE = BASE_DIR / "characters.json"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+STATIC_DIR.mkdir(parents=True, exist_ok=True)
+
+PORT = 8080
+APP_VERSION = "3.2.1-gender-fix"
+SERVER_STARTED_AT = datetime.now().isoformat(timespec="seconds")
+
+DEFAULT_CHARACTERS: List[Dict[str, Any]] = [
+    {"name": "Narrador", "voice_profile": "narrador", "voice_effect": "", "pitch_offset": "+0Hz", "rate_offset": "+0%", "description": "Narrador épico grave"},
+    {"name": "Capitão", "voice_profile": "masc_normal", "voice_effect": "radio", "pitch_offset": "+0Hz", "rate_offset": "+0%", "description": "Comandante via rádio"},
+    {"name": "Heroína", "voice_profile": "fem_jovem", "voice_effect": "", "pitch_offset": "+0Hz", "rate_offset": "+0%", "description": "Protagonista jovem"},
+    {"name": "Vilã", "voice_profile": "fem_grossa", "voice_effect": "", "pitch_offset": "+0Hz", "rate_offset": "+0%", "description": "Voz feminina grossa/sombria"},
+    {"name": "Robô", "voice_profile": "robo_masc", "voice_effect": "robot", "pitch_offset": "+0Hz", "rate_offset": "+0%", "description": "Androide"},
+    {"name": "Monstro", "voice_profile": "monstro", "voice_effect": "monster", "pitch_offset": "+0Hz", "rate_offset": "+0%", "description": "Fera/criatura"},
+]
+
+
+def load_characters() -> List[Dict[str, Any]]:
+    try:
+        if CHARACTERS_FILE.exists():
+            data = json.loads(CHARACTERS_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, list) and data:
+                return data
+    except Exception as e:
+        print(f"[CHARACTERS] erro ao ler {CHARACTERS_FILE}: {e}")
+    save_characters(DEFAULT_CHARACTERS)
+    return list(DEFAULT_CHARACTERS)
+
+
+def save_characters(characters: List[Dict[str, Any]]) -> None:
+    CHARACTERS_FILE.write_text(json.dumps(characters, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def find_character(name: str) -> Optional[Dict[str, Any]]:
+    if not name:
+        return None
+    key = name.strip().lower()
+    for c in load_characters():
+        if str(c.get("name", "")).strip().lower() == key:
+            return c
+    return None
+
+
+def resolve_character_voice(
+    character: str,
+    voice_preset: str,
+    pitch_offset: str,
+    rate_offset: str,
+    voice_effect: str,
+) -> Dict[str, str]:
+    """Personagem (se informado) tem prioridade sobre o perfil manual; pitch/rate somam."""
+    char = find_character(character or "")
+    if not char:
+        return {
+            "voice": voice_preset or "masc_normal",
+            "pitch_offset": pitch_offset or "+0Hz",
+            "rate_offset": rate_offset or "+0%",
+            "effect": voice_effect or "",
+            "character": "",
+        }
+    pitch = parse_hz_offset(char.get("pitch_offset", "+0Hz")) + parse_hz_offset(pitch_offset)
+    rate = parse_rate_offset(char.get("rate_offset", "+0%")) + parse_rate_offset(rate_offset)
+    return {
+        "voice": str(char.get("voice_profile", "masc_normal")),
+        "pitch_offset": format_hz(pitch),
+        "rate_offset": format_rate(rate),
+        "effect": str(char.get("voice_effect", "") or voice_effect or ""),
+        "character": str(char.get("name", character)),
+    }
+
+
+load_characters()
+
+app = FastAPI(title="Mecha-Orchestra Studio", version=APP_VERSION)
+
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+app.mount("/output", StaticFiles(directory=str(OUTPUT_DIR)), name="output")
+
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    return JSONResponse(
+        status_code=500,
+        content={"status": "error", "message": f"Erro interno no servidor: {str(exc)}"},
+    )
+
+
+class GenerateRequest(BaseModel):
+    prompt: str
+    category: str = "music"  # music | ambient | sfx | voice
+    style: str = ""
+    instruments: str = ""
+    duration: float = 30.0
+    model: str = ""
+    ambient_overlay: str = "none"
+    overlay_volume: float = 0.35
+    normalize: bool = True
+    # Voz / Rádio / Personagem
+    speech_text: str = ""
+    voice_preset: str = "masc_normal"  # profile id ou voz crua ...Neural
+    voice_effect: str = ""             # "", clean, radio, cave, robot, monster, fina
+    pitch_offset: str = "+0Hz"
+    rate_offset: str = "+0%"
+    radio_filter: bool = False
+    character: str = ""                # nome do personagem (tem prioridade sobre o perfil)
+    # Música cantada (vazio = somente instrumental)
+    lyrics: str = ""
+
+
+class MixRequest(BaseModel):
+    track_a: str
+    track_b: str
+    vol_a: float = 1.0
+    vol_b: float = 0.5
+
+
+class GodotExportRequest(BaseModel):
+    filename: str
+    godot_dir: str
+
+
+class CharacterRequest(BaseModel):
+    name: str
+    voice_profile: str = "masc_normal"
+    voice_effect: str = ""
+    pitch_offset: str = "+0Hz"
+    rate_offset: str = "+0%"
+    description: str = ""
+
+
+class CharacterDeleteRequest(BaseModel):
+    name: str
+
+
+class DialogueLine(BaseModel):
+    character: str = "Narrador"
+    text: str
+
+
+class DialogueRequest(BaseModel):
+    lines: List[DialogueLine]
+    gap_sec: float = 0.5
+    normalize: bool = True
+
+
+@app.get("/", response_class=HTMLResponse)
+def read_index():
+    index_path = STATIC_DIR / "index.html"
+    if not index_path.exists():
+        return HTMLResponse("<h1>index.html não encontrado</h1>", status_code=404)
+    return HTMLResponse(index_path.read_text(encoding="utf-8"))
+
+
+@app.get("/api/health")
+def api_health():
+    return {
+        "status": "ok",
+        "version": APP_VERSION,
+        "started_at": SERVER_STARTED_AT,
+        "vocal_support": True,
+        "voice_profiles": len(list_voice_profiles()),
+        "characters": len(load_characters()),
+        "port": PORT,
+        "ollama": check_ollama_health(),
+        "ffmpeg": check_ffmpeg_health(),
+    }
+
+
+@app.get("/api/voice-profiles")
+def api_voice_profiles():
+    return {"status": "ok", "profiles": list_voice_profiles(), "effects": list_voice_effects()}
+
+
+@app.get("/api/characters")
+def api_list_characters():
+    return {"status": "ok", "characters": load_characters()}
+
+
+@app.post("/api/characters")
+def api_save_character(req: CharacterRequest):
+    name = req.name.strip()
+    if not name:
+        return JSONResponse(status_code=400, content={"status": "error", "message": "Nome do personagem é obrigatório."})
+    entry = {
+        "name": name,
+        "voice_profile": req.voice_profile or "masc_normal",
+        "voice_effect": req.voice_effect or "",
+        "pitch_offset": req.pitch_offset or "+0Hz",
+        "rate_offset": req.rate_offset or "+0%",
+        "description": req.description or "",
+    }
+    chars = load_characters()
+    replaced = False
+    for i, c in enumerate(chars):
+        if str(c.get("name", "")).strip().lower() == name.lower():
+            chars[i] = entry
+            replaced = True
+            break
+    if not replaced:
+        chars.append(entry)
+    save_characters(chars)
+    return {"status": "success", "character": entry, "characters": chars}
+
+
+@app.post("/api/characters/delete")
+def api_delete_character(req: CharacterDeleteRequest):
+    chars = [c for c in load_characters() if str(c.get("name", "")).strip().lower() != req.name.strip().lower()]
+    save_characters(chars)
+    return {"status": "success", "characters": chars}
+
+
+@app.get("/api/tracks")
+def list_tracks():
+    files = []
+    for p in sorted(OUTPUT_DIR.glob("*.wav"), key=lambda x: x.stat().st_mtime, reverse=True):
+        if "_raw" in p.name or "_vocal" in p.name or "_singing" in p.name or "_ov" in p.name or "_mix" in p.name or "_looped" in p.name or "_line" in p.name or "_scene" in p.name:
+            continue
+        files.append({"filename": p.name, "url": f"/output/{p.name}", "size_kb": round(p.stat().st_size / 1024, 1)})
+    return {"status": "ok", "tracks": files[:30]}
+
+
+@app.post("/api/generate")
+def api_generate(req: GenerateRequest):
+    category = req.category.strip().lower()
+    stamp = f"{int(time.time())}_{uuid.uuid4().hex[:5]}"
+    base_name = f"mecha_{category}_{stamp}"
+
+    raw_wav = str(OUTPUT_DIR / f"{base_name}_raw.wav")
+    looped_vocal_wav = str(OUTPUT_DIR / f"{base_name}_looped.wav")
+    singing_wav = str(OUTPUT_DIR / f"{base_name}_singing.wav")
+    overlay_wav = str(OUTPUT_DIR / f"{base_name}_ov.wav")
+    overlay_mix_wav = str(OUTPUT_DIR / f"{base_name}_mix.wav")
+
+    intermediates: List[str] = []
+    mid_path: Optional[str] = None
+    vocal_mixed = False
+    vocal_error: Optional[str] = None
+    blueprint: Dict[str, Any] = {}
+
+    # Resolve voz (perfil manual ou personagem) uma única vez para esta requisição
+    voice_cfg = resolve_character_voice(req.character, req.voice_preset, req.pitch_offset, req.rate_offset, req.voice_effect)
+
+    if category == "voice":
+        effective_duration = max(1.0, float(req.duration))
+        text_to_speak = req.speech_text.strip() or req.prompt
+        res_tts = generate_neural_speech(
+            text=text_to_speak,
+            output_wav=raw_wav,
+            voice=voice_cfg["voice"],
+            pitch_offset=voice_cfg["pitch_offset"],
+            rate_offset=voice_cfg["rate_offset"],
+            radio_filter=req.radio_filter,
+            effect=voice_cfg["effect"] or None,
+        )
+        if not res_tts.get("ok"):
+            return JSONResponse(status_code=400, content={"status": "error", "message": "Falha ao sintetizar voz neural."})
+        blueprint = {
+            "category": "voice",
+            "text": text_to_speak,
+            "character": voice_cfg["character"] or None,
+            "voice_profile": res_tts.get("profile_id"),
+            "edge_voice": res_tts.get("edge_voice"),
+            "engine": res_tts.get("engine"),
+            "actual_voice": res_tts.get("actual_voice"),
+            "fallback_warning": res_tts.get("fallback_warning"),
+            "pitch": res_tts.get("pitch"),
+            "rate": res_tts.get("rate"),
+            "effect": res_tts.get("effect"),
+        }
+        intermediates.append(raw_wav)
+        source_for_ffmpeg = raw_wav
+
+    else:
+        if category not in ["music", "ambient", "sfx"]:
+            category = "music"
+        effective_duration = max(0.4, min(float(req.duration), 15.0)) if category == "sfx" else max(5.0, min(float(req.duration), 300.0))
+
+        blueprint = generate_audio_blueprint(
+            prompt=req.prompt,
+            category=category,
+            style=req.style,
+            instruments=req.instruments,
+            duration=effective_duration,
+            model=req.model,
+        )
+        source_for_ffmpeg = raw_wav
+
+        if category == "music":
+            mid_path = str(OUTPUT_DIR / f"{base_name}.mid")
+            synthesize_music(blueprint, effective_duration, raw_wav, out_mid=mid_path)
+            intermediates.append(raw_wav)
+
+            # ---- MÚSICA CANTADA: IA estrutura a letra -> TTS por seção -> assemble -> mix c/ ducking ----
+            if req.lyrics and req.lyrics.strip():
+                blueprint["lyrics"] = req.lyrics
+                blueprint["voice_character"] = voice_cfg["character"] or None
+                try:
+                    bpm_val = float(blueprint.get("bpm", 0) or 0)
+                except Exception:
+                    bpm_val = 0.0
+                intro_sec = float(min(2.5, max(1.0, 240.0 / bpm_val))) if 40 <= bpm_val <= 200 else 1.0
+                gap_sec = 0.5
+
+                structure = structure_lyrics(
+                    lyrics=req.lyrics,
+                    prompt=req.prompt,
+                    style=req.style,
+                    duration=effective_duration,
+                    bpm=bpm_val,
+                    model=req.model,
+                )
+                sections = structure.get("sections") or []
+                blueprint["lyric_structure"] = {
+                    "source": structure.get("source"),
+                    "model_used": structure.get("model_used"),
+                    "loop_from_index": structure.get("loop_from_index"),
+                    "intro_sec": intro_sec,
+                    "gap_sec": gap_sec,
+                    "sections": sections,
+                }
+                print(f"[LYRICS] estrutura ({structure.get('source')}): {[(s.get('type'), s.get('repeat')) for s in sections]}")
+
+                try:
+                    # TTS por seção única (cache em memória por texto+voz)
+                    clip_paths: List[str] = []
+                    clip_meta: List[Dict[str, Any]] = []
+                    for si, sec in enumerate(sections):
+                        sec_text = " ".join(str(sec.get("text", "")).split())
+                        if not sec_text:
+                            continue
+                        sec_wav = str(OUTPUT_DIR / f"{base_name}_sec{si}.wav")
+                        res_s = generate_neural_speech(
+                            text=sec_text,
+                            output_wav=sec_wav,
+                            voice=voice_cfg["voice"],
+                            pitch_offset=voice_cfg["pitch_offset"],
+                            rate_offset=voice_cfg["rate_offset"],
+                            radio_filter=False,
+                            effect=voice_cfg["effect"] or None,
+                        )
+                        if not res_s.get("ok") or not os.path.exists(sec_wav):
+                            raise RuntimeError(f"TTS falhou na seção {sec.get('type')}")
+                        intermediates.append(sec_wav)
+                        clip_paths.append(sec_wav)
+                        clip_meta.append({
+                            "type": sec.get("type", "verse"),
+                            "text": str(sec.get("text", "")),
+                            "repeat": int(sec.get("repeat", 1) or 1),
+                            "profile": res_s.get("profile_id"),
+                            "engine": res_s.get("engine"),
+                            "actual_voice": res_s.get("actual_voice"),
+                            "effect": res_s.get("effect"),
+                        })
+
+                    if not clip_paths:
+                        raise RuntimeError("Nenhuma seção vocal gerada")
+
+                    # Expande repetições (refrão x2...) e calcula loop_from no índice expandido
+                    expanded_paths: List[str] = []
+                    expanded_meta: List[Dict[str, Any]] = []
+                    loop_from_expanded = 0
+                    raw_loop = structure.get("loop_from_index") or 0
+                    for si, meta in enumerate(clip_meta):
+                        if si == int(raw_loop):
+                            loop_from_expanded = len(expanded_paths)
+                        for _ in range(max(1, meta["repeat"])):
+                            expanded_paths.append(clip_paths[si])
+                            expanded_meta.append(meta)
+
+                    asm = assemble_vocal_track(
+                        expanded_paths,
+                        effective_duration,
+                        looped_vocal_wav,
+                        intro_sec=intro_sec,
+                        gap_sec=gap_sec,
+                        loop_from_index=loop_from_expanded,
+                    )
+                    print(f"[LYRICS] assemble: ok={asm.get('ok')} segmentos={asm.get('loops')} erro={asm.get('error')}")
+                    if not asm.get("ok"):
+                        vocal_error = f"Falha ao montar pista vocal: {asm.get('error')}"
+                    else:
+                        intermediates.append(looped_vocal_wav)
+                        segments = []
+                        for seg in asm.get("segments", []):
+                            meta = expanded_meta[seg["index"]] if seg["index"] < len(expanded_meta) else {}
+                            segments.append({**seg, "type": meta.get("type"), "text": meta.get("text", "")[:80]})
+                        blueprint["lyric_structure"]["segments"] = segments
+                        blueprint["vocal_loops"] = asm.get("loops")
+                        blueprint["vocal_duration"] = (clip_meta[0].get("duration") if clip_meta else None)
+
+                        mix_res = mix_vocal_with_music(raw_wav, looped_vocal_wav, singing_wav, vocal_volume=1.4, music_duck_volume=0.55)
+                        print(f"[VOCAL] mix: {mix_res}")
+                        if mix_res.get("ok") and os.path.exists(singing_wav):
+                            intermediates.append(singing_wav)
+                            source_for_ffmpeg = singing_wav
+                            vocal_mixed = True
+                        else:
+                            vocal_error = f"Falha na mixagem vocal: {mix_res.get('error')}"
+                except Exception as e:
+                    vocal_error = str(e)
+                    print(f"[VOCAL ERROR] {e}")
+
+                blueprint["vocal_mixed"] = vocal_mixed
+                if vocal_error:
+                    blueprint["vocal_error"] = vocal_error
+
+        elif category == "ambient":
+            synthesize_ambient(blueprint, effective_duration, raw_wav)
+            intermediates.append(raw_wav)
+        else:
+            synthesize_sfx(blueprint, effective_duration, raw_wav)
+            intermediates.append(raw_wav)
+
+    # ---- Camada ambiente opcional (por cima do que já foi mixado, incl. vocal) ----
+    if req.ambient_overlay and req.ambient_overlay != "none" and category in ["music", "voice"]:
+        try:
+            synthesize_ambient({"layers": [req.ambient_overlay], "density": 0.65, "reverb_mix": 0.4}, effective_duration, overlay_wav)
+            intermediates.append(overlay_wav)
+            mix_res = mix_audio_tracks(source_for_ffmpeg, overlay_wav, overlay_mix_wav, vol_a=1.0, vol_b=float(req.overlay_volume))
+            if mix_res.get("ok") and os.path.exists(overlay_mix_wav):
+                intermediates.append(overlay_mix_wav)
+                source_for_ffmpeg = overlay_mix_wav
+        except Exception as e:
+            print(f"[OVERLAY ERROR] {e}")
+
+    # ---- Pós-processamento final (única normalização) + conversão WAV/OGG/MP3 ----
+    ff_res = optimize_and_export(
+        input_wav=source_for_ffmpeg,
+        output_dir=str(OUTPUT_DIR),
+        base_name=base_name,
+        normalize=req.normalize,
+        export_formats=["wav", "ogg", "mp3"],
+    )
+
+    if not ff_res.get("files"):
+        return JSONResponse(status_code=500, content={"status": "error", "message": f"FFmpeg falhou na exportação: {ff_res.get('errors')}"})
+
+    final_paths = set(ff_res.get("files", {}).values())
+    for tmp in intermediates:
+        if tmp not in final_paths and os.path.exists(tmp):
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+
+    files_out = ff_res.get("files", {})
+    urls = {fmt: f"/output/{Path(p).name}" for fmt, p in files_out.items()}
+    if mid_path and os.path.exists(mid_path):
+        urls["mid"] = f"/output/{Path(mid_path).name}"
+
+    return {
+        "status": "success",
+        "version": APP_VERSION,
+        "category": category,
+        "duration": effective_duration,
+        "base_name": base_name,
+        "vocal_mixed": vocal_mixed if category == "music" else None,
+        "vocal_error": vocal_error,
+        "files": urls,
+        "primary_url": urls.get("wav") or urls.get("ogg") or urls.get("mp3"),
+        "blueprint": blueprint,
+        "ffmpeg_used": ff_res.get("ffmpeg_used", False),
+    }
+
+
+@app.post("/api/generate-dialogue")
+def api_generate_dialogue(req: DialogueRequest):
+    lines = [ln for ln in req.lines if ln.text and ln.text.strip()]
+    if not lines:
+        return JSONResponse(status_code=400, content={"status": "error", "message": "Nenhuma fala informada na cena."})
+
+    stamp = f"{int(time.time())}_{uuid.uuid4().hex[:5]}"
+    base_name = f"mecha_dialogue_{stamp}"
+    scene_wav = str(OUTPUT_DIR / f"{base_name}_scene.wav")
+
+    intermediates: List[str] = []
+    clip_paths: List[str] = []
+    blueprint_lines: List[Dict[str, Any]] = []
+
+    for i, ln in enumerate(lines):
+        cfg = resolve_character_voice(ln.character, "masc_normal", "+0Hz", "+0%", "")
+        line_wav = str(OUTPUT_DIR / f"{base_name}_line{i}.wav")
+        res = generate_neural_speech(
+            text=ln.text.strip(),
+            output_wav=line_wav,
+            voice=cfg["voice"],
+            pitch_offset=cfg["pitch_offset"],
+            rate_offset=cfg["rate_offset"],
+            effect=cfg["effect"] or None,
+        )
+        if not res.get("ok"):
+            return JSONResponse(status_code=400, content={"status": "error", "message": f"Falha na voz da fala {i + 1} ({ln.character})."})
+        intermediates.append(line_wav)
+        clip_paths.append(line_wav)
+        blueprint_lines.append({
+            "character": cfg["character"] or ln.character,
+            "text": ln.text.strip(),
+            "voice_profile": res.get("profile_id"),
+            "edge_voice": res.get("edge_voice"),
+            "engine": res.get("engine"),
+            "actual_voice": res.get("actual_voice"),
+            "fallback_warning": res.get("fallback_warning"),
+            "pitch": res.get("pitch"),
+            "rate": res.get("rate"),
+            "effect": res.get("effect"),
+        })
+
+    # Duração total estimada via ffprobe de cada fala
+    total = 0.3
+    for p in clip_paths:
+        try:
+            info = get_audio_info(p)
+            total += float(info.get("info", {}).get("format", {}).get("duration", 0))
+        except Exception:
+            total += 3.0
+    total += max(0, len(clip_paths) - 1) * float(req.gap_sec) + 0.6
+
+    asm = assemble_vocal_track(clip_paths, total, scene_wav, intro_sec=0.3, gap_sec=float(req.gap_sec), loop_from_index=None)
+    if not asm.get("ok"):
+        return JSONResponse(status_code=500, content={"status": "error", "message": f"Falha ao montar a cena: {asm.get('error')}"})
+    intermediates.append(scene_wav)
+
+    for bl, dur in zip(blueprint_lines, asm.get("clip_durations", [])):
+        bl["duration"] = dur
+
+    ff_res = optimize_and_export(scene_wav, str(OUTPUT_DIR), base_name, normalize=req.normalize, export_formats=["wav", "ogg", "mp3"])
+    if not ff_res.get("files"):
+        return JSONResponse(status_code=500, content={"status": "error", "message": f"FFmpeg falhou: {ff_res.get('errors')}"})
+
+    final_paths = set(ff_res.get("files", {}).values())
+    for tmp in intermediates:
+        if tmp not in final_paths and os.path.exists(tmp):
+            try:
+                os.remove(tmp)
+            except OSError:
+                pass
+
+    urls = {fmt: f"/output/{Path(p).name}" for fmt, p in ff_res.get("files", {}).items()}
+    return {
+        "status": "success",
+        "version": APP_VERSION,
+        "category": "dialogue",
+        "duration": round(total, 2),
+        "base_name": base_name,
+        "files": urls,
+        "primary_url": urls.get("wav") or urls.get("ogg"),
+        "blueprint": {"lines": blueprint_lines, "segments": asm.get("segments")},
+        "ffmpeg_used": ff_res.get("ffmpeg_used", False),
+    }
+
+
+@app.post("/api/mix")
+def api_mix(req: MixRequest):
+    path_a = OUTPUT_DIR / Path(req.track_a).name
+    path_b = OUTPUT_DIR / Path(req.track_b).name
+    stamp = f"{int(time.time())}_{uuid.uuid4().hex[:5]}"
+    base_name = f"mecha_remix_{stamp}"
+    raw_mix = str(OUTPUT_DIR / f"{base_name}_raw.wav")
+
+    res = mix_audio_tracks(str(path_a), str(path_b), raw_mix, vol_a=req.vol_a, vol_b=req.vol_b)
+    if not res.get("ok"):
+        return JSONResponse(status_code=400, content={"status": "error", "message": res.get("error", "Falha ao mixar")})
+
+    ff_res = optimize_and_export(raw_mix, str(OUTPUT_DIR), base_name, normalize=True, export_formats=["wav", "ogg", "mp3"])
+    if os.path.exists(raw_mix):
+        try:
+            os.remove(raw_mix)
+        except OSError:
+            pass
+
+    urls = {fmt: f"/output/{Path(p).name}" for fmt, p in ff_res.get("files", {}).items()}
+    return {"status": "success", "files": urls, "primary_url": urls.get("wav")}
+
+
+@app.post("/api/export-godot")
+def api_export_godot(req: GodotExportRequest):
+    src = OUTPUT_DIR / Path(req.filename).name
+    res = export_to_godot_folder(str(src), req.godot_dir)
+    if not res.get("ok"):
+        return JSONResponse(status_code=400, content={"status": "error", "message": res.get("error")})
+    return {"status": "success", "copied_to": res["copied_to"]}
+
+
+if __name__ == "__main__":
+    print(f"Iniciando Mecha-Orchestra Studio {APP_VERSION} em http://127.0.0.1:{PORT}")
+    uvicorn.run(app, host="127.0.0.1", port=PORT, reload=False)

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mecha-Orchestra Studio v3 | AI Audio, Soundtrack, Singing & Voice Forge</title>
+    <style>
+        :root {
+            --bg: #090d16;
+            --panel: #111827;
+            --panel-alt: #1a2335;
+            --accent: #38bdf8;
+            --accent-2: #818cf8;
+            --success: #10b981;
+            --warn: #f59e0b;
+            --danger: #ef4444;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --border: #273449;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+        header {
+            background: var(--panel); border-bottom: 1px solid var(--border);
+            padding: 0.9rem 1.8rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+        }
+        .brand { display: flex; align-items: center; gap: 0.75rem; }
+        .brand h1 { font-size: 1.35rem; color: var(--accent); letter-spacing: 0.5px; }
+        .brand span { font-size: 0.85rem; color: var(--muted); }
+        .badges { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+        .badge { padding: 0.3rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; background: #1e293b; color: var(--muted); border: 1px solid var(--border); }
+        .badge.ok { background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.4); }
+        .badge.err { background: rgba(239, 68, 68, 0.15); color: #f87171; border-color: rgba(239, 68, 68, 0.4); }
+
+        .layout {
+            max-width: 1380px; width: 100%; margin: 1.5rem auto; padding: 0 1rem;
+            display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.5rem;
+        }
+        @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+
+        .card {
+            background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+            padding: 1.4rem; display: flex; flex-direction: column; gap: 1rem;
+        }
+        .card h2 { font-size: 1.05rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 0.6rem; display: flex; justify-content: space-between; align-items: center; }
+
+        .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; }
+        @media (max-width: 650px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+        .tab-btn {
+            background: var(--panel-alt); color: var(--muted); border: 1px solid var(--border);
+            padding: 0.55rem; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: all 0.15s;
+        }
+        .tab-btn.active { background: rgba(56, 189, 248, 0.15); color: var(--accent); border-color: var(--accent); }
+
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+        @media (max-width: 600px) { .row-2 { grid-template-columns: 1fr; } }
+
+        label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.35rem; }
+        select, input[type="text"], textarea {
+            width: 100%; padding: 0.65rem 0.8rem; background: var(--bg); color: var(--text);
+            border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem;
+        }
+        textarea { min-height: 85px; resize: vertical; }
+        input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .chip {
+            background: var(--panel-alt); color: var(--muted); border: 1px solid var(--border);
+            padding: 0.3rem 0.65rem; border-radius: 999px; font-size: 0.78rem; cursor: pointer;
+        }
+        .chip:hover { border-color: var(--accent); color: var(--text); }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #090d16;
+            border: none; padding: 0.85rem 1.2rem; border-radius: 8px; font-weight: 700;
+            font-size: 0.98rem; cursor: pointer; transition: opacity 0.15s; width: 100%;
+        }
+        .btn:hover { opacity: 0.92; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-sec { background: var(--panel-alt); color: var(--text); border: 1px solid var(--border); }
+        .btn-sec:hover { border-color: var(--accent); }
+        .btn-green { background: var(--success); color: #042f2e; }
+
+        .player-box {
+            background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+            padding: 1rem; display: flex; flex-direction: column; gap: 0.8rem;
+        }
+        audio { width: 100%; }
+        .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.5rem; }
+        .dl-link {
+            display: none; text-align: center; text-decoration: none; padding: 0.55rem;
+            border-radius: 6px; font-size: 0.82rem; font-weight: 700; background: var(--panel-alt);
+            color: var(--accent); border: 1px solid var(--border);
+        }
+        .dl-link:hover { border-color: var(--accent); }
+
+        pre.blueprint {
+            background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+            padding: 0.8rem; font-size: 0.78rem; color: #a5f3fc; max-height: 210px; overflow: auto;
+            font-family: Consolas, monospace;
+        }
+        .status-msg { font-size: 0.9rem; color: var(--text); }
+        .status-msg.error { color: var(--danger); }
+        .loader {
+            display: none; width: 22px; height: 22px; border: 3px solid var(--border);
+            border-top-color: var(--accent); border-radius: 50%; animation: spin 0.9s linear infinite; margin: 0 auto;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <h1>Mecha-Orchestra Studio v3</h1>
+            <span>Ollama + DSP + FFmpeg + Neural Voices + Singing + Godot</span>
+        </div>
+        <div class="badges">
+            <span id="badge-ollama" class="badge">Ollama: verificando...</span>
+            <span id="badge-ffmpeg" class="badge">FFmpeg: verificando...</span>
+            <select id="ollama-model" style="width: auto; padding: 0.3rem 0.6rem; font-size: 0.8rem;"></select>
+        </div>
+    </header>
+
+    <div class="layout">
+        <!-- Coluna Esquerda: Compositor / Gerador -->
+        <div class="card">
+            <h2>1. Estúdio de Criação, Música Cantada & Vozes</h2>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="setCategory('music', this)">Música</button>
+                <button class="tab-btn" onclick="setCategory('ambient', this)">Ambiente</button>
+                <button class="tab-btn" onclick="setCategory('sfx', this)">SFX</button>
+                <button class="tab-btn" onclick="setCategory('voice', this)">Voz & Rádio</button>
+            </div>
+
+            <div>
+                <label>Atalhos Rápidos (clique para preencher):</label>
+                <div class="chips" id="quick-chips"></div>
+            </div>
+
+            <div id="prompt-section">
+                <label for="prompt" id="prompt-label">Descreva o áudio em detalhes (clima, ritmo, cena, emoção):</label>
+                <textarea id="prompt">Dark cyberpunk techno soundtrack with tense analog synth bass and metallic percussion</textarea>
+            </div>
+
+            <!-- Seção de Letra para Música Cantada -->
+            <div id="lyrics-section" style="background: var(--panel-alt); padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border);">
+                <label for="lyrics">Letra para Música Cantada (Opcional - deixe vazio para instrumental):</label>
+                <textarea id="lyrics" placeholder="Ex: Na noite fria, o neon brilha..." style="min-height: 70px;"></textarea>
+                <div style="font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem;">A IA interpreta a letra, divide em verso/refrão/ponte (pelas rimas e repetições) e repete o refrão até o fim da faixa.</div>
+            </div>
+
+            <!-- Controles de Voz compartilhados (Música cantada + Voz/Rádio): perfil, efeito, pitch, velocidade e personagem -->
+            <div id="voice-controls" style="background: var(--panel-alt); padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border);">
+                <div class="row-2">
+                    <div>
+                        <label for="voice-profile">Tipo de Voz:</label>
+                        <select id="voice-profile" class="voice-profile-select">
+                            <option value="masc_normal">Masculina normal</option>
+                            <option value="fem_normal">Feminina normal</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="voice-character">Personagem (elenco):</label>
+                        <select id="voice-character">
+                            <option value="">Nenhum — usar o tipo de voz acima</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row-2" style="margin-top: 0.7rem;">
+                    <div>
+                        <label for="voice-effect">Efeito Vocal:</label>
+                        <select id="voice-effect">
+                            <option value="">Automático (padrão do perfil)</option>
+                            <option value="clean">Limpa (sem efeito)</option>
+                            <option value="radio">Rádio / toca-fitas Lo-Fi</option>
+                            <option value="cave">Caverna / eco</option>
+                            <option value="robot">Robô futurista</option>
+                            <option value="monster">Monstro grave</option>
+                            <option value="fina">Fina / esquilo</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="pitch-offset">Tom da Voz (pitch): <span id="pitch-val">+0Hz</span></label>
+                        <input type="range" id="pitch-offset" min="-30" max="30" step="1" value="0"
+                            oninput="document.getElementById('pitch-val').innerText = (this.value >= 0 ? '+' : '') + this.value + 'Hz'">
+                    </div>
+                </div>
+                <div style="margin-top: 0.5rem;">
+                    <label for="rate-offset">Velocidade da Fala: <span id="rate-val">+0%</span></label>
+                    <input type="range" id="rate-offset" min="-30" max="30" step="1" value="0"
+                        oninput="document.getElementById('rate-val').innerText = (this.value >= 0 ? '+' : '') + this.value + '%'">
+                </div>
+            </div>
+
+            <!-- Seção de Voz & Rádio + Diálogos de Personagens -->
+            <div id="voice-section" style="display: none; background: var(--panel-alt); padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border);">
+                <label for="speech-text">Fala Única (locução / NPC / rádio):</label>
+                <textarea id="speech-text" placeholder="Ex: Atenção motoristas, bloqueio policial na rotatória norte.">Atenção motoristas, bloqueio policial na rotatória norte.</textarea>
+
+                <div style="border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 0.9rem;">
+                    <label for="dialogue-script">Cena de Diálogo Multi-personagens (uma fala por linha, formato "Nome: texto"):</label>
+                    <textarea id="dialogue-script" placeholder="Capitão: ...&#10;Vilã: ...">Capitão: Atenção, intrusos a bordo! Ninguém sai daqui!
+Vilã: Vocês nunca vão escapar de mim.
+Capitão: Então preparem-se para lutar!</textarea>
+                    <button class="btn btn-sec" onclick="generateDialogue()">Gerar Diálogo da Cena (vozes do elenco)</button>
+                </div>
+
+                <div style="border-top: 1px solid var(--border); margin-top: 1rem; padding-top: 0.9rem;">
+                    <label>Elenco de Personagens — cada um com sua própria voz:</label>
+                    <div id="cast-list" style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.7rem;"></div>
+                    <div class="row-2">
+                        <input type="text" id="char-name" placeholder="Nome do personagem (ex: Capitão)">
+                        <select id="char-profile" class="voice-profile-select">
+                            <option value="masc_normal">Masculina normal</option>
+                        </select>
+                    </div>
+                    <div class="row-2" style="margin-top: 0.5rem;">
+                        <select id="char-effect">
+                            <option value="">Efeito: automático do perfil</option>
+                            <option value="clean">Limpa</option>
+                            <option value="radio">Rádio</option>
+                            <option value="cave">Caverna</option>
+                            <option value="robot">Robô</option>
+                            <option value="monster">Monstro</option>
+                            <option value="fina">Fina</option>
+                        </select>
+                        <button class="btn btn-sec" onclick="saveCharacter()">Salvar / Atualizar Personagem</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row-2" id="style-row">
+                <div>
+                    <label for="style">Estilo / Gênero:</label>
+                    <select id="style">
+                        <option value="">Automático (IA decide)</option>
+                        <option value="electronic">Eletrônica / Techno</option>
+                        <option value="cyberpunk">Cyberpunk / Industrial</option>
+                        <option value="rock">Rock</option>
+                        <option value="folk">Folk / Medieval</option>
+                        <option value="jazz">Jazz / Noir</option>
+                        <option value="pop">Pop</option>
+                        <option value="opera">Ópera / Orquestral</option>
+                        <option value="horror">Horror / Suspense</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="instruments">Instrumentos / Elementos:</label>
+                    <input type="text" id="instruments" placeholder="Ex: piano, violão, cordas, synth bass">
+                </div>
+            </div>
+
+            <div class="row-2" id="music-overlay-row">
+                <div>
+                    <label for="ambient-overlay">Mesclar Camada Ambiente (Opcional):</label>
+                    <select id="ambient-overlay">
+                        <option value="none">Nenhuma</option>
+                        <option value="rain">Chuva (Rain)</option>
+                        <option value="wind">Vento (Wind)</option>
+                        <option value="water_drips">Goteiras / Caverna</option>
+                        <option value="urban_city">Cidade / Tráfego</option>
+                        <option value="crowd_murmur">Murmúrio de Pessoas</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="overlay-vol">Volume da Camada Ambiente: <span id="ov-val">35%</span></label>
+                    <input type="range" id="overlay-vol" min="0.1" max="0.8" step="0.05" value="0.35"
+                        oninput="document.getElementById('ov-val').innerText = Math.round(this.value * 100) + '%'">
+                </div>
+            </div>
+
+            <div>
+                <label for="duration">Duração: <strong id="dur-val">30s</strong></label>
+                <input type="range" id="duration" min="5" max="300" step="5" value="30" oninput="updateDurationLabel(this.value)">
+            </div>
+
+            <button class="btn" id="gen-btn" onclick="generateAudio()">Gerar Áudio com IA</button>
+            <div class="loader" id="loader"></div>
+        </div>
+
+        <!-- Coluna Direita: Player, Blueprint, Mixer e Godot -->
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            <div class="card">
+                <h2>2. Preview & Exportação (WAV / OGG / MP3 / MIDI)</h2>
+                <div class="player-box">
+                    <div id="info-text" class="status-msg">Aguardando composição...</div>
+                    <audio id="audio-player" controls style="display:none;"></audio>
+                    <div class="dl-grid">
+                        <a id="dl-wav" class="dl-link" href="#" download>Baixar WAV</a>
+                        <a id="dl-ogg" class="dl-link" href="#" download>Baixar OGG (Godot)</a>
+                        <a id="dl-mp3" class="dl-link" href="#" download>Baixar MP3 (YouTube)</a>
+                        <a id="dl-mid" class="dl-link" href="#" download>Baixar MIDI</a>
+                    </div>
+                </div>
+
+                <div>
+                    <label>Blueprint / Metadados Gerados:</label>
+                    <pre id="blueprint-view" class="blueprint">{ "aguardando": "clique em Gerar para ver os detalhes" }</pre>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>3. Mixer / Remix & Exportar para Godot</h2>
+                <div class="row-2">
+                    <div>
+                        <label for="mix-a">Faixa Principal (A):</label>
+                        <select id="mix-a"></select>
+                    </div>
+                    <div>
+                        <label for="mix-b">Faixa Secundária (B):</label>
+                        <select id="mix-b"></select>
+                    </div>
+                </div>
+                <button class="btn btn-sec" onclick="mixSelected()">Mixar / Remixar Faixas (A + B)</button>
+
+                <div style="border-top: 1px solid var(--border); padding-top: 0.9rem;">
+                    <label for="godot-path">Pasta de Áudio do Projeto Godot (ex: C:\MeuJogo\assets\audio):</label>
+                    <div class="row-2">
+                        <input type="text" id="godot-path" placeholder="C:\DEV\MEU_JOGO\assets\audio">
+                        <button class="btn btn-green" onclick="exportToGodot()">Copiar Último Áudio para Godot</button>
+                    </div>
+                    <div id="godot-msg" style="font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentCategory = "music";
+        let lastGeneratedFile = "";
+
+        const PRESETS = {
+            music: [
+                { label: "Cyberpunk Cantada", text: "Dark cyberpunk industrial techno soundtrack with driving bass", lyrics: "Na noite fria, o neon brilha. Correndo nas ruas, fugindo da milícia..." },
+                { label: "Folk Medieval", text: "Warm medieval folk melody for a peaceful RPG village", lyrics: "Pelos campos verdes, canto a canção do vento e do sol..." },
+                { label: "Jazz Noir", text: "Moody late night jazz noir detective theme", lyrics: "Fumaça no beco, a cidade dorme enquanto o mistério cresce..." },
+                { label: "Rock Energético", text: "Energetic rock combat theme with gritty electric guitar", lyrics: "Levante a espada, vamos lutar até o sol raiar!" }
+            ],
+            ambient: [
+                { label: "Chuva & Trovões", text: "Heavy midnight rain storm with distant deep thunder rumbles" },
+                { label: "Caverna com Goteiras", text: "Dark underground cave ambience with echoing water drips and cold wind" },
+                { label: "Floresta com Pássaros", text: "Calm morning forest ambience with gentle wind in leaves and singing birds" },
+                { label: "Cidade Noturna", text: "Distant urban city night traffic drone with light rain" }
+            ],
+            sfx: [
+                { label: "Passos na Grama", text: "Footsteps walking on grass", dur: 2.5 },
+                { label: "Passos na Madeira", text: "Footsteps walking on wooden floor", dur: 2.5 },
+                { label: "Explosão Pesada", text: "Massive cinematic explosion impact with debris", dur: 2.5 },
+                { label: "Tiro / Disparo", text: "Sharp rifle gunshot crack", dur: 1.0 }
+            ],
+            voice: [
+                { label: "Locução Rádio FM", text: "Atenção motoristas, bloqueio policial na rotatória norte. Fiquem ligados na rádio Mecha FM!" },
+                { label: "Alerta de NPC", text: "Intruso detectado no setor 7! Acionem os protocolos de segurança imediatamente!" },
+                { label: "Toca-fitas Carro", text: "Fita número 4, gravação de áudio do capitão. Se alguém estiver ouvindo isto, o laboratório caiu." }
+            ]
+        };
+
+        function renderChips() {
+            const container = document.getElementById("quick-chips");
+            container.innerHTML = "";
+            for (const item of PRESETS[currentCategory]) {
+                const btn = document.createElement("button");
+                btn.className = "chip";
+                btn.innerText = item.label;
+                btn.onclick = () => {
+                    if (currentCategory === "voice") {
+                        document.getElementById("speech-text").value = item.text;
+                    } else {
+                        document.getElementById("prompt").value = item.text;
+                        if (item.lyrics) {
+                            document.getElementById("lyrics").value = item.lyrics;
+                        } else {
+                            document.getElementById("lyrics").value = "";
+                        }
+                    }
+                    if (item.dur) {
+                        document.getElementById("duration").value = item.dur;
+                        updateDurationLabel(item.dur);
+                    }
+                };
+                container.appendChild(btn);
+            }
+        }
+
+        function setCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            const durInput = document.getElementById("duration");
+            const overlayRow = document.getElementById("music-overlay-row");
+            const voiceSec = document.getElementById("voice-section");
+            const promptSec = document.getElementById("prompt-section");
+            const lyricsSec = document.getElementById("lyrics-section");
+            const styleRow = document.getElementById("style-row");
+
+            if (cat === "sfx") {
+                durInput.min = 0.5; durInput.max = 10; durInput.step = 0.5; durInput.value = 2.0;
+                overlayRow.style.display = "none";
+                voiceSec.style.display = "none";
+                promptSec.style.display = "block";
+                lyricsSec.style.display = "none";
+                styleRow.style.display = "grid";
+            } else if (cat === "voice") {
+                durInput.min = 5; durInput.max = 60; durInput.step = 5; durInput.value = 15;
+                overlayRow.style.display = "grid";
+                voiceSec.style.display = "block";
+                promptSec.style.display = "none";
+                lyricsSec.style.display = "none";
+                styleRow.style.display = "none";
+            } else if (cat === "music") {
+                durInput.min = 10; durInput.max = 300; durInput.step = 5; durInput.value = 30;
+                overlayRow.style.display = "grid";
+                voiceSec.style.display = "none";
+                promptSec.style.display = "block";
+                lyricsSec.style.display = "block";
+                styleRow.style.display = "grid";
+            } else {
+                durInput.min = 10; durInput.max = 300; durInput.step = 5; durInput.value = 30;
+                overlayRow.style.display = "none";
+                voiceSec.style.display = "none";
+                promptSec.style.display = "block";
+                lyricsSec.style.display = "none";
+                styleRow.style.display = "grid";
+            }
+            document.getElementById("voice-controls").style.display = (cat === "music" || cat === "voice") ? "block" : "none";
+            updateDurationLabel(durInput.value);
+            renderChips();
+            if (PRESETS[cat][0]) {
+                if (cat === "voice") {
+                    document.getElementById("speech-text").value = PRESETS[cat][0].text;
+                } else {
+                    document.getElementById("prompt").value = PRESETS[cat][0].text;
+                    document.getElementById("lyrics").value = PRESETS[cat][0].lyrics || "";
+                }
+            }
+        }
+
+        function updateDurationLabel(val) {
+            const secs = parseFloat(val);
+            if (secs < 60) {
+                document.getElementById("dur-val").innerText = secs + "s";
+            } else {
+                const m = Math.floor(secs / 60);
+                const s = Math.round(secs % 60);
+                document.getElementById("dur-val").innerText = `${m}m ${s > 0 ? s + "s" : ""}`;
+            }
+        }
+
+        function fmtSigned(v, suffix) {
+            const n = parseInt(v) || 0;
+            return (n >= 0 ? "+" : "") + n + suffix;
+        }
+
+        async function loadVoiceProfiles() {
+            const fallback = [
+                { id: "masc_normal", label: "Masculina normal" },
+                { id: "masc_grossa", label: "Masculina grossa/grave" },
+                { id: "masc_fina", label: "Masculina fina/aguda" },
+                { id: "fem_normal", label: "Feminina normal" },
+                { id: "fem_grossa", label: "Feminina grossa/grave" },
+                { id: "fem_fina", label: "Feminina fina/aguda" },
+                { id: "narrador", label: "Narrador épico" },
+                { id: "robo_masc", label: "Robô masculino" },
+                { id: "robo_fem", label: "Robô feminino" },
+                { id: "monstro", label: "Monstro / fera" }
+            ];
+            let profiles = fallback;
+            try {
+                const res = await fetch("/api/voice-profiles");
+                const data = await res.json();
+                if (data.profiles && data.profiles.length) profiles = data.profiles;
+            } catch (e) {}
+            document.querySelectorAll(".voice-profile-select").forEach(sel => {
+                const prev = sel.value;
+                sel.innerHTML = "";
+                profiles.forEach(p => {
+                    const opt = document.createElement("option");
+                    opt.value = p.id;
+                    opt.innerText = p.label + (p.gender ? ` (${p.gender}${p.thickness && p.thickness !== "normal" ? ", " + p.thickness : ""})` : "");
+                    sel.appendChild(opt);
+                });
+                if (prev) sel.value = prev;
+            });
+        }
+
+        async function loadCharacters() {
+            try {
+                const res = await fetch("/api/characters");
+                const data = await res.json();
+                const chars = data.characters || [];
+                const sel = document.getElementById("voice-character");
+                sel.innerHTML = "";
+                const noneOpt = document.createElement("option");
+                noneOpt.value = "";
+                noneOpt.innerText = "Nenhum — usar o tipo de voz acima";
+                sel.appendChild(noneOpt);
+                chars.forEach(c => {
+                    const opt = document.createElement("option");
+                    opt.value = c.name;
+                    opt.innerText = c.name + (c.voice_profile ? ` (${c.voice_profile})` : "");
+                    sel.appendChild(opt);
+                });
+                const list = document.getElementById("cast-list");
+                list.innerHTML = "";
+                if (!chars.length) {
+                    list.innerHTML = '<span style="color: var(--muted); font-size: 0.82rem;">Nenhum personagem. Crie abaixo.</span>';
+                }
+                chars.forEach(c => {
+                    const wrap = document.createElement("span");
+                    wrap.className = "chip";
+                    wrap.innerHTML = "";
+                    const label = document.createElement("span");
+                    label.innerText = `${c.name} • ${c.voice_profile || ""}${c.voice_effect ? " • " + c.voice_effect : ""} `;
+                    const del = document.createElement("button");
+                    del.innerText = "✕";
+                    del.title = "Excluir personagem";
+                    del.style.cssText = "background:transparent;border:none;color:#f87171;cursor:pointer;font-weight:700;";
+                    del.onclick = () => deleteCharacter(c.name);
+                    wrap.appendChild(label);
+                    wrap.appendChild(del);
+                    list.appendChild(wrap);
+                });
+                return chars;
+            } catch (e) { return []; }
+        }
+
+        async function saveCharacter() {
+            const name = document.getElementById("char-name").value.trim();
+            if (!name) { alert("Digite o nome do personagem."); return; }
+            const payload = {
+                name,
+                voice_profile: document.getElementById("char-profile").value,
+                voice_effect: document.getElementById("char-effect").value,
+                pitch_offset: "+0Hz",
+                rate_offset: "+0%",
+                description: ""
+            };
+            try {
+                await fetch("/api/characters", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+                await loadCharacters();
+                document.getElementById("voice-character").value = name;
+            } catch (e) { alert("Erro ao salvar personagem."); }
+        }
+
+        async function deleteCharacter(name) {
+            try {
+                await fetch("/api/characters/delete", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name }) });
+                await loadCharacters();
+            } catch (e) {}
+        }
+
+        async function generateDialogue() {
+            const raw = document.getElementById("dialogue-script").value;
+            const lines = raw.split("\n").map(s => s.trim()).filter(Boolean).map(line => {
+                const idx = line.indexOf(":");
+                if (idx > 0 && idx < 40) {
+                    return { character: line.slice(0, idx).trim(), text: line.slice(idx + 1).trim() };
+                }
+                return { character: "Narrador", text: line };
+            }).filter(l => l.text);
+            const info = document.getElementById("info-text");
+            if (!lines.length) { info.innerText = "Escreva pelo menos uma fala na cena."; return; }
+            info.className = "status-msg";
+            info.innerText = "Gerando vozes dos personagens e montando a cena...";
+            try {
+                const res = await fetch("/api/generate-dialogue", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ lines, gap_sec: 0.5, normalize: true })
+                });
+                const data = await res.json();
+                if (data.status === "success") {
+                    showResult(data.files, data.primary_url, `Diálogo gerado! ${lines.length} falas (${data.duration}s) [${data.version || ""}]`, data.blueprint);
+                } else {
+                    info.className = "status-msg error";
+                    info.innerText = data.message || "Erro ao gerar diálogo.";
+                }
+            } catch (e) {
+                info.className = "status-msg error";
+                info.innerText = "Falha de comunicação com o servidor local (porta 8080).";
+            }
+        }
+
+        async function loadHealth() {
+            try {
+                const res = await fetch("/api/health");
+                const data = await res.json();
+                const bOll = document.getElementById("badge-ollama");
+                const bFf = document.getElementById("badge-ffmpeg");
+                const sel = document.getElementById("ollama-model");
+
+                if (data.ollama && data.ollama.connected) {
+                    bOll.innerText = `Ollama: Online (${data.ollama.models.length} modelos) | Server ${data.version || "?"}`;
+                    bOll.className = "badge ok";
+                    sel.innerHTML = "";
+                    data.ollama.models.forEach(m => {
+                        const opt = document.createElement("option");
+                        opt.value = m; opt.innerText = m;
+                        sel.appendChild(opt);
+                    });
+                } else {
+                    bOll.innerText = "Ollama: Offline";
+                    bOll.className = "badge err";
+                }
+
+                if (data.ffmpeg && data.ffmpeg.available) {
+                    bFf.innerText = "FFmpeg: Pronto";
+                    bFf.className = "badge ok";
+                } else {
+                    bFf.innerText = "FFmpeg: Ausente";
+                    bFf.className = "badge err";
+                }
+            } catch (e) {}
+        }
+
+        async function loadTracks() {
+            try {
+                const res = await fetch("/api/tracks");
+                const data = await res.json();
+                const mixA = document.getElementById("mix-a");
+                const mixB = document.getElementById("mix-b");
+                mixA.innerHTML = ""; mixB.innerHTML = "";
+                (data.tracks || []).forEach((t, i) => {
+                    const optA = new Option(`${t.filename} (${t.size_kb} KB)`, t.filename);
+                    const optB = new Option(`${t.filename} (${t.size_kb} KB)`, t.filename);
+                    mixA.add(optA); mixB.add(optB);
+                });
+                if (mixB.options.length > 1) mixB.selectedIndex = 1;
+            } catch (e) {}
+        }
+
+        function showResult(files, primaryUrl, infoLabel, blueprintObj) {
+            const info = document.getElementById("info-text");
+            const player = document.getElementById("audio-player");
+            info.className = "status-msg";
+            info.innerText = infoLabel;
+
+            if (primaryUrl) {
+                lastGeneratedFile = primaryUrl.split("/").pop();
+                player.src = primaryUrl + "?t=" + Date.now();
+                player.style.display = "block";
+                player.load();
+                player.play().catch(() => {});
+            }
+
+            ["wav", "ogg", "mp3", "mid"].forEach(fmt => {
+                const el = document.getElementById("dl-" + fmt);
+                if (files && files[fmt]) {
+                    el.href = files[fmt];
+                    el.style.display = "block";
+                } else {
+                    el.style.display = "none";
+                }
+            });
+
+            if (blueprintObj) {
+                document.getElementById("blueprint-view").innerText = JSON.stringify(blueprintObj, null, 2);
+            }
+            loadTracks();
+        }
+
+        async function generateAudio() {
+            const btn = document.getElementById("gen-btn");
+            const loader = document.getElementById("loader");
+            const info = document.getElementById("info-text");
+
+            btn.disabled = true;
+            loader.style.display = "block";
+            info.className = "status-msg";
+            info.innerText = "Sintetizando instrumental, vocais neurais e aplicando FFmpeg...";
+
+            const payload = {
+                prompt: document.getElementById("prompt").value,
+                category: currentCategory,
+                style: document.getElementById("style").value,
+                instruments: document.getElementById("instruments").value,
+                duration: parseFloat(document.getElementById("duration").value),
+                model: document.getElementById("ollama-model").value || "",
+                ambient_overlay: document.getElementById("ambient-overlay").value,
+                overlay_volume: parseFloat(document.getElementById("overlay-vol").value),
+                normalize: true,
+                speech_text: document.getElementById("speech-text").value,
+                voice_preset: document.getElementById("voice-profile").value,
+                voice_effect: document.getElementById("voice-effect").value,
+                pitch_offset: fmtSigned(document.getElementById("pitch-offset").value, "Hz"),
+                rate_offset: fmtSigned(document.getElementById("rate-offset").value, "%"),
+                radio_filter: false,
+                character: document.getElementById("voice-character").value,
+                lyrics: document.getElementById("lyrics").value
+            };
+
+            try {
+                const res = await fetch("/api/generate", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                loader.style.display = "none";
+                btn.disabled = false;
+
+                if (data.status === "success") {
+                    const vocalInfo = data.vocal_mixed === true ? " | COM VOCAL CANTADO" : (data.vocal_error ? ` | VOCAL FALHOU: ${data.vocal_error}` : "");
+                    showResult(data.files, data.primary_url, `Sucesso! Categoria: ${data.category} (${data.duration}s)${vocalInfo} [${data.version || ""}]`, data.blueprint);
+                } else {
+                    info.className = "status-msg error";
+                    info.innerText = data.message || "Erro ao gerar áudio.";
+                }
+            } catch (e) {
+                loader.style.display = "none";
+                btn.disabled = false;
+                info.className = "status-msg error";
+                info.innerText = "Falha de comunicação com o servidor local (porta 8080).";
+            }
+        }
+
+        async function mixSelected() {
+            const track_a = document.getElementById("mix-a").value;
+            const track_b = document.getElementById("mix-b").value;
+            const info = document.getElementById("info-text");
+            if (!track_a || !track_b) return;
+            info.innerText = "Mixando faixas com FFmpeg...";
+            try {
+                const res = await fetch("/api/mix", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ track_a, track_b, vol_a: 1.0, vol_b: 0.5 })
+                });
+                const data = await res.json();
+                if (data.status === "success") {
+                    showResult(data.files, data.primary_url, `Remix concluído: ${track_a} + ${track_b}`, null);
+                } else {
+                    info.className = "status-msg error";
+                    info.innerText = data.message || "Erro na mixagem.";
+                }
+            } catch (e) {
+                info.className = "status-msg error";
+                info.innerText = "Erro de conexão ao mixar.";
+            }
+        }
+
+        async function exportToGodot() {
+            const godot_dir = document.getElementById("godot-path").value.trim();
+            const msg = document.getElementById("godot-msg");
+            if (!godot_dir) { msg.innerText = "Informe o caminho da pasta de áudio do seu projeto Godot."; return; }
+            if (!lastGeneratedFile) { msg.innerText = "Gere um áudio primeiro antes de exportar."; return; }
+            try {
+                const res = await fetch("/api/export-godot", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ filename: lastGeneratedFile, godot_dir })
+                });
+                const data = await res.json();
+                if (data.status === "success") {
+                    msg.style.color = "#34d399";
+                    msg.innerText = `Copiado com sucesso para: ${data.copied_to}`;
+                } else {
+                    msg.style.color = "#f87171";
+                    msg.innerText = data.message || "Erro ao copiar.";
+                }
+            } catch (e) {
+                msg.style.color = "#f87171";
+                msg.innerText = "Erro de conexão ao exportar para Godot.";
+            }
+        }
+
+        renderChips();
+        loadHealth();
+        loadTracks();
+        loadVoiceProfiles();
+        loadCharacters();
+    </script>
+</body>
+</html>

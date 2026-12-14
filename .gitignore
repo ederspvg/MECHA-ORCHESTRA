@@ -1,0 +1,14 @@
+# Ambiente virtual e caches Python
+venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Saídas geradas (áudios, relatórios, proveniência, trabalho temporário)
+output/*
+!output/.gitkeep
+
+# Logs e arquivos locais de sistema
+*.log
+.DS_Store
+Thumbs.db

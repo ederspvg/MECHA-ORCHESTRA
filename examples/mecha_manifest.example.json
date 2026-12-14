@@ -1,0 +1,56 @@
+{
+  "contract_version": 1,
+  "defaults": {
+    "music": { "loop": true, "loudness_lufs": -16 },
+    "ambience": { "loop": true, "loudness_lufs": -16 },
+    "sfx": { "loop": false, "loudness_lufs": -18 },
+    "voice": { "loudness_lufs": -16 },
+    "song": { "loudness_lufs": -16 }
+  },
+  "items": [
+    {
+      "id": "music_serra_mist",
+      "type": "music",
+      "out": "music/music_serra_mist.ogg",
+      "prompt": "Dark cinematic orchestral-electronic theme for misty mountains at dawn, slow pulsing strings and deep synth pad, tense and spacious",
+      "duration_s": 20,
+      "loop": true,
+      "stems": ["pad", "pulse", "motif"],
+      "seed": 42
+    },
+    {
+      "id": "sfx_heartbeat",
+      "type": "sfx",
+      "out": "sfx/sfx_heartbeat.ogg",
+      "prompt": "Slow deep heartbeat thump, low and heavy",
+      "duration_s": 2,
+      "loop": true,
+      "seed": 7
+    },
+    {
+      "id": "ambience_floresta",
+      "type": "ambience",
+      "out": "ambience/ambience_floresta.ogg",
+      "prompt": "Calm morning forest ambience with gentle wind in leaves and distant birds",
+      "duration_s": 15,
+      "loop": true
+    },
+    {
+      "id": "fala_clara_01",
+      "type": "voice",
+      "out": "voice/fala_clara_01.ogg",
+      "character_id": "clara",
+      "text": "Tem alguém aí? Eu ouvi um barulho estranho atrás da serra.",
+      "emotion": "assustada"
+    },
+    {
+      "id": "tema_cantado",
+      "type": "song",
+      "out": "music/tema_cantado.ogg",
+      "character_id": "clara",
+      "style_prompt": "Dark synthwave song with driving analog bass and tense pads",
+      "duration_s": 20,
+      "lyrics": "[verso]\nCorrendo na noite sem parar\nO motor ronca sem parar\n[refrão]\nNeon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+import sys
+import os
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+import argparse
+import json
+import uuid
+from pathlib import Path
+
+from mcps.mecha_audio import (
+    MechaError,
+    WORK_ROOT,
+    health_data,
+    load_characters,
+    run_manifest,
+    run_selftest_sync,
+)
+
+
+def _ndjson(payload: dict) -> None:
+    print(json.dumps(payload, ensure_ascii=False), flush=True)
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(prog="mecha_audio_cli", description="MECHA-ORCHESTRA headless (lote/headless)")
+    parser.add_argument("--manifest", dest="manifest", default="", help="Caminho do manifest JSON")
+    parser.add_argument("--out-root", dest="out_root", default="", help="Raiz de saída (deve estar nas allowed_roots)")
+    parser.add_argument("--only", dest="only", default="", help="IDs separados por vírgula (regenera só estes)")
+    parser.add_argument("--force", action="store_true", help="Regenera mesmo com hash igual")
+    parser.add_argument("--health", action="store_true", help="Mostra health e sai")
+    parser.add_argument("--selftest", action="store_true", help="Roda smoke test ponta a ponta")
+    parser.add_argument("--list-voices", action="store_true", help="Lista personagens/vozes")
+    args = parser.parse_args(argv)
+
+    try:
+        if args.health:
+            _ndjson({"kind": "health", "health": health_data()})
+            _ndjson({"status": "ok", **health_data()})
+            return 0
+
+        if args.list_voices:
+            chars = load_characters()
+            _ndjson({"kind": "voices", "count": len(chars)})
+            _ndjson({"status": "ok", "voices": chars, "count": len(chars)})
+            return 0
+
+        if args.selftest:
+            def _prog(pct, stage):
+                _ndjson({"kind": "progress", "progress_pct": pct, "stage": stage})
+
+            result = run_selftest_sync(progress=_prog)
+            _ndjson({"kind": "selftest_done", **result})
+            _ndjson({"status": "ok", **result})
+            return 0 if result.get("ok") else 1
+
+        if not args.manifest:
+            parser.error("--manifest é obrigatório (ou use --health/--selftest/--list-voices)")
+
+        only = [s.strip() for s in args.only.split(",") if s.strip()] or None
+        job_tag = uuid.uuid4().hex[:12]
+
+        def _cb(ev: dict) -> None:
+            _ndjson({"kind": ev.get("kind", "progress"), **ev})
+
+        result = run_manifest(
+            manifest_path=args.manifest,
+            out_root=args.out_root or None,
+            only=only,
+            force=bool(args.force),
+            work_root=WORK_ROOT / job_tag,
+            progress_cb=_cb,
+        )
+        final = {
+            "status": "ok" if result.get("failed", 0) == 0 else ("partial" if result.get("ok", 0) + result.get("skipped", 0) > 0 else "error"),
+            "report_path": result.get("report_path"),
+            "total": result.get("total", 0),
+            "ok": result.get("ok", 0),
+            "skipped": result.get("skipped", 0),
+            "failed": result.get("failed", 0),
+            "items": result.get("items", []),
+        }
+        _ndjson({"kind": "final", **final})
+        print(json.dumps(final, ensure_ascii=False), flush=True)
+        if final["failed"] == 0:
+            return 0
+        if final["ok"] + final["skipped"] > 0:
+            return 2
+        return 1
+
+    except MechaError as e:
+        final = {
+            "status": "error",
+            "error": e.to_dict(),
+            "total": 0, "ok": 0, "skipped": 0, "failed": 0, "items": [],
+        }
+        _ndjson({"kind": "error", "error": e.to_dict()})
+        print(json.dumps(final, ensure_ascii=False), flush=True)
+        return 1
+    except SystemExit:
+        raise
+    except Exception as e:
+        final = {
+            "status": "error",
+            "error": {"code": "GENERATION_FAILED", "message": str(e)[:800]},
+            "total": 0, "ok": 0, "skipped": 0, "failed": 0, "items": [],
+        }
+        _ndjson({"kind": "error", "error": final["error"]})
+        print(json.dumps(final, ensure_ascii=False), flush=True)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
