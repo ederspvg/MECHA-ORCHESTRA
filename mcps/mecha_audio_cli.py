@@ -1,5 +1,5 @@
-import sys
 import os
+import sys
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
@@ -8,11 +8,10 @@ if PROJECT_ROOT not in sys.path:
 import argparse
 import json
 import uuid
-from pathlib import Path
 
 from mcps.mecha_audio import (
-    MechaError,
     WORK_ROOT,
+    MechaError,
     health_data,
     load_characters,
     run_manifest,

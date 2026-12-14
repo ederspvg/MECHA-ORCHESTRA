@@ -1,15 +1,14 @@
 import json
-import os
 import shutil
 import subprocess
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import numpy as np
 from scipy.io import wavfile as _scipy_wavfile
 
 
-def check_ffmpeg_health() -> Dict[str, Any]:
+def check_ffmpeg_health() -> dict[str, Any]:
     exe = shutil.which("ffmpeg")
     if not exe:
         return {"available": False, "path": None, "version": None}
@@ -28,7 +27,7 @@ def check_ffmpeg_health() -> Dict[str, Any]:
         return {"available": False, "path": exe, "error": str(e)}
 
 
-def get_audio_info(file_path: str) -> Dict[str, Any]:
+def get_audio_info(file_path: str) -> dict[str, Any]:
     path = Path(file_path).resolve()
     if not path.exists():
         return {"ok": False, "error": f"Arquivo não encontrado: {path}"}
@@ -57,11 +56,11 @@ def optimize_and_export(
     output_dir: str,
     base_name: str,
     normalize: bool = True,
-    export_formats: List[str] | None = None,
+    export_formats: list[str] | None = None,
     loudnorm_i: float = -16.0,
     loudnorm_tp: float = -1.5,
     ogg_quality: int = 6,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """
     Uses FFMPEG to normalize audio (EBU R128 / loudnorm ou gentle limiter) e converter
     para WAV (Godot SFX), OGG Vorbis (Godot Music/Loop) e MP3 (YouTube).
@@ -84,8 +83,8 @@ def optimize_and_export(
 
     af_chain = f"highpass=f=25,loudnorm=I={float(loudnorm_i):.2f}:TP={float(loudnorm_tp):.2f}:LRA=11" if normalize else "highpass=f=25"
 
-    results: Dict[str, str] = {}
-    errors: List[str] = []
+    results: dict[str, str] = {}
+    errors: list[str] = []
 
     for fmt in export_formats:
         fmt_clean = fmt.lower().strip()
@@ -147,7 +146,7 @@ def prepare_looped_vocal(
     intro_sec: float = 1.0,
     gap_sec: float = 0.6,
     sr_target: int = 44100,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """
     Repete a frase vocal (com pequenos silêncios entre repetições) ao longo de toda a
     duração da música, começando após o intro. Sem isso, um vocal TTS de ~2-3s fica
@@ -216,14 +215,14 @@ def _read_mono_float(path: str, sr_target: int = 44100) -> np.ndarray:
 
 
 def assemble_vocal_track(
-    clip_paths: List[str],
+    clip_paths: list[str],
     target_duration: float,
     out_path: str,
     intro_sec: float = 1.0,
     gap_sec: float = 0.5,
-    loop_from_index: Optional[int] = None,
+    loop_from_index: int | None = None,
     sr_target: int = 44100,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """
     Monta a pista vocal a partir de vários clipes (seções da letra ou falas):
     toca os clipes em ordem a partir de `intro_sec`, com `gap_sec` entre eles.
@@ -244,7 +243,7 @@ def assemble_vocal_track(
         buf = np.zeros(total_n, dtype=np.float64)
         gap = int(float(gap_sec) * sr_target)
         pos = int(float(intro_sec) * sr_target)
-        segments: List[Dict[str, Any]] = []
+        segments: list[dict[str, Any]] = []
 
         idx = 0
         guard = 0
@@ -292,7 +291,7 @@ def mix_vocal_with_music(
     output_path: str,
     vocal_volume: float = 1.4,
     music_duck_volume: float = 0.55,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """
     Mixagem dedicada voz-sobre-música:
     - sidechaincompress abaixa a música enquanto a voz canta (ducking audível)
@@ -361,7 +360,7 @@ def mix_audio_tracks(
     output_path: str,
     vol_a: float = 1.0,
     vol_b: float = 0.45,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     ffmpeg_exe = shutil.which("ffmpeg")
     if not ffmpeg_exe:
         return {"ok": False, "error": "FFMPEG não encontrado no PATH para mixagem."}
@@ -405,7 +404,7 @@ def mix_audio_tracks(
         return {"ok": False, "error": str(e)}
 
 
-def export_to_godot_folder(source_file: str, godot_dir: str, target_filename: str | None = None) -> Dict[str, Any]:
+def export_to_godot_folder(source_file: str, godot_dir: str, target_filename: str | None = None) -> dict[str, Any]:
     src = Path(source_file).resolve()
     if not src.exists():
         return {"ok": False, "error": f"Arquivo de origem não encontrado: {src}"}

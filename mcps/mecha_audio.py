@@ -1,5 +1,5 @@
-import sys
 import os
+import sys
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if PROJECT_ROOT not in sys.path:
@@ -15,14 +15,14 @@ import threading
 import time
 import unicodedata
 import uuid
+from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any
 
 import numpy as np
-from scipy.io import wavfile as _scipy_wav
-
 from mcp.server.mcpserver import MCPServer
+from scipy.io import wavfile as _scipy_wav
 
 from audio_engine import synthesize_ambient, synthesize_music, synthesize_sfx
 from ffmpeg_tools import (
@@ -33,7 +33,11 @@ from ffmpeg_tools import (
     mix_vocal_with_music,
     optimize_and_export,
 )
-from ollama_bridge import check_ollama_health, generate_audio_blueprint, structure_lyrics
+from ollama_bridge import (
+    check_ollama_health,
+    generate_audio_blueprint,
+    structure_lyrics,
+)
 from tts_engine import (
     format_hz,
     format_rate,
@@ -78,7 +82,7 @@ EMOTION_ALIASES = {
     "sussurro": "whisper", "sussurrando": "whisper",
 }
 
-DEFAULT_CONFIG: Dict[str, Any] = {
+DEFAULT_CONFIG: dict[str, Any] = {
     "allowed_roots": ["<MECHA>/output"],
     "ceilings": {"sfx_s": 30, "music_s": 600, "ambience_s": 600, "song_s": 600, "voice_max_chars": 2000},
     "loudness_lufs": {"music": -16, "ambience": -16, "voice": -16, "sfx": -18, "song": -16},
@@ -92,7 +96,7 @@ class MechaError(Exception):
         self.code = code
         self.message = message
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {"code": self.code, "message": self.message}
 
 
@@ -115,7 +119,7 @@ def _slugify(text: str) -> str:
 # Config / allowed roots
 # ---------------------------------------------------------------------------
 
-def load_config() -> Dict[str, Any]:
+def load_config() -> dict[str, Any]:
     cfg = json.loads(json.dumps(DEFAULT_CONFIG))
     try:
         if CONFIG_PATH.exists():
@@ -138,10 +142,10 @@ def _resolve_root_token(token: str) -> Path:
     return p.resolve()
 
 
-def allowed_roots() -> List[Path]:
+def allowed_roots() -> list[Path]:
     cfg = load_config()
     roots = cfg.get("allowed_roots") or []
-    out: List[Path] = []
+    out: list[Path] = []
     for r in roots:
         try:
             out.append(_resolve_root_token(str(r)))
@@ -165,7 +169,7 @@ def validate_allowed(dest: Path) -> Path:
     raise _err("PATH_NOT_ALLOWED", f"Caminho fora das raízes permitidas: {resolved}")
 
 
-def resolve_destination(out_value: str, out_root: Optional[str | Path] = None) -> Path:
+def resolve_destination(out_value: str, out_root: str | Path | None = None) -> Path:
     if not out_value or not str(out_value).strip():
         raise _err("INVALID_ITEM", "Campo de saída (out/out_path/out_name) é obrigatório.")
     raw = str(out_value).strip()
@@ -188,8 +192,8 @@ def resolve_destination(out_value: str, out_root: Optional[str | Path] = None) -
 # Characters (characters.json preservado + campo id estável)
 # ---------------------------------------------------------------------------
 
-def load_characters() -> List[Dict[str, Any]]:
-    chars: List[Dict[str, Any]] = []
+def load_characters() -> list[dict[str, Any]]:
+    chars: list[dict[str, Any]] = []
     try:
         if CHARACTERS_PATH.exists():
             data = json.loads(CHARACTERS_PATH.read_text(encoding="utf-8"))
@@ -199,7 +203,7 @@ def load_characters() -> List[Dict[str, Any]]:
         chars = []
 
     changed = False
-    used: Dict[str, int] = {}
+    used: dict[str, int] = {}
     for c in chars:
         cid = str(c.get("id", "")).strip()
         if not cid:
@@ -222,11 +226,11 @@ def load_characters() -> List[Dict[str, Any]]:
     return chars
 
 
-def save_characters(chars: List[Dict[str, Any]]) -> None:
+def save_characters(chars: list[dict[str, Any]]) -> None:
     CHARACTERS_PATH.write_text(json.dumps(chars, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def find_character(character_id: str) -> Optional[Dict[str, Any]]:
+def find_character(character_id: str) -> dict[str, Any] | None:
     if not character_id:
         return None
     chars = load_characters()
@@ -244,7 +248,7 @@ def find_character(character_id: str) -> Optional[Dict[str, Any]]:
     return None
 
 
-def register_character(data: Dict[str, Any]) -> Dict[str, Any]:
+def register_character(data: dict[str, Any]) -> dict[str, Any]:
     cid = _slugify(str(data.get("id") or data.get("name") or ""))
     name = str(data.get("name") or "").strip() or cid
     profile = str(data.get("voice_profile") or "masc_normal")
@@ -272,7 +276,7 @@ def register_character(data: Dict[str, Any]) -> Dict[str, Any]:
     return entry
 
 
-def character_voice_config(character_id: str, pitch_offset: str = "+0Hz", rate_offset: str = "+0%", effect: str = "") -> Dict[str, Any]:
+def character_voice_config(character_id: str, pitch_offset: str = "+0Hz", rate_offset: str = "+0%", effect: str = "") -> dict[str, Any]:
     char = find_character(character_id)
     if char is None:
         raise _err("VOICE_NOT_FOUND", f"Personagem não encontrado: {character_id}")
@@ -289,7 +293,7 @@ def character_voice_config(character_id: str, pitch_offset: str = "+0Hz", rate_o
 # Medições (loudness / duração / loop)
 # ---------------------------------------------------------------------------
 
-def measure_loudness(file_path: str) -> Optional[Dict[str, float]]:
+def measure_loudness(file_path: str) -> dict[str, float] | None:
     exe = shutil.which("ffmpeg")
     if not exe:
         return None
@@ -308,7 +312,7 @@ def measure_loudness(file_path: str) -> Optional[Dict[str, float]]:
         return None
 
 
-def probe_duration(file_path: str) -> Optional[float]:
+def probe_duration(file_path: str) -> float | None:
     try:
         info = get_audio_info(str(file_path))
         return float(info.get("info", {}).get("format", {}).get("duration"))
@@ -353,7 +357,7 @@ def _make_loopable(src_wav: str, out_wav: str, fade_sec: float = 0.75) -> str:
     return str(out_p)
 
 
-def _loop_metrics(ogg_path: str, work_dir: Path, tag: str) -> Dict[str, Any]:
+def _loop_metrics(ogg_path: str, work_dir: Path, tag: str) -> dict[str, Any]:
     exe = shutil.which("ffmpeg")
     decoded = Path(work_dir) / f"{tag}_decoded.wav"
     if exe:
@@ -391,7 +395,7 @@ def _export_final(
     export_base: str,
     target_lufs: float,
     loop: bool,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Normaliza (loudnorm iterativo até a tolerância), converte p/ OGG q4 via
     optimize_and_export e copia p/ o destino via export_to_godot_folder."""
     work_dir = Path(work_dir)
@@ -403,8 +407,8 @@ def _export_final(
 
     cur_i = float(target_lufs)
     cur_tp = -1.5
-    meas: Optional[Dict[str, float]] = None
-    ogg_path: Optional[Path] = None
+    meas: dict[str, float] | None = None
+    ogg_path: Path | None = None
     for _attempt in range(3):
         ff = optimize_and_export(
             src, str(work_dir), export_base, True, ["ogg"],
@@ -464,12 +468,12 @@ def _make_stem_raw(source_wav: str, stem: str, out_wav: str) -> str:
 # Geração por tipo (retorna wav primário em work_dir + metadados)
 # ---------------------------------------------------------------------------
 
-def _check_cancel(cancel_check: Optional[Callable[[], None]]) -> None:
+def _check_cancel(cancel_check: Callable[[], None] | None) -> None:
     if cancel_check:
         cancel_check()
 
 
-def _gen_music_like(item: Dict[str, Any], work_dir: Path, progress: Callable, cancel_check) -> Dict[str, Any]:
+def _gen_music_like(item: dict[str, Any], work_dir: Path, progress: Callable, cancel_check) -> dict[str, Any]:
     prompt = str(item.get("prompt") or item.get("style_prompt") or "")
     duration = float(item.get("duration_s") or 30.0)
     bp = generate_audio_blueprint(
@@ -505,7 +509,7 @@ def _gen_music_like(item: Dict[str, Any], work_dir: Path, progress: Callable, ca
     }
 
 
-def _gen_sfx_like(item: Dict[str, Any], work_dir: Path, progress: Callable, cancel_check) -> Dict[str, Any]:
+def _gen_sfx_like(item: dict[str, Any], work_dir: Path, progress: Callable, cancel_check) -> dict[str, Any]:
     prompt = str(item.get("prompt") or "")
     duration = float(item.get("duration_s") or 2.0)
     bp = generate_audio_blueprint(prompt=prompt, category="sfx", duration=duration, model=str(item.get("model") or ""))
@@ -516,7 +520,7 @@ def _gen_sfx_like(item: Dict[str, Any], work_dir: Path, progress: Callable, canc
     return {"raw_wav": raw, "blueprint": bp, "seed_used": None, "model_name": bp.get("model_used") or "procedural-fallback"}
 
 
-def _gen_ambience_like(item: Dict[str, Any], work_dir: Path, progress: Callable, cancel_check) -> Dict[str, Any]:
+def _gen_ambience_like(item: dict[str, Any], work_dir: Path, progress: Callable, cancel_check) -> dict[str, Any]:
     prompt = str(item.get("prompt") or "")
     duration = float(item.get("duration_s") or 60.0)
     bp = generate_audio_blueprint(prompt=prompt, category="ambient", duration=duration, model=str(item.get("model") or ""))
@@ -527,9 +531,9 @@ def _gen_ambience_like(item: Dict[str, Any], work_dir: Path, progress: Callable,
     return {"raw_wav": raw, "blueprint": bp, "seed_used": None, "model_name": bp.get("model_used") or "procedural-fallback"}
 
 
-def _chunk_text(text: str, max_chars: int = 550) -> List[str]:
+def _chunk_text(text: str, max_chars: int = 550) -> list[str]:
     sentences = re.findall(r"[^.!?\n]+[.!?]*\s*", text)
-    chunks: List[str] = []
+    chunks: list[str] = []
     cur = ""
     for s in sentences:
         s = s.strip()
@@ -560,7 +564,7 @@ def _emotion_offsets(emotion: str) -> tuple[int, int]:
     return EMOTION_OFFSETS[key]
 
 
-def _gen_voice_like(item: Dict[str, Any], work_dir: Path, progress: Callable, cancel_check) -> Dict[str, Any]:
+def _gen_voice_like(item: dict[str, Any], work_dir: Path, progress: Callable, cancel_check) -> dict[str, Any]:
     text = str(item.get("text") or "")
     cfg = character_voice_config(
         str(item.get("character_id") or ""),
@@ -576,8 +580,8 @@ def _gen_voice_like(item: Dict[str, Any], work_dir: Path, progress: Callable, ca
 
     chunks = _chunk_text(text)
     progress(35, "sintetizando voz")
-    clip_paths: List[str] = []
-    chunk_meta: List[Dict[str, Any]] = []
+    clip_paths: list[str] = []
+    chunk_meta: list[dict[str, Any]] = []
     for i, chunk in enumerate(chunks):
         _check_cancel(cancel_check)
         cw = str(Path(work_dir) / f"voice_chunk{i}.wav")
@@ -624,10 +628,10 @@ _SECTION_ALIASES = {
 }
 
 
-def _parse_song_sections(lyrics: str) -> List[Dict[str, Any]]:
-    sections: List[Dict[str, Any]] = []
+def _parse_song_sections(lyrics: str) -> list[dict[str, Any]]:
+    sections: list[dict[str, Any]] = []
     current_type = "verse"
-    current_lines: List[str] = []
+    current_lines: list[str] = []
 
     def flush():
         text = "\n".join(current_lines).strip()
@@ -649,7 +653,7 @@ def _parse_song_sections(lyrics: str) -> List[Dict[str, Any]]:
     return sections
 
 
-def _gen_song_like(item: Dict[str, Any], work_dir: Path, progress: Callable, cancel_check) -> Dict[str, Any]:
+def _gen_song_like(item: dict[str, Any], work_dir: Path, progress: Callable, cancel_check) -> dict[str, Any]:
     lyrics = str(item.get("lyrics") or "")
     style_prompt = str(item.get("style_prompt") or item.get("prompt") or "")
     character_id = str(item.get("character_id") or "").strip()
@@ -660,7 +664,7 @@ def _gen_song_like(item: Dict[str, Any], work_dir: Path, progress: Callable, can
         structure_source = "bracket-sections"
         loop_from = next((i for i, s in enumerate(sections) if s["type"] == "chorus"), 0)
         prelim_bpm = float(item["bpm"]) if item.get("bpm") else 0.0
-        structure_info: Dict[str, Any] = {"source": structure_source, "loop_from_index": loop_from, "sections": sections}
+        structure_info: dict[str, Any] = {"source": structure_source, "loop_from_index": loop_from, "sections": sections}
     else:
         prelim_bpm = float(item["bpm"]) if item.get("bpm") else 0.0
         st = structure_lyrics(lyrics=lyrics, prompt=style_prompt, style=str(item.get("mood") or ""), duration=float(item.get("duration_s") or 30.0), bpm=prelim_bpm, model=str(item.get("model") or ""))
@@ -697,7 +701,7 @@ def _gen_song_like(item: Dict[str, Any], work_dir: Path, progress: Callable, can
     bpm_val = float(bp.get("bpm", 0) or 0)
     intro_sec = float(min(2.5, max(1.0, 240.0 / bpm_val))) if 40 <= bpm_val <= 200 else 1.0
 
-    clip_paths: List[str] = []
+    clip_paths: list[str] = []
     for si, sec in enumerate(sections):
         _check_cancel(cancel_check)
         progress(35, "sintetizando vocais da música")
@@ -759,7 +763,7 @@ _DISPATCH = {
 }
 
 
-def _execute_item(resolved: Dict[str, Any], work_dir: Path, progress: Callable, cancel_check) -> Dict[str, Any]:
+def _execute_item(resolved: dict[str, Any], work_dir: Path, progress: Callable, cancel_check) -> dict[str, Any]:
     work_dir = Path(work_dir)
     work_dir.mkdir(parents=True, exist_ok=True)
     started = _now_iso()
@@ -795,7 +799,7 @@ def _execute_item(resolved: Dict[str, Any], work_dir: Path, progress: Callable, 
         })
 
     finished = _now_iso()
-    report: Dict[str, Any] = {
+    report: dict[str, Any] = {
         "status": "ok",
         "path": str(dest),
         "duration_s": exp.get("duration_s"),
@@ -825,8 +829,8 @@ def _execute_item(resolved: Dict[str, Any], work_dir: Path, progress: Callable, 
 # Manifest: validação, resolução, hash, registro e execução em lote
 # ---------------------------------------------------------------------------
 
-def _defaults_for(defaults: Dict[str, Any], typ: str) -> Dict[str, Any]:
-    merged: Dict[str, Any] = {}
+def _defaults_for(defaults: dict[str, Any], typ: str) -> dict[str, Any]:
+    merged: dict[str, Any] = {}
     for k in ("duration_s", "loop", "seed", "loudness_lufs", "keep_work"):
         if k in defaults:
             merged[k] = defaults[k]
@@ -839,7 +843,7 @@ def _defaults_for(defaults: Dict[str, Any], typ: str) -> Dict[str, Any]:
     return merged
 
 
-def _loudness_target(item: Dict[str, Any], defaults_merged: Dict[str, Any], typ: str) -> float:
+def _loudness_target(item: dict[str, Any], defaults_merged: dict[str, Any], typ: str) -> float:
     cfg = load_config()
     for src in (item, defaults_merged):
         for k in ("loudness_lufs", "loudness_target", "loudness"):
@@ -852,12 +856,12 @@ def _loudness_target(item: Dict[str, Any], defaults_merged: Dict[str, Any], typ:
     return float(per_cfg if per_cfg is not None else -16.0)
 
 
-def compute_params_hash(resolved_like: Dict[str, Any]) -> str:
+def compute_params_hash(resolved_like: dict[str, Any]) -> str:
     canonical = json.dumps(resolved_like, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def _resolve_item(raw: Dict[str, Any], defaults: Dict[str, Any], out_root: Path) -> Dict[str, Any]:
+def _resolve_item(raw: dict[str, Any], defaults: dict[str, Any], out_root: Path) -> dict[str, Any]:
     if not isinstance(raw, dict):
         raise _err("INVALID_ITEM", "Item do manifest não é um objeto JSON.")
     item_id = str(raw.get("id") or "").strip()
@@ -915,7 +919,7 @@ def _resolve_item(raw: Dict[str, Any], defaults: Dict[str, Any], out_root: Path)
     loudness = _loudness_target(raw, dm, typ)
 
     # Snapshot de voz resolvida (para o hash mudar se o personagem mudar de voz)
-    voice_snapshot: Dict[str, Any] = {}
+    voice_snapshot: dict[str, Any] = {}
     if typ in ("voice", "song") and str(raw.get("character_id") or "").strip():
         ch = find_character(str(raw["character_id"]))
         if ch:
@@ -929,7 +933,7 @@ def _resolve_item(raw: Dict[str, Any], defaults: Dict[str, Any], out_root: Path)
         else:
             voice_snapshot = {"character_id": str(raw["character_id"]), "voice_profile": None}
 
-    resolved: Dict[str, Any] = {
+    resolved: dict[str, Any] = {
         "id": item_id,
         "type": typ,
         "out": str(out_value),
@@ -962,7 +966,7 @@ def _resolve_item(raw: Dict[str, Any], defaults: Dict[str, Any], out_root: Path)
     return resolved
 
 
-def validate_manifest(data: Any) -> Dict[str, Any]:
+def validate_manifest(data: Any) -> dict[str, Any]:
     if not isinstance(data, dict):
         raise _err("INVALID_MANIFEST", "Manifest não é um objeto JSON.")
     if data.get("contract_version") != CONTRACT_VERSION:
@@ -976,7 +980,7 @@ def validate_manifest(data: Any) -> Dict[str, Any]:
     return {"defaults": data.get("defaults") or {}, "items": items}
 
 
-def _load_registry(out_root: Path) -> Dict[str, Any]:
+def _load_registry(out_root: Path) -> dict[str, Any]:
     p = Path(out_root) / "mecha_registry.json"
     try:
         if p.exists():
@@ -987,14 +991,14 @@ def _load_registry(out_root: Path) -> Dict[str, Any]:
     return {}
 
 
-def _save_registry(out_root: Path, registry: Dict[str, Any]) -> None:
+def _save_registry(out_root: Path, registry: dict[str, Any]) -> None:
     p = Path(out_root) / "mecha_registry.json"
     tmp = p.with_suffix(".tmp.json")
     tmp.write_text(json.dumps(registry, ensure_ascii=False, indent=2), encoding="utf-8")
     tmp.replace(p)
 
 
-def _append_provenance(entry: Dict[str, Any]) -> None:
+def _append_provenance(entry: dict[str, Any]) -> None:
     try:
         OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
         with open(PROVENANCE_PATH, "a", encoding="utf-8") as f:
@@ -1005,14 +1009,14 @@ def _append_provenance(entry: Dict[str, Any]) -> None:
 
 def run_manifest(
     manifest_path: str,
-    out_root: Optional[str] = None,
-    only: Optional[List[str]] = None,
+    out_root: str | None = None,
+    only: list[str] | None = None,
     force: bool = False,
-    work_root: Optional[Path] = None,
-    progress_cb: Optional[Callable[[Dict[str, Any]], None]] = None,
-    cancel_check: Optional[Callable[[], None]] = None,
-) -> Dict[str, Any]:
-    def emit(kind: str, payload: Dict[str, Any]) -> None:
+    work_root: Path | None = None,
+    progress_cb: Callable[[dict[str, Any]], None] | None = None,
+    cancel_check: Callable[[], None] | None = None,
+) -> dict[str, Any]:
+    def emit(kind: str, payload: dict[str, Any]) -> None:
         if progress_cb:
             try:
                 progress_cb({"kind": kind, **payload})
@@ -1045,7 +1049,7 @@ def run_manifest(
     batch_work = Path(work_root) if work_root else (WORK_ROOT / uuid.uuid4().hex[:12])
     batch_work.mkdir(parents=True, exist_ok=True)
 
-    report_items: List[Dict[str, Any]] = []
+    report_items: list[dict[str, Any]] = []
     started_all = _now_iso()
 
     for raw in raw_items:
@@ -1159,7 +1163,7 @@ def run_manifest(
     }
 
 
-def _execute_single(item: Dict[str, Any], job_id: str, progress: Callable, cancel_check) -> Dict[str, Any]:
+def _execute_single(item: dict[str, Any], job_id: str, progress: Callable, cancel_check) -> dict[str, Any]:
     root = default_out_root()
     resolved = _resolve_item(item, {}, root)
     dest = Path(resolved["dest_path"])
@@ -1192,7 +1196,7 @@ def _execute_single(item: Dict[str, Any], job_id: str, progress: Callable, cance
     return entry
 
 
-def run_selftest_sync(progress: Optional[Callable] = None, cancel_check=None) -> Dict[str, Any]:
+def run_selftest_sync(progress: Callable | None = None, cancel_check=None) -> dict[str, Any]:
     def _prog(pct, stage):
         if progress:
             progress(pct, stage)
@@ -1232,22 +1236,22 @@ class _Job:
         self.status = "queued"
         self.progress_pct = 0
         self.stage = "queued"
-        self.started_at: Optional[str] = None
-        self.finished_at: Optional[str] = None
-        self.result: Optional[Dict[str, Any]] = None
-        self.error: Optional[Dict[str, Any]] = None
+        self.started_at: str | None = None
+        self.finished_at: str | None = None
+        self.result: dict[str, Any] | None = None
+        self.error: dict[str, Any] | None = None
         self.event = threading.Event()
         self.cancel_event = threading.Event()
-        self.elapsed_s: Optional[float] = None
+        self.elapsed_s: float | None = None
 
 
 class JobManager:
     def __init__(self):
-        self._queue: "queue.Queue[str]" = queue.Queue()
-        self._jobs: Dict[str, _Job] = {}
+        self._queue: queue.Queue[str] = queue.Queue()
+        self._jobs: dict[str, _Job] = {}
         self._lock = threading.Lock()
-        self._worker: Optional[threading.Thread] = None
-        self._stats: Dict[str, List[float]] = {}
+        self._worker: threading.Thread | None = None
+        self._stats: dict[str, list[float]] = {}
 
     def _ensure_worker(self):
         if self._worker is None or not self._worker.is_alive():
@@ -1262,7 +1266,7 @@ class JobManager:
         self._queue.put(job.id)
         return job
 
-    def snapshot(self, job_id: str) -> Optional[Dict[str, Any]]:
+    def snapshot(self, job_id: str) -> dict[str, Any] | None:
         with self._lock:
             job = self._jobs.get(job_id)
             if job is None:
@@ -1278,17 +1282,17 @@ class JobManager:
                 "error": job.error,
             }
 
-    def counts(self) -> Dict[str, int]:
+    def counts(self) -> dict[str, int]:
         with self._lock:
             running = sum(1 for j in self._jobs.values() if j.status == "running")
             pending = sum(1 for j in self._jobs.values() if j.status == "queued")
         return {"running": running, "pending": pending}
 
-    def averages(self) -> Dict[str, float]:
+    def averages(self) -> dict[str, float]:
         with self._lock:
             return {k: round(sum(v) / len(v), 2) for k, v in self._stats.items() if v}
 
-    def cancel(self, job_id: str) -> Optional[Dict[str, Any]]:
+    def cancel(self, job_id: str) -> dict[str, Any] | None:
         with self._lock:
             job = self._jobs.get(job_id)
             if job is None:
@@ -1363,7 +1367,7 @@ class JobManager:
 JOB_MANAGER = JobManager()
 
 
-def _submit_and_wait(kind: str, fn, wait: bool = True, timeout_s: float = 600) -> Dict[str, Any]:
+def _submit_and_wait(kind: str, fn, wait: bool = True, timeout_s: float = 600) -> dict[str, Any]:
     job = JOB_MANAGER.submit(kind, fn)
     if not wait:
         return {"job_id": job.id, "status": "queued"}
@@ -1378,7 +1382,7 @@ def _submit_and_wait(kind: str, fn, wait: bool = True, timeout_s: float = 600) -
         return {"job_id": job.id, "status": snap.get("status"), "error": snap.get("error")}
     result = dict(snap.get("result") or {})
     item_status = result.pop("status", None)
-    out: Dict[str, Any] = {"job_id": job.id, "status": "done"}
+    out: dict[str, Any] = {"job_id": job.id, "status": "done"}
     if item_status is not None:
         out["item_status"] = item_status
     out.update(result)
@@ -1389,7 +1393,7 @@ def _submit_and_wait(kind: str, fn, wait: bool = True, timeout_s: float = 600) -
 # Health
 # ---------------------------------------------------------------------------
 
-def health_data() -> Dict[str, Any]:
+def health_data() -> dict[str, Any]:
     ollama_h = check_ollama_health()
     models_out = []
     loaded_names = set()
@@ -1443,7 +1447,7 @@ mcp = MCPServer("mecha-audio")
 # ---------------------------------------------------------------------------
 
 @mcp.tool()
-def mecha_health() -> Dict[str, Any]:
+def mecha_health() -> dict[str, Any]:
     """Saúde do MECHA: contrato, modelos Ollama, FFmpeg, fila, raízes permitidas e capacidades."""
     try:
         return health_data()
@@ -1453,7 +1457,7 @@ def mecha_health() -> Dict[str, Any]:
         return {"status": "error", "error": {"code": "MODEL_UNAVAILABLE", "message": str(e)[:500]}}
 
 
-def _single_job(kind: str, item: Dict[str, Any], wait: bool, timeout_s: float) -> Dict[str, Any]:
+def _single_job(kind: str, item: dict[str, Any], wait: bool, timeout_s: float) -> dict[str, Any]:
     def _fn(job_id, progress, cancel_check):
         return _execute_single(item, job_id, progress, cancel_check)
 
@@ -1470,12 +1474,12 @@ def mecha_generate_music(
     bpm: int = 0,
     musical_key: str = "",
     loop: bool = True,
-    stems: Optional[List[str]] = None,
-    seed: Optional[int] = None,
+    stems: list[str] | None = None,
+    seed: int | None = None,
     wait: bool = True,
     timeout_s: float = 600,
     force: bool = False,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Gera música instrumental (.ogg) a partir de prompt, com loop/stems/seed."""
     out = out_path or out_name
     base = re.sub(r"\.ogg$", "", Path(out).name) if out else "music"
@@ -1498,11 +1502,11 @@ def mecha_generate_sfx(
     out_path: str = "",
     duration_s: float = 2,
     loop: bool = False,
-    seed: Optional[int] = None,
+    seed: int | None = None,
     wait: bool = True,
     timeout_s: float = 600,
     force: bool = False,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Gera efeito sonoro (.ogg) a partir de prompt."""
     out = out_path or out_name
     base = re.sub(r"\.ogg$", "", Path(out).name) if out else "sfx"
@@ -1524,11 +1528,11 @@ def mecha_generate_ambience(
     out_path: str = "",
     duration_s: float = 60,
     loop: bool = True,
-    seed: Optional[int] = None,
+    seed: int | None = None,
     wait: bool = True,
     timeout_s: float = 600,
     force: bool = False,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Gera paisagem sonora ambiente contínua (.ogg)."""
     out = out_path or out_name
     base = re.sub(r"\.ogg$", "", Path(out).name) if out else "ambience"
@@ -1553,11 +1557,11 @@ def mecha_generate_voice(
     voice_effect: str = "",
     pitch_offset: str = "+0Hz",
     rate_offset: str = "+0%",
-    seed: Optional[int] = None,
+    seed: int | None = None,
     wait: bool = True,
     timeout_s: float = 600,
     force: bool = False,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Gera fala de personagem (character_id obrigatório, resolvido no elenco). Timings por trecho."""
     out = out_path or out_name
     base = re.sub(r"\.ogg$", "", Path(out).name) if out else "voice"
@@ -1583,12 +1587,12 @@ def mecha_generate_song(
     character_id: str = "",
     bpm: int = 0,
     mood: str = "",
-    duration_s: Optional[float] = None,
-    seed: Optional[int] = None,
+    duration_s: float | None = None,
+    seed: int | None = None,
     wait: bool = True,
     timeout_s: float = 600,
     force: bool = False,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Gera música instrumental ou cantada. Lyrics aceita [verso]/[refrão]/[ponte]; sem character_id = instrumental."""
     out = out_path or out_name
     base = re.sub(r"\.ogg$", "", Path(out).name) if out else "song"
@@ -1608,14 +1612,14 @@ def mecha_generate_song(
 def mecha_batch(
     manifest_path: str,
     out_root: str = "",
-    only: Optional[List[str]] = None,
+    only: list[str] | None = None,
     force: bool = False,
     wait: bool = True,
     timeout_s: float = 3600,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Executa um manifest de lote (mesmo serviço da CLI), com relatório e idempotência."""
     def _fn(job_id, progress, cancel_check):
-        def _cb(ev: Dict[str, Any]):
+        def _cb(ev: dict[str, Any]):
             if ev.get("kind") == "item_start":
                 progress(5, f"iniciando {ev.get('id')}")
             elif ev.get("kind") == "item_done":
@@ -1640,7 +1644,7 @@ def mecha_batch(
 
 
 @mcp.tool()
-def mecha_job_status(job_id: str) -> Dict[str, Any]:
+def mecha_job_status(job_id: str) -> dict[str, Any]:
     """Consulta o estado de um job (queued|running|done|error|cancelled)."""
     snap = JOB_MANAGER.snapshot(job_id)
     if snap is None:
@@ -1649,7 +1653,7 @@ def mecha_job_status(job_id: str) -> Dict[str, Any]:
 
 
 @mcp.tool()
-def mecha_cancel_job(job_id: str) -> Dict[str, Any]:
+def mecha_cancel_job(job_id: str) -> dict[str, Any]:
     """Cancela um job enfileirado (ou sinaliza cancelamento do em execução)."""
     snap = JOB_MANAGER.cancel(job_id)
     if snap is None:
@@ -1658,7 +1662,7 @@ def mecha_cancel_job(job_id: str) -> Dict[str, Any]:
 
 
 @mcp.tool()
-def mecha_list_voices() -> Dict[str, Any]:
+def mecha_list_voices() -> dict[str, Any]:
     """Lista o elenco de personagens/personas de voz (characters.json)."""
     voices = []
     for c in load_characters():
@@ -1688,7 +1692,7 @@ def mecha_register_voice(
     rate_offset: str = "+0%",
     description: str = "",
     lang: str = "pt-BR",
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Cria/atualiza um personagem no elenco (persiste em characters.json)."""
     try:
         entry = register_character({
@@ -1702,7 +1706,7 @@ def mecha_register_voice(
 
 
 @mcp.tool()
-def mecha_selftest() -> Dict[str, Any]:
+def mecha_selftest() -> dict[str, Any]:
     """Smoke test ponta a ponta: gera um SFX curto, exporta OGG e mede loudness/pico."""
     def _fn(job_id, progress, cancel_check):
         return run_selftest_sync(progress=progress, cancel_check=cancel_check)

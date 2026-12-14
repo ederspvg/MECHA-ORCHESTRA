@@ -4,7 +4,7 @@ import time
 import uuid
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 import uvicorn
 from fastapi import FastAPI, Request
@@ -22,7 +22,11 @@ from ffmpeg_tools import (
     mix_vocal_with_music,
     optimize_and_export,
 )
-from ollama_bridge import check_ollama_health, generate_audio_blueprint, structure_lyrics
+from ollama_bridge import (
+    check_ollama_health,
+    generate_audio_blueprint,
+    structure_lyrics,
+)
 from tts_engine import (
     format_hz,
     format_rate,
@@ -44,7 +48,7 @@ PORT = 8080
 APP_VERSION = "3.2.1-gender-fix"
 SERVER_STARTED_AT = datetime.now().isoformat(timespec="seconds")
 
-DEFAULT_CHARACTERS: List[Dict[str, Any]] = [
+DEFAULT_CHARACTERS: list[dict[str, Any]] = [
     {"name": "Narrador", "voice_profile": "narrador", "voice_effect": "", "pitch_offset": "+0Hz", "rate_offset": "+0%", "description": "Narrador épico grave"},
     {"name": "Capitão", "voice_profile": "masc_normal", "voice_effect": "radio", "pitch_offset": "+0Hz", "rate_offset": "+0%", "description": "Comandante via rádio"},
     {"name": "Heroína", "voice_profile": "fem_jovem", "voice_effect": "", "pitch_offset": "+0Hz", "rate_offset": "+0%", "description": "Protagonista jovem"},
@@ -54,7 +58,7 @@ DEFAULT_CHARACTERS: List[Dict[str, Any]] = [
 ]
 
 
-def load_characters() -> List[Dict[str, Any]]:
+def load_characters() -> list[dict[str, Any]]:
     try:
         if CHARACTERS_FILE.exists():
             data = json.loads(CHARACTERS_FILE.read_text(encoding="utf-8"))
@@ -66,11 +70,11 @@ def load_characters() -> List[Dict[str, Any]]:
     return list(DEFAULT_CHARACTERS)
 
 
-def save_characters(characters: List[Dict[str, Any]]) -> None:
+def save_characters(characters: list[dict[str, Any]]) -> None:
     CHARACTERS_FILE.write_text(json.dumps(characters, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def find_character(name: str) -> Optional[Dict[str, Any]]:
+def find_character(name: str) -> dict[str, Any] | None:
     if not name:
         return None
     key = name.strip().lower()
@@ -86,7 +90,7 @@ def resolve_character_voice(
     pitch_offset: str,
     rate_offset: str,
     voice_effect: str,
-) -> Dict[str, str]:
+) -> dict[str, str]:
     """Personagem (se informado) tem prioridade sobre o perfil manual; pitch/rate somam."""
     char = find_character(character or "")
     if not char:
@@ -177,7 +181,7 @@ class DialogueLine(BaseModel):
 
 
 class DialogueRequest(BaseModel):
-    lines: List[DialogueLine]
+    lines: list[DialogueLine]
     gap_sec: float = 0.5
     normalize: bool = True
 
@@ -270,11 +274,11 @@ def api_generate(req: GenerateRequest):
     overlay_wav = str(OUTPUT_DIR / f"{base_name}_ov.wav")
     overlay_mix_wav = str(OUTPUT_DIR / f"{base_name}_mix.wav")
 
-    intermediates: List[str] = []
-    mid_path: Optional[str] = None
+    intermediates: list[str] = []
+    mid_path: str | None = None
     vocal_mixed = False
-    vocal_error: Optional[str] = None
-    blueprint: Dict[str, Any] = {}
+    vocal_error: str | None = None
+    blueprint: dict[str, Any] = {}
 
     # Resolve voz (perfil manual ou personagem) uma única vez para esta requisição
     voice_cfg = resolve_character_voice(req.character, req.voice_preset, req.pitch_offset, req.rate_offset, req.voice_effect)
@@ -361,8 +365,8 @@ def api_generate(req: GenerateRequest):
 
                 try:
                     # TTS por seção única (cache em memória por texto+voz)
-                    clip_paths: List[str] = []
-                    clip_meta: List[Dict[str, Any]] = []
+                    clip_paths: list[str] = []
+                    clip_meta: list[dict[str, Any]] = []
                     for si, sec in enumerate(sections):
                         sec_text = " ".join(str(sec.get("text", "")).split())
                         if not sec_text:
@@ -395,8 +399,8 @@ def api_generate(req: GenerateRequest):
                         raise RuntimeError("Nenhuma seção vocal gerada")
 
                     # Expande repetições (refrão x2...) e calcula loop_from no índice expandido
-                    expanded_paths: List[str] = []
-                    expanded_meta: List[Dict[str, Any]] = []
+                    expanded_paths: list[str] = []
+                    expanded_meta: list[dict[str, Any]] = []
                     loop_from_expanded = 0
                     raw_loop = structure.get("loop_from_index") or 0
                     for si, meta in enumerate(clip_meta):
@@ -512,9 +516,9 @@ def api_generate_dialogue(req: DialogueRequest):
     base_name = f"mecha_dialogue_{stamp}"
     scene_wav = str(OUTPUT_DIR / f"{base_name}_scene.wav")
 
-    intermediates: List[str] = []
-    clip_paths: List[str] = []
-    blueprint_lines: List[Dict[str, Any]] = []
+    intermediates: list[str] = []
+    clip_paths: list[str] = []
+    blueprint_lines: list[dict[str, Any]] = []
 
     for i, ln in enumerate(lines):
         cfg = resolve_character_voice(ln.character, "masc_normal", "+0Hz", "+0%", "")

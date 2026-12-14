@@ -1,11 +1,11 @@
-import os
 import random
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any
+
 import numpy as np
+from midiutil import MIDIFile
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
-from midiutil import MIDIFile
 
 SAMPLE_RATE = 44100
 
@@ -243,7 +243,7 @@ def save_stereo_wav(filepath: str, stereo: np.ndarray, sr: int = SAMPLE_RATE) ->
     return filepath
 
 
-def synthesize_music(blueprint: Dict[str, Any], duration: float, out_wav: str, out_mid: str | None = None) -> str:
+def synthesize_music(blueprint: dict[str, Any], duration: float, out_wav: str, out_mid: str | None = None) -> str:
     seed = int(blueprint.get("seed", random.randint(1, 999999)))
     rng = np.random.default_rng(seed)
     py_rng = random.Random(seed)
@@ -299,7 +299,6 @@ def synthesize_music(blueprint: Dict[str, Any], duration: float, out_wav: str, o
             break
 
         # Section energy progression (Intro -> Main -> Peak -> Bridge -> Outro)
-        progress = bar / max(1, total_bars - 1)
         is_intro = bar == 0 and total_bars >= 4
         is_bridge = (total_bars >= 8) and (bar % 8 in [6, 7])
         section_gain = 0.65 if is_intro else (0.8 if is_bridge else 1.0)
@@ -407,7 +406,7 @@ def synthesize_music(blueprint: Dict[str, Any], duration: float, out_wav: str, o
     return save_stereo_wav(out_wav, stereo)
 
 
-def synthesize_ambient(blueprint: Dict[str, Any], duration: float, out_wav: str) -> str:
+def synthesize_ambient(blueprint: dict[str, Any], duration: float, out_wav: str) -> str:
     rng = np.random.default_rng()
     n_samples = int(duration * SAMPLE_RATE)
     t = np.arange(n_samples) / SAMPLE_RATE
@@ -476,7 +475,6 @@ def synthesize_ambient(blueprint: Dict[str, Any], duration: float, out_wav: str)
             for _ in range(count):
                 pos = int(rng.uniform(0.5, max(1.0, duration - 4.0)) * SAMPLE_RATE)
                 rn = int(min(4.5, duration * 0.4) * SAMPLE_RATE)
-                rt = np.arange(rn) / SAMPLE_RATE
                 rumble = _lowpass(_pink_noise(rn, rng), 180.0) * _adsr(rn, 0.25, 1.2, 0.4, 1.5) * 0.85
                 _mix_in(stereo, rumble, pos, 0.8, 0.75)
 
@@ -495,7 +493,7 @@ def synthesize_ambient(blueprint: Dict[str, Any], duration: float, out_wav: str)
     return save_stereo_wav(out_wav, stereo)
 
 
-def synthesize_sfx(blueprint: Dict[str, Any], duration: float, out_wav: str) -> str:
+def synthesize_sfx(blueprint: dict[str, Any], duration: float, out_wav: str) -> str:
     rng = np.random.default_rng()
     sfx_type = str(blueprint.get("sfx_type", "impact")).lower()
     material = str(blueprint.get("material", "default")).lower()

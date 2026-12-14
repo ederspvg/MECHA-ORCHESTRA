@@ -39,6 +39,22 @@ package = false
 [tool.ruff]
 target-version = "py312"
 
+# Baseline Ruff do Épico 6.0.1 (perfil acordado): núcleo E/F limpo.
+# - E501 ignorado globalmente: 328 linhas longas legadas históricas (não é
+#   problema de correção; reavaliar com formatter em tarefa própria).
+# - E402 ignorado só em mcps/*.py: bootstrap `sys.path` antes dos imports é
+#   intencional nesses módulos (PROJECT_ROOT p/ importar os engines da raiz).
+# - UP/I incluídos na 6.0.2 após --fix mecânicos (anotações PEP585/604 +
+#   imports ordenados) com pytest de regressão. BLE/S/PL/SIM seguem fora:
+#   exceções amplas são padrão intencional de fallback legado (Edge/gTTS/
+#   pyttsx3) e exigem revisão manual caso a caso, nunca --fix em massa.
+[tool.ruff.lint]
+select = ["E", "F", "UP", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"mcps/*.py" = ["E402"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

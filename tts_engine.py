@@ -1,18 +1,16 @@
-import os
+import asyncio
 import re
 import shutil
 import subprocess
 from pathlib import Path
-from typing import Any, Dict, List, Optional
-import asyncio
-
+from typing import Any
 
 # ---------------------------------------------------------------------------
 # Perfis de voz neurais (pt-BR via edge-tts)
 # gender: masc/fem | thickness: normal/grossa/fina | pitch_hz/rate_pct são os
 # deslocamentos aplicados SOBRE a voz base da Microsoft.
 # ---------------------------------------------------------------------------
-VOICE_PROFILES: Dict[str, Dict[str, Any]] = {
+VOICE_PROFILES: dict[str, dict[str, Any]] = {
     "masc_normal":   {"label": "Masculina normal",        "gender": "masculina", "thickness": "normal", "edge_voice": "pt-BR-AntonioNeural",   "pitch_hz": 0,   "rate_pct": 0,   "default_effect": "clean"},
     "masc_grossa":   {"label": "Masculina grossa/grave",  "gender": "masculina", "thickness": "grossa", "edge_voice": "pt-BR-AntonioNeural",   "pitch_hz": -22, "rate_pct": -10, "default_effect": "clean"},
     "masc_fina":     {"label": "Masculina fina/aguda",    "gender": "masculina", "thickness": "fina",   "edge_voice": "pt-BR-AntonioNeural",   "pitch_hz": 28,  "rate_pct": 12,  "default_effect": "clean"},
@@ -36,12 +34,12 @@ VOICE_PROFILES: Dict[str, Dict[str, Any]] = {
 # pt-PT (reserva, mesmo gênero): Duarte (M), Raquel (F)
 # NOTA: DonatoNeural/BrendaNeural NÃO existem mais no serviço — perfis que os
 # usavam falhavam e caiam no gTTS (voz feminina única), travando o gênero.
-_FALLBACK_VOICES_BY_GENDER: Dict[str, List[str]] = {
+_FALLBACK_VOICES_BY_GENDER: dict[str, list[str]] = {
     "masculina": ["pt-BR-AntonioNeural", "pt-PT-DuarteNeural"],
     "feminina": ["pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural", "pt-PT-RaquelNeural"],
 }
 
-_GENDER_BY_EDGE_VOICE: Dict[str, str] = {
+_GENDER_BY_EDGE_VOICE: dict[str, str] = {
     "pt-BR-AntonioNeural": "masculina",
     "pt-PT-DuarteNeural": "masculina",
     "pt-BR-FranciscaNeural": "feminina",
@@ -49,7 +47,7 @@ _GENDER_BY_EDGE_VOICE: Dict[str, str] = {
     "pt-PT-RaquelNeural": "feminina",
 }
 
-VOICE_EFFECTS: Dict[str, Dict[str, Any]] = {
+VOICE_EFFECTS: dict[str, dict[str, Any]] = {
     "clean":   {"label": "Limpa (sem efeito)",        "filter": ""},
     "radio":   {"label": "Rádio / toca-fitas Lo-Fi",  "filter": "highpass=f=350,lowpass=f=3400,aecho=0.8:0.88:30:0.25"},
     "cave":    {"label": "Caverna / eco longo",       "filter": "aecho=0.8:0.85:120|200:0.35|0.25,lowpass=f=3200"},
@@ -59,11 +57,11 @@ VOICE_EFFECTS: Dict[str, Dict[str, Any]] = {
 }
 
 
-def list_voice_profiles() -> List[Dict[str, Any]]:
+def list_voice_profiles() -> list[dict[str, Any]]:
     return [{"id": pid, **data} for pid, data in VOICE_PROFILES.items()]
 
 
-def list_voice_effects() -> List[Dict[str, Any]]:
+def list_voice_effects() -> list[dict[str, Any]]:
     return [{"id": eid, "label": data["label"]} for eid, data in VOICE_EFFECTS.items()]
 
 
@@ -93,8 +91,8 @@ def resolve_voice_profile(
     voice: str = "masc_normal",
     pitch_offset: str = "+0Hz",
     rate_offset: str = "+0%",
-    effect: Optional[str] = None,
-) -> Dict[str, Any]:
+    effect: str | None = None,
+) -> dict[str, Any]:
     """Aceita um profile id (ex: 'fem_grossa'), um nome cru '...Neural' ou vazio."""
     key = (voice or "").strip()
     if key in VOICE_PROFILES:
@@ -183,7 +181,7 @@ def _run_edge_voice(voice_name: str, text: str, pitch: str, rate: str, temp_mp3:
         asyncio.run(_run_edge())
 
 
-def _try_pyttsx3(text: str, out_path: Path, resolved: Dict[str, Any]) -> Optional[str]:
+def _try_pyttsx3(text: str, out_path: Path, resolved: dict[str, Any]) -> str | None:
     """
     Fallback offline via vozes do sistema (SAPI/pyttsx3), escolhendo explicitamente
     uma voz do GÊNERO pedido. Retorna o nome da voz usada ou None.
@@ -239,8 +237,8 @@ def generate_neural_speech(
     pitch_offset: str = "+0Hz",
     rate_offset: str = "+0%",
     radio_filter: bool = False,
-    effect: Optional[str] = None,
-) -> Dict[str, Any]:
+    effect: str | None = None,
+) -> dict[str, Any]:
     """
     Gera fala neural pt-BR via edge-tts resolvendo perfil de voz + efeito.
     - voice: profile id ('fem_grossa', 'monstro'...) ou nome cru 'pt-BR-...Neural'
@@ -262,14 +260,14 @@ def generate_neural_speech(
     temp_mp3 = out_path.with_suffix(".tmp.mp3")
 
     gender = resolved.get("gender") or _GENDER_BY_EDGE_VOICE.get(resolved.get("edge_voice", ""), "")
-    attempts: List[str] = []
+    attempts: list[str] = []
     for cand in [resolved["edge_voice"]] + _FALLBACK_VOICES_BY_GENDER.get(gender, []):
         if cand and cand not in attempts:
             attempts.append(cand)
 
-    engine_used: Optional[str] = None
-    actual_voice: Optional[str] = None
-    fallback_warning: Optional[str] = None
+    engine_used: str | None = None
+    actual_voice: str | None = None
+    fallback_warning: str | None = None
     produced_direct_wav = False
 
     import time as _time

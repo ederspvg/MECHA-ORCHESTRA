@@ -1,6 +1,7 @@
+import os
 import subprocess
 import sys
-import os
+
 
 def run_command(command, description):
     print(f"[INSTALANDO/VERIFICANDO] {description}...")

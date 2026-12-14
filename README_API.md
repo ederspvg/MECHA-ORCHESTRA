@@ -148,6 +148,19 @@ Exemplo de uso (MCP): um agente chama `mecha_list_voices` → escolhe `character
 
 Sem stack trace cru nas respostas: erros voltam como `{code, message}`.
 
+## Épico 6 — contratos aditivos (Sprints 6.1–6.3, `contract_version` continua 1)
+
+Campos **opcionais** em itens do manifesto (omitidos = comportamento atual):
+
+- `voice`: `"tts_engine": "edge"|"piper"|"kokoro"` (default `edge`, compatível) e o `characters.json` pode fixar `tts_engine` por personagem. Efeitos `voice_effect` aceitam também os presets do Épico 6.3 (`radio_static`, `entity_mod`, além de `radio|cave|robot|monster|fina|clean`).
+- `music`: `"render_engine": "dsp"|"fluidsynth"|"hybrid"` (default `dsp`) e `"soundfont"` opcional (nome de arquivo em `soundfonts/`, gitignored). Sem FluidSynth/SF2 na máquina, o render cai para DSP com aviso no blueprint/relatório.
+
+RAG/planejador (Sprints 6.1–6.2):
+
+- Web: `POST /api/references/ingest` → `202 {job_id, status}`, `GET /api/references/jobs/{job_id}`, `GET /api/references/search?q=&top_k=&category=`, `POST /api/references/compose` (retorna manifesto-draft + fontes + `planner/model`; **não** renderiza).
+- MCP: `mecha_ingest_references`, `mecha_reference_search`, `mecha_compose_from_references`.
+- CLI: `--ingest-references`, `--references-search <texto>`, `--compose-from-references <prompt>`, `--validate-manifest <path>`, `--export-audacity-macros <dir>`.
+
 ## Limitações honestas
 
 - **Seed**: música/cancão usam a seed do blueprint (motifs/arranjos variam com ela).

@@ -17,9 +17,9 @@
 - [x] **Primeira Montagem CB999 (Seção 0 Caso B):** `AGENTS.md`, `opencode.json`, `.python-version` (3.12), `pyproject.toml`, `.gitignore` reforçado, `CEREBRO/`, `.opencode/{skills,agents,commands,plugins}/`, `REFERÊNCIAS/`, `reference_library/schemas_catalog.jsonl`
 - [x] Instalar `uv` nesta máquina (0.13.15 via WinGet; hardlink em `WinGet\Links` porque o symlink exigia admin) e rodar `uv sync` — Python **3.12.16** em `.venv` + `uv.lock` gerado (incluir `uv.lock` no commit)
 - [x] Rodar `uv run pytest` — **13/13 passed** (41,94 s, pytest 9.2.0, Python 3.12.16)
-- [~] `uv run ruff check` **vermelho no baseline legado**: 336 erros pré-existentes (UP006×175, BLE001×52, UP045×39, UP035×17, S110×16, I001×13, PLW1510×10, F401×6…); em `--select E,F`: E501×328, E402×29 (hack `sys.path` intencional em `mcps/`), F401×6, F841×2. Nenhum código alterado só para lint. Tarefa atômica própria: decidir `select`/`ignore` documentados (E501/E402) + aplicar `--fix` mecânicos com pytest de regressão
+- [~] `uv run ruff check` **vermelho no baseline legado**: 336 erros pré-existentes (UP006×175, BLE001×52, UP045×39, UP035×17, S110×16, I001×13, PLW1510×10, F401×6…); em `--select E,F`: E501×328, E402×29 (hack `sys.path` intencional em `mcps/`), F401×6, F841×2. Nenhum código alterado só para lint. Perfil E/F definido e verde na tarefa **6.0.1** (Épico 6); aplicar `--fix` das regras expandidas com pytest de regressão na **6.0.2**
 - [ ] Auditoria acústica matemática dos geradores atuais (NaN/RMS/Peak/loop) — nenhum áudio gerado validado nesta montagem
-- [~] Commit local da Primeira Montagem autorizado pelo Mestre Éder (2026-12-14); **push não feito** — aguarda aprovação explícita (gate humano)
+- [x] Commit local da Primeira Montagem **feito** (`32bc4d1`, 2026-12-14); **push não feito** — aguarda aprovação explícita (gate humano)
 
 ## Épico 1 — TTS Neural (falas realistas em CPU)
 - [~] TTS atual via Edge (Microsoft) com perfis por gênero/espessura e correção v3.2.1-gender-fix (`tts_engine.py`: Antonio/Francisca/ThalitaMultilingual + reservas pt-PT) e FX por filtro FFmpeg (`clean|radio|cave|robot|monster|fina`)
@@ -61,3 +61,56 @@
 - [ ] Criar pasta `presets/` (planejada; não criada na montagem para não simular estrutura inexistente)
 - [ ] `presets/uuh_tapera.manifest.json` exportando `.ogg` + `audio_manifest.json`
 - [ ] Presets adicionais por jogo/projeto consumidor, sempre via manifesto versionado
+
+---
+
+## Épico 6 — Plataforma Agnóstica Avançada (TTS Neural + RAG/Ollama/SF2 + Audacity/QA) → 1º caso UUH-TAPERA
+> Aprovado pelo Mestre Éder em 2026-12-14 ("pode começar"). Consolida/detalha os Épicos 1–5 em ordem executável (D1) — tarefas correspondentes acima são a base histórica; execução segue as Sprints 6.x. Decisões: rotas web novas sob `/api/references/*` + tools MCP (D2); ordem QA→RAG→Ollama/SF2→TTS→Audacity→UUH (D3); Piper primário e Kokoro condicionado a spike de idioma/voz (D4); spike escolhe 1 SoundFont GM livre com licença/hash registrados (D5); inventário UUH vem depois (D6). Engines na **raiz** (não há `src/`). Gate de cada sprint: `uv run pytest` + `uv run ruff check` (perfil 6.0) verdes, registro em `UPDATE.MD`/`STATUS_SESSAO.md`, commit local (push só com aprovação).
+
+### Sprint 6.0 — Fundação QA & contratos (gate de entrada)
+- [x] 6.0.1 Baseline Ruff: perfil acordado no `pyproject.toml` (`select E,F`; `E501` global ignorado = legado de linhas longas; `E402` por-arquivo só em `mcps/*.py` = bootstrap `sys.path` intencional) + micro-fixes F401×6/F841×2 → `uv run ruff check` **All checks passed!**, pytest 13/13
+- [x] 6.0.2 `--fix` mecânicos (UP006/UP045/UP035/UP037/I001 + F401 residual) em lote isolado → 247 correções, pytest sem regressão; `UP,I` incorporados ao perfil (`E,F,UP,I`). BLE/S/PL/SIM ficam fora de propósito (fallback legado intencional, revisão manual caso a caso)
+- [x] 6.0.3 Harness acústico em `tests/acoustic_audit.py` + 7 testes em `tests/test_acoustic_audit.py`: helper (zero NaN/Inf, RMS > −45 dBFS, Peak ≤ −0,3 dBFS, seam de loop < 0,01) com fixtures sintéticas (silêncio/clipping/NaN/clique/estéreo)
+- [x] 6.0.4 Contratos aditivos congelados (`contract_version` continua 1): `voice.tts_engine`, `music.render_engine`/`soundfont`, rotas `/api/references/*`, tools MCP e flags CLI em `README_API.md` + `CONTRATOS_ENGINES.md`
+
+### Sprint 6.1 — `REFERÊNCIAS/` + MIR + SQLite RAG (depende: 6.0)
+- [ ] 6.1.1 Spike/deps: `librosa`+`mutagen` no `uv` (Python 3.12); fallback extrator scipy-only se wheel falhar → import test
+- [ ] 6.1.2 Schema v1 do `.jsonl` (campos de `SPECS_SOM_REFERENCIAS.md`, sem paths absolutos) → roundtrip test
+- [ ] 6.1.3 Extrator MIR música (bpm, onset, key, pitch-class, Markov, HPSS, centroid, sub-bass, MFCC, ADSR) → fixture WAV sintética, assert faixas/tipos
+- [ ] 6.1.4 Extrator MIR falas/SFX + taxonomia (pasta + ID3) → fixtures
+- [ ] 6.1.5 SQLite + FTS5 (probe de disponibilidade) idempotente
+- [ ] 6.1.6 Ingestão SHA-256 incremental (pula inalterados, isola erro por arquivo) no serviço `mcps` + CLI `--ingest-references`
+- [ ] 6.1.7 Job no worker serial MCP (`mecha_ingest_references` + polling existente) e endpoint web `POST /api/references/ingest` (202 + job_id) com **botão na UI**
+- [ ] 6.1.8 Rebuild automático `.jsonl` → SQLite quando o banco estiver ausente/desatualizado
+- [ ] 6.1.9 Busca RAG Top-K: FTS5 + cosseno (vetor acústico normalizado dos schemas) → testes de ranking/rebuild
+
+### Sprint 6.2 — Planejador Ollama + FluidSynth/SF2 (depende: 6.1)
+- [ ] 6.2.1 Alinhar modelo default do Ollama aos instalados (`qwen2.5:7b`), override por env, health reportando modelo used
+- [ ] 6.2.2 Planejador: prompt → RAG Top-K → Ollama → manifesto JSON validado (1 reparo), **fallback determinístico offline** → testes com Ollama mockado e desligado
+- [ ] 6.2.3 Expor `POST /api/references/compose` + tool MCP; retorno é manifesto-draft (render só após aprovação)
+- [ ] 6.2.4 Spike FluidSynth: binário no PATH + `pyfluidsynth` (DLL); ausente ⇒ health sinaliza e render cai para DSP-only com warning
+- [ ] 6.2.5 Escolher 1 SoundFont GM **livre** (licença URL registrada + SHA-256 pinado), downloader local → `soundfonts/` (ignorado)
+- [ ] 6.2.6 MIDI inédito dos schemas (bpm/escala/Markov) → FluidSynth → mix DSP → `.ogg` loudnorm (−16/−18 reais) → testes MIDI/auditoria acústica (pular com motivo explícito se SF2 ausente)
+- [ ] 6.2.7 Campo aditivo `render_engine: dsp|fluidsynth|hybrid` no manifesto, default `dsp`
+
+### Sprint 6.3 — Piper/Kokoro TTS + cadeia DSP vocal (independente; paralela a 6.1/6.2 após 6.0)
+- [ ] 6.3.1 Spike de vozes: pacotes Piper pt-BR/EN/FR exatos (licença/tamanho/hash); Kokoro só avança se houver voz/idioma válido — go/no-go em `UPDATE.MD`
+- [ ] 6.3.2 Deps `piper-tts`/`onnxruntime` (+Kokoro condicional); gerenciador de modelos em `models/tts/` com manifesto local
+- [ ] 6.3.3 Abstração de engine no `tts_engine.py` preservando Edge como default e a cadeia de fallback; `characters.json` ganha `tts_engine` opcional
+- [ ] 6.3.4 Síntese Piper com chunking de texto longo (reuso do `generate-dialogue`) e reamostragem p/ cadeia 44,1 kHz
+- [ ] 6.3.5 Kokoro (somente se 6.3.1 aprovar) atrás da mesma abstração
+- [ ] 6.3.6 FX novos: `radio_static` (bandpass + cama de estática), `cave` expandido, `entity_mod` (ring-mod/pitch/formant) → fixture acústica + **gate de escuta do Mestre**
+- [ ] 6.3.7 API/manifesto/MCP: `tts_engine` opcional no item `voice`, docs e testes com engines mockados (sem download no CI)
+
+### Sprint 6.4 — Audacity (independente)
+- [ ] 6.4.1 Gerador de macros `.ny` (galeria, K7, rádio) com escape de parâmetros → snapshot tests
+- [ ] 6.4.2 `mod-script-pipe` opcional: detector com aviso estruturado `{available:false}` — nunca bloqueia pipeline → teste com pipe ausente
+
+### Sprint 6.5 — 1º caso real: `presets/uuh_tapera.manifest.json` (depende dos assets necessários de 6.1–6.3)
+- [ ] 6.5.1 Inventário aprovado pelo Mestre: trilhas/falas/SFX (id, duração, loop, bpm/key, clima, personagens/mapping de vozes, loudness, path Godot)
+- [ ] 6.5.2 Criar `presets/` + manifesto UUH-TAPERA (`contract_version: 1`, seeds por item)
+- [ ] 6.5.3 Validação do manifesto (schema + personagens) → testes
+- [ ] 6.5.4 Render em lote via MCP/CLI (`--only` p/ rerun seletivo) → relatório/proveniência
+- [ ] 6.5.5 Auditoria acústica por item (NaN/RMS/Peak/loop + loudness medido do relatório)
+- [ ] 6.5.6 **Gate de escuta do Mestre**; ajustes só via novos params/seeds
+- [ ] 6.5.7 Entrega Godot: `.ogg` + `audio_manifest.json` (id→path/loop/loudness) via `export_to_godot_folder`

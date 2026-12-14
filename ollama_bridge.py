@@ -1,14 +1,14 @@
 import json
 import random
 import re
-from typing import Any, Dict, List
-import ollama
+from typing import Any
 
+import ollama
 
 DEFAULT_MODEL = "qwen2.5-coder:7b-instruct-q4_K_M"
 
 
-def get_available_models() -> List[str]:
+def get_available_models() -> list[str]:
     try:
         client = ollama.Client()
         res = client.list()
@@ -22,7 +22,7 @@ def get_available_models() -> List[str]:
         return []
 
 
-def check_ollama_health() -> Dict[str, Any]:
+def check_ollama_health() -> dict[str, Any]:
     models = get_available_models()
     return {
         "connected": len(models) > 0,
@@ -31,7 +31,7 @@ def check_ollama_health() -> Dict[str, Any]:
     }
 
 
-def _extract_json(text: str) -> Dict[str, Any]:
+def _extract_json(text: str) -> dict[str, Any]:
     text = text.strip()
     # Try direct parse
     try:
@@ -48,7 +48,7 @@ def _extract_json(text: str) -> Dict[str, Any]:
     return {}
 
 
-def _fallback_blueprint(prompt: str, category: str, style: str, instruments: str, duration: float) -> Dict[str, Any]:
+def _fallback_blueprint(prompt: str, category: str, style: str, instruments: str, duration: float) -> dict[str, Any]:
     p = f"{prompt} {style} {instruments}".lower()
     rng = random.Random()
 
@@ -169,7 +169,7 @@ def generate_audio_blueprint(
     instruments: str = "",
     duration: float = 30.0,
     model: str = "",
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """
     Uses local Ollama to convert natural language musical/sound design intent
     into a rich deterministic/procedural DSP blueprint JSON.
@@ -269,14 +269,14 @@ def _normalize_line(s: str) -> str:
     return re.sub(r"[^a-z0-9à-ÿ ]", "", s.lower()).strip()
 
 
-def _fallback_lyric_structure(lyrics: str) -> Dict[str, Any]:
+def _fallback_lyric_structure(lyrics: str) -> dict[str, Any]:
     raw_lines = [ln.strip() for ln in (lyrics or "").splitlines() if ln.strip()]
     if not raw_lines:
         return {"sections": [], "loop_from_index": None, "source": "fallback"}
 
     # Blocos separados por linha em branco
-    blocks: List[List[str]] = []
-    current: List[str] = []
+    blocks: list[list[str]] = []
+    current: list[str] = []
     for ln in (lyrics or "").splitlines():
         if ln.strip():
             current.append(ln.strip())
@@ -287,12 +287,12 @@ def _fallback_lyric_structure(lyrics: str) -> Dict[str, Any]:
         blocks.append(current)
 
     # Linhas repetidas -> refrão (detecção por repetição, típica de refrões)
-    seen: Dict[str, int] = {}
+    seen: dict[str, int] = {}
     for ln in raw_lines:
         key = _normalize_line(ln)
         seen[key] = seen.get(key, 0) + 1
     repeated = [ln for ln in raw_lines if seen.get(_normalize_line(ln), 0) > 1]
-    unique_repeated: List[str] = []
+    unique_repeated: list[str] = []
     for ln in repeated:
         if ln not in unique_repeated:
             unique_repeated.append(ln)
@@ -339,7 +339,7 @@ def structure_lyrics(
     duration: float = 30.0,
     bpm: float = 0,
     model: str = "",
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """
     Usa o Ollama para interpretar a letra: agrupar em verso/refrão/ponte
     (respeitando rimas e repetições já presentes), sem reescrever o texto.
