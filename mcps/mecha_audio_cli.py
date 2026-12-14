@@ -13,7 +13,9 @@ from mcps.mecha_audio import (
     WORK_ROOT,
     MechaError,
     health_data,
+    ingest_references_job,
     load_characters,
+    reference_search_hits,
     run_manifest,
     run_selftest_sync,
 )
@@ -32,6 +34,9 @@ def main(argv=None) -> int:
     parser.add_argument("--health", action="store_true", help="Mostra health e sai")
     parser.add_argument("--selftest", action="store_true", help="Roda smoke test ponta a ponta")
     parser.add_argument("--list-voices", action="store_true", help="Lista personagens/vozes")
+    parser.add_argument("--ingest-references", action="store_true", help="Ingere REFERÊNCIAS/ (SHA-256+MIR) p/ SQLite RAG")
+    parser.add_argument("--references-search", dest="references_search", default="", help="Busca RAG nos schemas indexados")
+    parser.add_argument("--top-k", dest="top_k", type=int, default=5, help="Top-K da busca RAG")
     args = parser.parse_args(argv)
 
     try:
@@ -44,6 +49,18 @@ def main(argv=None) -> int:
             chars = load_characters()
             _ndjson({"kind": "voices", "count": len(chars)})
             _ndjson({"status": "ok", "voices": chars, "count": len(chars)})
+            return 0
+
+        if args.ingest_references:
+            report = ingest_references_job(wait=True)
+            _ndjson({"kind": "references_ingest", **report})
+            print(json.dumps(report, ensure_ascii=False), flush=True)
+            return 0 if report.get("status") == "done" and not report.get("failed") else 2
+
+        if args.references_search:
+            hits = reference_search_hits(query=args.references_search, top_k=args.top_k)
+            _ndjson({"kind": "references_search", "count": len(hits), "hits": hits})
+            print(json.dumps({"status": "ok", "count": len(hits), "hits": hits}, ensure_ascii=False), flush=True)
             return 0
 
         if args.selftest:

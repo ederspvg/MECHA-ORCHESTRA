@@ -1,5 +1,6 @@
 import json
 import os
+import threading
 import time
 import uuid
 from datetime import datetime
@@ -27,6 +28,7 @@ from ollama_bridge import (
     generate_audio_blueprint,
     structure_lyrics,
 )
+from references_service import ingest_references, schema_summary, search_references
 from tts_engine import (
     format_hz,
     format_rate,
@@ -207,6 +209,55 @@ def api_health():
         "ollama": check_ollama_health(),
         "ffmpeg": check_ffmpeg_health(),
     }
+
+
+_REF_JOBS: dict[str, dict[str, Any]] = {}
+_REF_LOCK = threading.Lock()
+
+
+def _run_ref_ingest(job_id: str) -> None:
+    with _REF_LOCK:
+        _REF_JOBS[job_id].update(status="running", started_at=datetime.now().isoformat(timespec="seconds"))
+    try:
+        report = ingest_references()
+        with _REF_LOCK:
+            _REF_JOBS[job_id].update(status="done", result=report)
+    except Exception as e:
+        with _REF_LOCK:
+            _REF_JOBS[job_id].update(status="error", error=str(e)[:800])
+    finally:
+        with _REF_LOCK:
+            _REF_JOBS[job_id]["finished_at"] = datetime.now().isoformat(timespec="seconds")
+
+
+@app.post("/api/references/ingest")
+def api_references_ingest():
+    with _REF_LOCK:
+        for job in _REF_JOBS.values():
+            if job["status"] in ("queued", "running"):
+                return {"status": "ok", "already_running": True, "job": dict(job)}
+        job_id = uuid.uuid4().hex
+        _REF_JOBS[job_id] = {"job_id": job_id, "status": "queued", "started_at": None,
+                             "finished_at": None, "result": None, "error": None}
+        job = dict(_REF_JOBS[job_id])
+    threading.Thread(target=_run_ref_ingest, args=(job_id,), daemon=True).start()
+    return JSONResponse(status_code=202, content={"status": "ok", "job": job})
+
+
+@app.get("/api/references/jobs/{job_id}")
+def api_references_job(job_id: str):
+    with _REF_LOCK:
+        job = _REF_JOBS.get(job_id)
+        if job is None:
+            return JSONResponse(status_code=404, content={"status": "error", "message": "job não encontrado"})
+        return {"status": "ok", "job": dict(job)}
+
+
+@app.get("/api/references/search")
+def api_references_search(q: str = "", top_k: int = 5, category: str = ""):
+    hits = search_references(query=q, top_k=top_k, category=category or None)
+    return {"status": "ok", "count": len(hits),
+            "hits": [{"score": h["score"], **schema_summary(h["schema"])} for h in hits]}
 
 
 @app.get("/api/voice-profiles")

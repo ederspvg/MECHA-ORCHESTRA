@@ -74,15 +74,15 @@
 - [x] 6.0.4 Contratos aditivos congelados (`contract_version` continua 1): `voice.tts_engine`, `music.render_engine`/`soundfont`, rotas `/api/references/*`, tools MCP e flags CLI em `README_API.md` + `CONTRATOS_ENGINES.md`
 
 ### Sprint 6.1 — `REFERÊNCIAS/` + MIR + SQLite RAG (depende: 6.0)
-- [ ] 6.1.1 Spike/deps: `librosa`+`mutagen` no `uv` (Python 3.12); fallback extrator scipy-only se wheel falhar → import test
-- [ ] 6.1.2 Schema v1 do `.jsonl` (campos de `SPECS_SOM_REFERENCIAS.md`, sem paths absolutos) → roundtrip test
-- [ ] 6.1.3 Extrator MIR música (bpm, onset, key, pitch-class, Markov, HPSS, centroid, sub-bass, MFCC, ADSR) → fixture WAV sintética, assert faixas/tipos
-- [ ] 6.1.4 Extrator MIR falas/SFX + taxonomia (pasta + ID3) → fixtures
-- [ ] 6.1.5 SQLite + FTS5 (probe de disponibilidade) idempotente
-- [ ] 6.1.6 Ingestão SHA-256 incremental (pula inalterados, isola erro por arquivo) no serviço `mcps` + CLI `--ingest-references`
-- [ ] 6.1.7 Job no worker serial MCP (`mecha_ingest_references` + polling existente) e endpoint web `POST /api/references/ingest` (202 + job_id) com **botão na UI**
-- [ ] 6.1.8 Rebuild automático `.jsonl` → SQLite quando o banco estiver ausente/desatualizado
-- [ ] 6.1.9 Busca RAG Top-K: FTS5 + cosseno (vetor acústico normalizado dos schemas) → testes de ranking/rebuild
+- [x] 6.1.1 Deps `librosa` 1.0.1 + `mutagen` 1.48.1 no uv (Python 3.12, wheels OK); APIs conferidas no librosa 1.0 (`feature.tempo`, HPSS sobre STFT)
+- [x] 6.1.2 Schema v1 em `references_service.py` (campos de `SPECS_SOM_REFERENCIAS.md`, `rel_path` relativo/portátil) → testes de roundtrip/ingestão
+- [x] 6.1.3 Extrator MIR (`extract_mir`): bpm, onset_density, key_scale (Krumhansl), pitch_class_hist, chord_markov_matrix, HPSS, centroid, sub_bass_ratio, MFCC summary/std, ADSR estimado → fixture WAV sintética
+- [x] 6.1.4 Taxonomia por categoria/pasta + tags ID3 via mutagen; `voz_perfil` por f0 mediano (falas) → fixtures
+- [x] 6.1.5 SQLite `data/reference_library.sqlite` idempotente (tabela + FTS5 com probe, `embedding_vec` JSON)
+- [x] 6.1.6 Ingestão SHA-256 incremental (pula inalterados, isola erro por arquivo) + CLI `--ingest-references`
+- [x] 6.1.7 Job no worker serial MCP (`mecha_ingest_references`) + web `POST /api/references/ingest` (202 + job_id, polling em `GET /api/references/jobs/{id}`) com **botão na UI**; busca `GET /api/references/search` + tool `mecha_reference_search` + CLI `--references-search`
+- [x] 6.1.8 Rebuild automático `.jsonl` → SQLite (`ensure_store` por contagem; export canônico a cada ingestão) — testado apagando o `.sqlite`
+- [x] 6.1.9 Busca RAG Top-K: FTS5 + cosseno NumPy (vetor acústico 18 dims de `feature_vector`) → testes de ranking/rebuild
 
 ### Sprint 6.2 — Planejador Ollama + FluidSynth/SF2 (depende: 6.1)
 - [ ] 6.2.1 Alinhar modelo default do Ollama aos instalados (`qwen2.5:7b`), override por env, health reportando modelo used

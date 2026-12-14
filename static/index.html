@@ -323,6 +323,16 @@ Capitão: Então preparem-se para lutar!</textarea>
                     <div id="godot-msg" style="font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem;"></div>
                 </div>
             </div>
+
+            <div class="card">
+                <h2>4. Biblioteca de Referências (RAG anti-plágio)</h2>
+                <p style="font-size: 0.85rem; color: var(--muted);">
+                    Indexa os áudios locais de REFERENCIAS/ (musicas, falas, sfx) em schemas
+                    matemáticos no SQLite — os originais nunca são copiados nem versionados.
+                </p>
+                <button class="btn btn-sec" id="refs-ingest-btn" onclick="ingestReferences()">Indexar REFERENCIAS</button>
+                <div id="refs-status" style="font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem;"></div>
+            </div>
         </div>
     </div>
 
@@ -738,6 +748,37 @@ Capitão: Então preparem-se para lutar!</textarea>
             } catch (e) {
                 info.className = "status-msg error";
                 info.innerText = "Erro de conexão ao mixar.";
+            }
+        }
+
+        async function ingestReferences() {
+            const msg = document.getElementById("refs-status");
+            const btn = document.getElementById("refs-ingest-btn");
+            try {
+                btn.disabled = true;
+                msg.innerText = "Iniciando ingestão em background...";
+                const res = await fetch("/api/references/ingest", { method: "POST" });
+                const data = await res.json();
+                const jobId = data.job && data.job.job_id;
+                if (!jobId) { msg.innerText = "Erro ao iniciar ingestão."; return; }
+                for (let i = 0; i < 600; i++) {
+                    await new Promise(r => setTimeout(r, 2000));
+                    const jr = await fetch(`/api/references/jobs/${jobId}`);
+                    const jd = await jr.json();
+                    const job = jd.job || {};
+                    msg.innerText = `Ingestão: ${job.status}...`;
+                    if (job.status === "done") {
+                        const r = job.result || {};
+                        msg.innerText = `Indexado: ${r.ingested} novos, ${r.skipped} já estavam, ${r.failed} falhas. Catálogo: ${r.catalog_size} schemas.`;
+                        return;
+                    }
+                    if (job.status === "error") { msg.innerText = "Erro na ingestão: " + (job.error || "desconhecido"); return; }
+                }
+                msg.innerText = "Ingestão continua em background; recarregue para conferir.";
+            } catch (e) {
+                msg.innerText = "Erro de conexão na ingestão.";
+            } finally {
+                btn.disabled = false;
             }
         }
 

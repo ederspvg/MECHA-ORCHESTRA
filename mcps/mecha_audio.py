@@ -38,6 +38,12 @@ from ollama_bridge import (
     generate_audio_blueprint,
     structure_lyrics,
 )
+from references_service import (
+    ingest_references,
+    references_count,
+    schema_summary,
+    search_references,
+)
 from tts_engine import (
     format_hz,
     format_rate,
@@ -1389,6 +1395,22 @@ def _submit_and_wait(kind: str, fn, wait: bool = True, timeout_s: float = 600) -
     return out
 
 
+def ingest_references_job(wait: bool = True, timeout_s: float = 1800) -> dict[str, Any]:
+    """Ingestão incremental de REFERÊNCIAS/ como job na fila serial existente."""
+    def _fn(job_id, progress, cancel_check):
+        progress(10, "indexando REFERENCIAS (SHA-256 + MIR)")
+        report = ingest_references()
+        progress(95, "exportando schemas_catalog.jsonl")
+        return report
+
+    return _submit_and_wait("references_ingest", _fn, wait=wait, timeout_s=timeout_s)
+
+
+def reference_search_hits(query: str = "", top_k: int = 5, category: str | None = None) -> list[dict[str, Any]]:
+    hits = search_references(query=query, top_k=top_k, category=category or None)
+    return [{"score": h["score"], **schema_summary(h["schema"])} for h in hits]
+
+
 # ---------------------------------------------------------------------------
 # Health
 # ---------------------------------------------------------------------------
@@ -1432,7 +1454,9 @@ def health_data() -> dict[str, Any]:
         "capabilities": {
             "music": True, "sfx": True, "ambience": True,
             "voice": True, "song": True, "stems": True,
+            "references_ingest": True, "reference_search": True,
         },
+        "references_count": references_count(),
         "avg_seconds_by_type": JOB_MANAGER.averages(),
     }
 
@@ -1455,6 +1479,29 @@ def mecha_health() -> dict[str, Any]:
         return {"status": "error", "error": e.to_dict()}
     except Exception as e:
         return {"status": "error", "error": {"code": "MODEL_UNAVAILABLE", "message": str(e)[:500]}}
+
+
+@mcp.tool()
+def mecha_ingest_references(wait: bool = True, timeout_s: float = 1800) -> dict[str, Any]:
+    """Ingere REFERÊNCIAS/ (SHA-256 incremental + MIR) p/ SQLite RAG + schemas_catalog.jsonl."""
+    try:
+        return ingest_references_job(wait=wait, timeout_s=timeout_s)
+    except MechaError as e:
+        return {"status": "error", "error": e.to_dict()}
+    except Exception as e:
+        return {"status": "error", "error": {"code": "GENERATION_FAILED", "message": str(e)[:500]}}
+
+
+@mcp.tool()
+def mecha_reference_search(query: str = "", top_k: int = 5, category: str = "") -> dict[str, Any]:
+    """Busca RAG nos schemas indexados (FTS5 + cosseno). Retorna hits resumidos."""
+    try:
+        hits = reference_search_hits(query=query, top_k=top_k, category=category or None)
+        return {"status": "ok", "count": len(hits), "hits": hits}
+    except MechaError as e:
+        return {"status": "error", "error": e.to_dict()}
+    except Exception as e:
+        return {"status": "error", "error": {"code": "GENERATION_FAILED", "message": str(e)[:500]}}
 
 
 def _single_job(kind: str, item: dict[str, Any], wait: bool, timeout_s: float) -> dict[str, Any]:
