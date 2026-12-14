@@ -107,10 +107,10 @@
 - [x] 6.4.2 `mod-script-pipe` opcional: detector não-bloqueante (`WaitNamedPipe` timeout 0, nunca abre escrita) com relatório `{available,pipe,checked,reason}` + CLI `--audacity-pipe-check` — nesta máquina `available:false` limpo, pipeline segue headless
 
 ### Sprint 6.5 — 1º caso real: `presets/uuh_tapera.manifest.json` (depende dos assets necessários de 6.1–6.3)
-- [ ] 6.5.1 Inventário aprovado pelo Mestre: trilhas/falas/SFX (id, duração, loop, bpm/key, clima, personagens/mapping de vozes, loudness, path Godot)
-- [ ] 6.5.2 Criar `presets/` + manifesto UUH-TAPERA (`contract_version: 1`, seeds por item)
-- [ ] 6.5.3 Validação do manifesto (schema + personagens) → testes
-- [ ] 6.5.4 Render em lote via MCP/CLI (`--only` p/ rerun seletivo) → relatório/proveniência
-- [ ] 6.5.5 Auditoria acústica por item (NaN/RMS/Peak/loop + loudness medido do relatório)
-- [ ] 6.5.6 **Gate de escuta do Mestre**; ajustes só via novos params/seeds
-- [ ] 6.5.7 Entrega Godot: `.ogg` + `audio_manifest.json` (id→path/loop/loudness) via `export_to_godot_folder`
+- [~] 6.5.1 Inventário inicial autônomo criado (Mestre delegou seguir sem perguntas e testar no final): 2 músicas (hybrid/fluidsynth), 2 ambiências, 3 SFX, 4 falas (Piper/Kokoro + FX) e 1 tema cantado — **sujeito a ajuste no teste final dele** (ids/durações/bpm/key/clima/personagens/loudness/path no manifesto)
+- [x] 6.5.2 `presets/uuh_tapera.manifest.json` criado (`contract_version: 1`, seeds por item, defaults −16/−18 LUFS)
+- [x] 6.5.3 Validação via `validate_manifest_file` + CLI `--validate-manifest` (schema + resolução + personagens existentes) → 12/12 válidos; testes em `tests/test_uuh_preset.py` (incl. personagem inexistente ⇒ exit 1)
+- [x] 6.5.4 Render em lote via CLI p/ `output/uuh_tapera/` → **12/12 ok** (relatório `mecha_report_final.json` mescla rerender `--only --force` da ambiência); proveniência em `mecha_provenance.jsonl`/registry
+- [x] 6.5.5 Auditoria acústica por item via `audit_batch.py` (NaN/RMS/Peak/seam de loop no OGG decodificado + loudness medido do relatório) → **12/12 aprovados** após micro-fade de borda de 100 ms no `_make_loopable` (falhas iniciais de seam 0,02–0,22 corrigidas e re-renderizadas)
+- [~] 6.5.6 **Gate de escuta do Mestre PENDENTE** (ele testa tudo no final, conforme sua instrução); ajustes só via novos params/seeds + `--only --force`
+- [x] 6.5.7 Entrega pronta p/ Godot: `.ogg` em `output/uuh_tapera/**` + `audio_manifest.json` (id→path/duração/loudness/peak/loop/seamless/seed/sha256) gerado pelo `audit_batch.py`; copiar p/ pasta do jogo via `export_to_godot_folder`/allowed_roots quando ele apontar o destino

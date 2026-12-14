@@ -299,7 +299,7 @@ def character_voice_config(character_id: str, pitch_offset: str = "+0Hz", rate_o
         "voice": str(char.get("voice_profile", "masc_normal")),
         "pitch_offset": format_hz(parse_hz_offset(char.get("pitch_offset", "+0Hz")) + parse_hz_offset(pitch_offset)),
         "rate_offset": format_rate(parse_rate_offset(char.get("rate_offset", "+0%")) + parse_rate_offset(rate_offset)),
-        "effect": str(char.get("voice_effect", "") or effect or ""),
+        "effect": str(effect or char.get("voice_effect", "") or ""),
         "tts_engine": str(char.get("tts_engine", "edge") or "edge"),
         "voice_model": str(char.get("voice_model") or char.get("piper_voice") or char.get("kokoro_voice") or ""),
     }
@@ -369,6 +369,18 @@ def _make_loopable(src_wav: str, out_wav: str, fade_sec: float = 0.75) -> str:
     else:
         wcol = w
     y[-fade:] = x[-fade:] * (1.0 - wcol) + x[:fade] * wcol
+    # Micro-fade de borda (100 ms): o loudnorm/OGG posterior quebraria a
+    # continuidade exata fim->início; zerar as bordas garante seam ~0 no loop.
+    boundary = min(int(0.10 * sr), len(y) // 8)
+    if boundary >= 16:
+        ramp_in = np.linspace(0.0, 1.0, boundary)
+        ramp_out = np.linspace(1.0, 0.0, boundary)
+        if y.ndim > 1:
+            y[:boundary] *= ramp_in[:, None]
+            y[-boundary:] *= ramp_out[:, None]
+        else:
+            y[:boundary] *= ramp_in
+            y[-boundary:] *= ramp_out
     _scipy_wav.write(str(out_p), sr, (np.clip(y, -1.0, 1.0) * 32767).astype(np.int16))
     return str(out_p)
 
@@ -1038,6 +1050,46 @@ def validate_manifest(data: Any) -> dict[str, Any]:
     if len(ids) != len(set(ids)):
         raise _err("INVALID_MANIFEST", "Manifest com ids duplicados.")
     return {"defaults": data.get("defaults") or {}, "items": items}
+
+
+def validate_manifest_file(manifest_path: str) -> dict[str, Any]:
+    """Valida manifesto sem renderizar: schema + resolução de itens + personagens."""
+    mpath = Path(manifest_path).resolve()
+    if not mpath.exists():
+        raise _err("INVALID_MANIFEST", f"Manifest não encontrado: {mpath}")
+    try:
+        data = json.loads(mpath.read_text(encoding="utf-8"))
+    except Exception as e:
+        raise _err("INVALID_MANIFEST", f"Manifest JSON inválido: {e}")
+    manifest = validate_manifest(data)
+    root = default_out_root()
+    items: list[dict[str, Any]] = []
+    errors: list[dict[str, Any]] = []
+    for raw in manifest["items"]:
+        raw_id = str(raw.get("id")) if isinstance(raw, dict) else "?"
+        try:
+            resolved = _resolve_item(raw, manifest["defaults"], root)
+            if resolved["type"] in ("voice", "song") and resolved.get("character_id"):
+                if find_character(str(resolved["character_id"])) is None:
+                    raise _err("INVALID_ITEM",
+                               f"Item {raw_id}: personagem inexistente '{resolved['character_id']}'.")
+        except MechaError as e:
+            errors.append({"id": raw_id, **e.to_dict()})
+            continue
+        items.append({
+            "id": resolved["id"], "type": resolved["type"], "out": resolved["out"],
+            "duration_s": resolved["duration_s"], "loop": resolved["loop"],
+            "seed": resolved["seed"], "render_engine": resolved.get("render_engine", "dsp"),
+            "tts_engine": resolved.get("tts_engine", "edge"),
+        })
+    return {
+        "status": "error" if errors else "ok",
+        "manifest_path": str(mpath),
+        "total": len(manifest["items"]),
+        "valid": len(items),
+        "errors": errors,
+        "items": items,
+    }
 
 
 def _load_registry(out_root: Path) -> dict[str, Any]:

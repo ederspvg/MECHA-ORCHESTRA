@@ -1,0 +1,140 @@
+{
+  "contract_version": 1,
+  "defaults": {
+    "music": { "loop": true, "loudness_lufs": -16 },
+    "ambience": { "loop": true, "loudness_lufs": -16 },
+    "sfx": { "loop": false, "loudness_lufs": -18 },
+    "voice": { "loudness_lufs": -16 },
+    "song": { "loudness_lufs": -16 }
+  },
+  "items": [
+    {
+      "id": "music_serra_neblina",
+      "type": "music",
+      "out": "music/music_serra_neblina.ogg",
+      "prompt": "Dark cinematic orchestral-electronic theme for misty mountains at dawn, slow pulsing strings and deep synth pad, tense and spacious",
+      "duration_s": 24,
+      "loop": true,
+      "stems": ["pad", "pulse", "motif"],
+      "seed": 101,
+      "bpm": 84,
+      "musical_key": "D",
+      "mood": "tenso",
+      "render_engine": "hybrid"
+    },
+    {
+      "id": "music_tapera_interior",
+      "type": "music",
+      "out": "music/music_tapera_interior.ogg",
+      "prompt": "Hollow abandoned house interior drone, sparse bell tones and sustained strings, dread and stillness",
+      "duration_s": 24,
+      "loop": true,
+      "stems": ["pad", "motif"],
+      "seed": 202,
+      "bpm": 72,
+      "musical_key": "A",
+      "mood": "sombrio",
+      "render_engine": "fluidsynth"
+    },
+    {
+      "id": "ambience_floresta_manha",
+      "type": "ambience",
+      "out": "ambience/ambience_floresta_manha.ogg",
+      "prompt": "Calm morning forest ambience with gentle wind in leaves and distant birds",
+      "duration_s": 20,
+      "loop": true,
+      "seed": 303
+    },
+    {
+      "id": "ambience_casa_abandonada",
+      "type": "ambience",
+      "out": "ambience/ambience_casa_abandonada.ogg",
+      "prompt": "Abandoned house interior ambience, cold wind through broken boards, water drips and distant creaks",
+      "duration_s": 20,
+      "loop": true,
+      "seed": 404
+    },
+    {
+      "id": "sfx_heartbeat",
+      "type": "sfx",
+      "out": "sfx/sfx_heartbeat.ogg",
+      "prompt": "Slow deep heartbeat thump, low and heavy",
+      "duration_s": 2,
+      "loop": false,
+      "seed": 505
+    },
+    {
+      "id": "sfx_porta_rangendo",
+      "type": "sfx",
+      "out": "sfx/sfx_porta_rangendo.ogg",
+      "prompt": "Old wooden door creaking on rusty hinges, slow and eerie",
+      "duration_s": 3,
+      "loop": false,
+      "seed": 606
+    },
+    {
+      "id": "sfx_galho_quebrando",
+      "type": "sfx",
+      "out": "sfx/sfx_galho_quebrando.ogg",
+      "prompt": "Dry branch snapping underfoot in dark forest, sharp crack",
+      "duration_s": 3,
+      "loop": false,
+      "seed": 707
+    },
+    {
+      "id": "fala_narrador_abertura",
+      "type": "voice",
+      "out": "voice/fala_narrador_abertura.ogg",
+      "character_id": "narrador",
+      "text": "O caminho termina onde a mata fecha. Depois disso, só quem conhece a serra volta.",
+      "emotion": "neutral",
+      "voice_effect": "cave",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-cadu-medium"
+    },
+    {
+      "id": "fala_clara_serra",
+      "type": "voice",
+      "out": "voice/fala_clara_serra.ogg",
+      "character_id": "clara",
+      "text": "Tem alguém aí? Eu ouvi um barulho estranho atrás da serra.",
+      "emotion": "assustada",
+      "tts_engine": "kokoro",
+      "voice_model": "pf_dora"
+    },
+    {
+      "id": "fala_capitao_radio",
+      "type": "voice",
+      "out": "voice/fala_capitao_radio.ogg",
+      "character_id": "capitao",
+      "text": "Base, aqui é o Capitão. O sinal sumiu depois da porteira. Câmbio.",
+      "emotion": "neutral",
+      "voice_effect": "radio_static",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-cadu-medium"
+    },
+    {
+      "id": "fala_monstro_ameaca",
+      "type": "voice",
+      "out": "voice/fala_monstro_ameaca.ogg",
+      "character_id": "monstro",
+      "text": "Corre... a mata já conhece o teu nome.",
+      "emotion": "scared",
+      "voice_effect": "monster",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-cadu-medium"
+    },
+    {
+      "id": "tema_tapera_cantado",
+      "type": "song",
+      "out": "music/tema_tapera_cantado.ogg",
+      "character_id": "clara",
+      "style_prompt": "Dark folk song with nylon guitar and tense strings, slow lament in Portuguese",
+      "duration_s": 24,
+      "seed": 808,
+      "tts_engine": "kokoro",
+      "voice_model": "pf_dora",
+      "lyrics": "[verso]\nCorrendo na noite sem parar\nO motor ronca sem parar\n[refrão]\nNeon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim"
+    }
+  ]
+}

@@ -20,6 +20,7 @@ from mcps.mecha_audio import (
     reference_search_hits,
     run_manifest,
     run_selftest_sync,
+    validate_manifest_file,
 )
 
 
@@ -45,6 +46,8 @@ def main(argv=None) -> int:
                         help="Exporta macros Nyquist (.ny) do Audacity p/ o diretório")
     parser.add_argument("--audacity-pipe-check", action="store_true",
                         help="Verifica (sem conectar) o mod-script-pipe do Audacity")
+    parser.add_argument("--validate-manifest", dest="validate_manifest", default="",
+                        help="Valida manifesto (schema+itens+personagens) sem renderizar")
     args = parser.parse_args(argv)
 
     try:
@@ -88,6 +91,12 @@ def main(argv=None) -> int:
             _ndjson({"kind": "audacity_pipe", **info})
             print(json.dumps({"status": "ok", **info}, ensure_ascii=False), flush=True)
             return 0
+
+        if args.validate_manifest:
+            result = validate_manifest_file(args.validate_manifest)
+            _ndjson({"kind": "validate_manifest", **result})
+            print(json.dumps(result, ensure_ascii=False), flush=True)
+            return 0 if result.get("status") == "ok" else 1
 
         if args.selftest:
             def _prog(pct, stage):
