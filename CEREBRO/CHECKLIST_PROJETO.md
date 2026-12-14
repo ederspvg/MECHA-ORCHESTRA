@@ -85,13 +85,13 @@
 - [x] 6.1.9 Busca RAG Top-K: FTS5 + cosseno NumPy (vetor acústico 18 dims de `feature_vector`) → testes de ranking/rebuild
 
 ### Sprint 6.2 — Planejador Ollama + FluidSynth/SF2 (depende: 6.1)
-- [ ] 6.2.1 Alinhar modelo default do Ollama aos instalados (`qwen2.5:7b`), override por env, health reportando modelo used
-- [ ] 6.2.2 Planejador: prompt → RAG Top-K → Ollama → manifesto JSON validado (1 reparo), **fallback determinístico offline** → testes com Ollama mockado e desligado
-- [ ] 6.2.3 Expor `POST /api/references/compose` + tool MCP; retorno é manifesto-draft (render só após aprovação)
-- [ ] 6.2.4 Spike FluidSynth: binário no PATH + `pyfluidsynth` (DLL); ausente ⇒ health sinaliza e render cai para DSP-only com warning
-- [ ] 6.2.5 Escolher 1 SoundFont GM **livre** (licença URL registrada + SHA-256 pinado), downloader local → `soundfonts/` (ignorado)
-- [ ] 6.2.6 MIDI inédito dos schemas (bpm/escala/Markov) → FluidSynth → mix DSP → `.ogg` loudnorm (−16/−18 reais) → testes MIDI/auditoria acústica (pular com motivo explícito se SF2 ausente)
-- [ ] 6.2.7 Campo aditivo `render_engine: dsp|fluidsynth|hybrid` no manifesto, default `dsp`
+- [x] 6.2.1 Modelo Ollama alinhado: `resolve_ollama_model` (env `MECHA_OLLAMA_MODEL` > explícito > preferidos instalados `qwen2.5:7b`… > default), health reporta o resolvido
+- [x] 6.2.2 Planejador em `ollama_bridge` (`compose_manifest_from_schemas` com 1 reparo + normalização/tetos; `fallback_manifest_from_schemas` determinístico por hash) → testes mockado/offline
+- [x] 6.2.3 `POST /api/references/compose` + tool MCP `mecha_compose_from_references` + CLI `--compose-from-references`; retorno é manifesto-draft validado (sem renderizar)
+- [x] 6.2.4 FluidSynth instalado: binário oficial v2.6.4 no PATH (zip pinado SHA-256 `c61d0a5d…`, via `fetch_fluidsynth_assets.py`) + `pyfluidsynth==1.4.0` importando a DLL; ausente ⇒ `FluidSynthUnavailable` tipado e fallback DSP com warning no blueprint; health expõe `fluidsynth{available,version,soundfonts}`
+- [x] 6.2.5 SoundFont **MuseScore_General.sf2** (MIT, licença em `soundfonts/MuseScore_General_License.md`; 215.614.036 bytes, SHA-256 pinado `ee51d2c4…` no instalador) baixado p/ `soundfonts/` (ignorado)
+- [x] 6.2.6 MIDI inédito (`fluidsynth_bridge.build_midi`: pad/bass/melodia/drums por programa GM do blueprint) → FluidSynth CLI (subprocesso c/ timeout) aparado p/ duração contratada → mix DSP no modo hybrid → testes unitários + smoke real com auditoria acústica (RMS/NaN) e híbrido ponta-a-ponta auditado (RMS −23,0 dBFS, peak −5,5 dBFS)
+- [x] 6.2.7 Campo aditivo `render_engine: dsp|fluidsynth|hybrid` (+`soundfont`) no manifesto/tool `mecha_generate_music`, validado em `_resolve_item`, default `dsp` — relatório grava `render_actual`/`render_warning`
 
 ### Sprint 6.3 — Piper/Kokoro TTS + cadeia DSP vocal (independente; paralela a 6.1/6.2 após 6.0)
 - [ ] 6.3.1 Spike de vozes: pacotes Piper pt-BR/EN/FR exatos (licença/tamanho/hash); Kokoro só avança se houver voz/idioma válido — go/no-go em `UPDATE.MD`

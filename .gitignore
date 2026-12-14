@@ -45,7 +45,7 @@ data/reference_library.sqlite*
 
 # Modelos e SoundFonts pesados/baixados localmente (nunca commitar)
 models/tts/
-soundfonts/*.sf2
+soundfonts/*
 
 # Áudios gerados/intermediários
 *.wav

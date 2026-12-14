@@ -12,6 +12,7 @@ import uuid
 from mcps.mecha_audio import (
     WORK_ROOT,
     MechaError,
+    compose_from_references,
     health_data,
     ingest_references_job,
     load_characters,
@@ -37,6 +38,8 @@ def main(argv=None) -> int:
     parser.add_argument("--ingest-references", action="store_true", help="Ingere REFERÊNCIAS/ (SHA-256+MIR) p/ SQLite RAG")
     parser.add_argument("--references-search", dest="references_search", default="", help="Busca RAG nos schemas indexados")
     parser.add_argument("--top-k", dest="top_k", type=int, default=5, help="Top-K da busca RAG")
+    parser.add_argument("--compose-from-references", dest="compose_prompt", default="",
+                        help="Planeja manifesto inédito via RAG+Ollama/fallback e imprime o draft")
     args = parser.parse_args(argv)
 
     try:
@@ -61,6 +64,12 @@ def main(argv=None) -> int:
             hits = reference_search_hits(query=args.references_search, top_k=args.top_k)
             _ndjson({"kind": "references_search", "count": len(hits), "hits": hits})
             print(json.dumps({"status": "ok", "count": len(hits), "hits": hits}, ensure_ascii=False), flush=True)
+            return 0
+
+        if args.compose_prompt:
+            draft = compose_from_references(prompt=args.compose_prompt, top_k=args.top_k)
+            _ndjson({"kind": "compose_draft", **draft})
+            print(json.dumps(draft, ensure_ascii=False), flush=True)
             return 0
 
         if args.selftest:

@@ -30,11 +30,19 @@ from ffmpeg_tools import (
     check_ffmpeg_health,
     export_to_godot_folder,
     get_audio_info,
+    mix_audio_tracks,
     mix_vocal_with_music,
     optimize_and_export,
 )
+from fluidsynth_bridge import (
+    FluidSynthUnavailable,
+    fluidsynth_health,
+    render_fluidsynth_wav,
+)
 from ollama_bridge import (
     check_ollama_health,
+    compose_manifest_from_schemas,
+    fallback_manifest_from_schemas,
     generate_audio_blueprint,
     structure_lyrics,
 )
@@ -507,10 +515,37 @@ def _gen_music_like(item: dict[str, Any], work_dir: Path, progress: Callable, ca
     progress(35, "sintetizando música")
     raw = str(Path(work_dir) / "music_raw.wav")
     synthesize_music(bp, duration, raw, out_mid=str(Path(work_dir) / "music.mid"))
+
+    # Épico 6.2: render aditivo via FluidSynth/SF2 (fallback DSP com aviso, nunca quebra)
+    render_engine = str(item.get("render_engine") or "dsp").strip().lower()
+    bp["render_engine"] = render_engine
+    render_actual = "dsp"
+    if render_engine in ("fluidsynth", "hybrid"):
+        try:
+            fluid_wav = str(Path(work_dir) / "music_fluidsynth.wav")
+            info = render_fluidsynth_wav(
+                bp, fluid_wav, duration, soundfont=str(item.get("soundfont") or "") or None)
+            bp["fluidsynth_midi_notes"] = info.get("notes")
+            bp["soundfont_used"] = info.get("soundfont")
+            if render_engine == "fluidsynth":
+                raw = fluid_wav
+                render_actual = "fluidsynth"
+            else:
+                mixed = str(Path(work_dir) / "music_hybrid.wav")
+                mix = mix_audio_tracks(raw, fluid_wav, mixed, vol_a=0.55, vol_b=0.9)
+                if mix.get("ok"):
+                    raw = mixed
+                    render_actual = "hybrid"
+                else:
+                    bp["render_warning"] = f"mix híbrido falhou, mantido DSP: {mix.get('error')}"
+        except FluidSynthUnavailable as e:
+            bp["render_warning"] = str(e)
+    bp["render_actual"] = render_actual
     return {
         "raw_wav": raw,
         "blueprint": bp,
         "seed_used": bp.get("seed"),
+        "render_engine": render_actual,
         "model_name": bp.get("model_used") or "procedural-fallback",
     }
 
@@ -919,6 +954,13 @@ def _resolve_item(raw: dict[str, Any], defaults: dict[str, Any], out_root: Path)
         if not isinstance(stems, list) or any(s not in STEM_FILTERS for s in stems):
             raise _err("INVALID_ITEM", f"Item {item_id}: stems inválidos (use apenas {list(STEM_FILTERS)}).")
 
+    render_engine = str(raw.get("render_engine") or dm.get("render_engine") or "dsp").strip().lower()
+    if typ == "music" and render_engine not in ("dsp", "fluidsynth", "hybrid"):
+        raise _err("INVALID_ITEM", f"Item {item_id}: render_engine inválido '{render_engine}' (use dsp|fluidsynth|hybrid).")
+    tts_engine = str(raw.get("tts_engine") or dm.get("tts_engine") or "edge").strip().lower()
+    if typ in ("voice", "song") and tts_engine not in ("edge", "piper", "kokoro"):
+        raise _err("INVALID_ITEM", f"Item {item_id}: tts_engine inválido '{tts_engine}' (use edge|piper|kokoro).")
+
     loop_default = {"music": True, "ambience": True, "sfx": False, "voice": False, "song": False}[typ]
     loop_val = raw.get("loop", dm.get("loop", loop_default))
     seed_val = raw.get("seed", dm.get("seed"))
@@ -958,6 +1000,9 @@ def _resolve_item(raw: dict[str, Any], defaults: dict[str, Any], out_root: Path)
         "model": raw.get("model", ""),
         "bpm": raw.get("bpm"),
         "musical_key": raw.get("musical_key", ""),
+        "render_engine": render_engine,
+        "soundfont": raw.get("soundfont", ""),
+        "tts_engine": tts_engine,
         "duration_s": duration,
         "loop": bool(loop_val),
         "seed": seed_val,
@@ -1411,6 +1456,29 @@ def reference_search_hits(query: str = "", top_k: int = 5, category: str | None 
     return [{"score": h["score"], **schema_summary(h["schema"])} for h in hits]
 
 
+def compose_from_references(
+    prompt: str, top_k: int = 5, duration_s: float = 30.0, category: str = ""
+) -> dict[str, Any]:
+    """RAG -> Ollama (ou fallback determinístico) -> manifesto-draft validado (sem renderizar)."""
+    hits = search_references(query=prompt, top_k=top_k, category=category or None)
+    schemas = [h["schema"] for h in hits]
+    planned = compose_manifest_from_schemas(prompt, schemas, duration_s=duration_s)
+    if planned:
+        manifest = planned["manifest"]
+        planner, model = planned["planner"], planned.get("model")
+    else:
+        manifest = fallback_manifest_from_schemas(prompt, schemas, duration_s=duration_s)
+        planner, model = "fallback", None
+    validate_manifest(manifest)
+    return {
+        "status": "ok",
+        "planner": planner,
+        "model": model,
+        "sources": [{"score": h["score"], **schema_summary(h["schema"])} for h in hits],
+        "manifest": manifest,
+    }
+
+
 # ---------------------------------------------------------------------------
 # Health
 # ---------------------------------------------------------------------------
@@ -1457,6 +1525,7 @@ def health_data() -> dict[str, Any]:
             "references_ingest": True, "reference_search": True,
         },
         "references_count": references_count(),
+        "fluidsynth": fluidsynth_health(),
         "avg_seconds_by_type": JOB_MANAGER.averages(),
     }
 
@@ -1504,6 +1573,19 @@ def mecha_reference_search(query: str = "", top_k: int = 5, category: str = "") 
         return {"status": "error", "error": {"code": "GENERATION_FAILED", "message": str(e)[:500]}}
 
 
+@mcp.tool()
+def mecha_compose_from_references(
+    prompt: str, top_k: int = 5, duration_s: float = 30.0, category: str = ""
+) -> dict[str, Any]:
+    """Planeja um manifesto inédito a partir dos schemas RAG (Ollama ou fallback). Não renderiza."""
+    try:
+        return compose_from_references(prompt=prompt, top_k=top_k, duration_s=duration_s, category=category)
+    except MechaError as e:
+        return {"status": "error", "error": e.to_dict()}
+    except Exception as e:
+        return {"status": "error", "error": {"code": "MODEL_UNAVAILABLE", "message": str(e)[:500]}}
+
+
 def _single_job(kind: str, item: dict[str, Any], wait: bool, timeout_s: float) -> dict[str, Any]:
     def _fn(job_id, progress, cancel_check):
         return _execute_single(item, job_id, progress, cancel_check)
@@ -1523,11 +1605,13 @@ def mecha_generate_music(
     loop: bool = True,
     stems: list[str] | None = None,
     seed: int | None = None,
+    render_engine: str = "dsp",
+    soundfont: str = "",
     wait: bool = True,
     timeout_s: float = 600,
     force: bool = False,
 ) -> dict[str, Any]:
-    """Gera música instrumental (.ogg) a partir de prompt, com loop/stems/seed."""
+    """Gera música instrumental (.ogg) a partir de prompt, com loop/stems/seed/render_engine."""
     out = out_path or out_name
     base = re.sub(r"\.ogg$", "", Path(out).name) if out else "music"
     item = {
@@ -1535,6 +1619,7 @@ def mecha_generate_music(
         "type": "music", "out": out, "prompt": prompt, "duration_s": duration_s,
         "mood": mood, "bpm": bpm or None, "musical_key": musical_key,
         "loop": loop, "stems": stems or [], "seed": seed, "force": force,
+        "render_engine": render_engine, "soundfont": soundfont,
     }
     try:
         return _single_job("music", item, wait, timeout_s)

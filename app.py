@@ -25,6 +25,8 @@ from ffmpeg_tools import (
 )
 from ollama_bridge import (
     check_ollama_health,
+    compose_manifest_from_schemas,
+    fallback_manifest_from_schemas,
     generate_audio_blueprint,
     structure_lyrics,
 )
@@ -251,6 +253,28 @@ def api_references_job(job_id: str):
         if job is None:
             return JSONResponse(status_code=404, content={"status": "error", "message": "job não encontrado"})
         return {"status": "ok", "job": dict(job)}
+
+
+class ComposeRequest(BaseModel):
+    prompt: str
+    top_k: int = 5
+    duration_s: float = 30.0
+    category: str = ""
+
+
+@app.post("/api/references/compose")
+def api_references_compose(req: ComposeRequest):
+    hits = search_references(query=req.prompt, top_k=req.top_k, category=req.category or None)
+    schemas = [h["schema"] for h in hits]
+    planned = compose_manifest_from_schemas(req.prompt, schemas, duration_s=req.duration_s)
+    if planned:
+        manifest, planner, model = planned["manifest"], planned["planner"], planned.get("model")
+    else:
+        manifest = fallback_manifest_from_schemas(req.prompt, schemas, duration_s=req.duration_s)
+        planner, model = "fallback", None
+    return {"status": "ok", "planner": planner, "model": model,
+            "sources": [{"score": h["score"], **schema_summary(h["schema"])} for h in hits],
+            "manifest": manifest}
 
 
 @app.get("/api/references/search")

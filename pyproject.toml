@@ -23,6 +23,7 @@ dependencies = [
     "numpy",
     "ollama",
     "pydantic",
+    "pyfluidsynth==1.4.0",
     "python-multipart",
     "requests",
     "scipy",

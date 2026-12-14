@@ -1,11 +1,29 @@
+import hashlib
 import json
+import os
 import random
 import re
 from typing import Any
 
 import ollama
 
-DEFAULT_MODEL = "qwen2.5-coder:7b-instruct-q4_K_M"
+# Alinhado aos modelos realmente instalados (UPD-003/6.2.1); override via env.
+DEFAULT_MODEL = "qwen2.5:7b"
+_PREFERRED_MODELS = ["qwen2.5:7b", "qwen2.5-coder:7b", "llama3.2:3b", "qwen2.5-coder:14b"]
+
+
+def resolve_ollama_model(available: list[str] | None = None, explicit: str = "") -> str:
+    """Env MECHA_OLLAMA_MODEL > explícito disponível > preferidos instalados > 1º disponível > default."""
+    env_model = os.environ.get("MECHA_OLLAMA_MODEL", "").strip()
+    if env_model:
+        return env_model
+    avail = available if available is not None else get_available_models()
+    if explicit and explicit in avail:
+        return explicit
+    for preferred in _PREFERRED_MODELS:
+        if preferred in avail:
+            return preferred
+    return avail[0] if avail else DEFAULT_MODEL
 
 
 def get_available_models() -> list[str]:
@@ -27,7 +45,7 @@ def check_ollama_health() -> dict[str, Any]:
     return {
         "connected": len(models) > 0,
         "models": models,
-        "default_model": models[0] if models else DEFAULT_MODEL,
+        "default_model": resolve_ollama_model(models),
     }
 
 
@@ -175,7 +193,7 @@ def generate_audio_blueprint(
     into a rich deterministic/procedural DSP blueprint JSON.
     """
     available = get_available_models()
-    chosen_model = model if (model and model in available) else (available[0] if available else DEFAULT_MODEL)
+    chosen_model = resolve_ollama_model(available, explicit=model)
 
     if not available:
         return _fallback_blueprint(prompt, category, style, instruments, duration)
@@ -353,7 +371,7 @@ def structure_lyrics(
     available = get_available_models()
     if not available:
         return fallback
-    chosen_model = model if (model and model in available) else available[0]
+    chosen_model = resolve_ollama_model(available, explicit=model)
 
     system_prompt = (
         "You are an expert Brazilian song arranger for game soundtracks. "
@@ -425,3 +443,175 @@ def structure_lyrics(
     except Exception as e:
         fallback["ollama_error"] = str(e)
         return fallback
+
+
+# ---------------------------------------------------------------------------
+# Planejador híbrido RAG -> manifesto inédito (Épico 6.2.2)
+# ---------------------------------------------------------------------------
+
+_VALID_MANIFEST_TYPES = ("music", "sfx", "ambience", "voice", "song")
+
+
+def _slug(text: str, fallback: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "_", (text or "").lower()).strip("_")
+    return slug[:48] or fallback
+
+
+def _seed_from(text: str) -> int:
+    return int(hashlib.sha256(text.encode("utf-8")).hexdigest()[:8], 16) % (2**31)
+
+
+def _normalize_manifest_items(items: Any, seed_text: str) -> list[dict[str, Any]] | None:
+    if not isinstance(items, list) or not items:
+        return None
+    normalized: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    ceilings = {"sfx": 30.0, "music": 600.0, "ambience": 600.0, "song": 600.0, "voice": 600.0}
+    for i, raw in enumerate(items):
+        if not isinstance(raw, dict):
+            return None
+        itype = str(raw.get("type", "")).strip().lower()
+        if itype not in _VALID_MANIFEST_TYPES:
+            return None
+        item_id = _slug(str(raw.get("id", "")), f"{itype}_{i + 1}")
+        if item_id in seen_ids:
+            item_id = f"{item_id}_{i + 1}"
+        seen_ids.add(item_id)
+        try:
+            duration = float(raw.get("duration_s", 30 if itype in ("music", "ambience") else 2))
+        except (TypeError, ValueError):
+            duration = 30.0
+        duration = max(0.5, min(duration, ceilings[itype]))
+        item: dict[str, Any] = {
+            "id": item_id,
+            "type": itype,
+            "out": str(raw.get("out") or f"{itype}s/{item_id}.ogg"),
+            "prompt": str(raw.get("prompt") or raw.get("text") or ""),
+            "duration_s": duration,
+            "loop": bool(raw.get("loop", itype in ("music", "ambience"))),
+            "seed": int(raw["seed"]) if str(raw.get("seed", "")).lstrip("-").isdigit()
+            else _seed_from(seed_text + item_id),
+        }
+        if itype == "voice":
+            item["text"] = str(raw.get("text") or raw.get("prompt") or "")
+            item["character_id"] = str(raw.get("character_id") or "narrador")
+        if itype in ("music", "ambience", "song"):
+            if raw.get("bpm"):
+                try:
+                    item["bpm"] = int(float(raw["bpm"]))
+                except (TypeError, ValueError):
+                    pass
+            if raw.get("musical_key"):
+                item["musical_key"] = str(raw["musical_key"])
+            if raw.get("render_engine"):
+                item["render_engine"] = str(raw["render_engine"])
+            if raw.get("soundfont"):
+                item["soundfont"] = str(raw["soundfont"])
+        if itype == "voice" and raw.get("tts_engine"):
+            item["tts_engine"] = str(raw["tts_engine"])
+        normalized.append(item)
+    return normalized or None
+
+
+def fallback_manifest_from_schemas(
+    prompt: str, schemas: list[dict[str, Any]], duration_s: float = 30.0
+) -> dict[str, Any]:
+    """Manifesto determinístico a partir do schema mais relevante (100% offline)."""
+    seed_text = prompt + "|" + "|".join(str(s.get("content_sha256", "")) for s in schemas)
+    seed = _seed_from(seed_text)
+    top = schemas[0] if schemas else {}
+    category = str(top.get("categoria") or "music")
+    enriched = prompt
+    if top.get("bpm") or top.get("key_scale"):
+        enriched = f"{prompt} (ref: {top.get('bpm')} bpm, {top.get('key_scale')}, {top.get('clima') or ''})"
+    if category == "voice":
+        item = {
+            "id": "composed_voice", "type": "voice", "out": "voice/composed_voice.ogg",
+            "text": prompt, "character_id": "narrador", "seed": seed,
+        }
+    elif category == "sfx":
+        item = {
+            "id": "composed_sfx", "type": "sfx", "out": "sfx/composed_sfx.ogg",
+            "prompt": enriched, "duration_s": min(float(duration_s), 30.0),
+            "loop": False, "seed": seed,
+        }
+    elif category == "ambience":
+        item = {
+            "id": "composed_ambience", "type": "ambience", "out": "ambience/composed_ambience.ogg",
+            "prompt": enriched, "duration_s": float(duration_s), "loop": True, "seed": seed,
+        }
+    else:
+        item = {
+            "id": "composed_music", "type": "music", "out": "music/composed_music.ogg",
+            "prompt": enriched, "duration_s": float(duration_s), "loop": True, "seed": seed,
+            "stems": ["pad", "pulse", "motif"],
+        }
+        if top.get("bpm"):
+            item["bpm"] = int(float(top["bpm"]))
+        key_scale = str(top.get("key_scale") or "")
+        if key_scale:
+            item["musical_key"] = key_scale.split()[0]
+    return {"contract_version": 1, "defaults": {}, "items": [item]}
+
+
+def compose_manifest_from_schemas(
+    prompt: str,
+    schemas: list[dict[str, Any]],
+    duration_s: float = 30.0,
+    model: str = "",
+) -> dict[str, Any] | None:
+    """Ollama combina os schemas RAG e emite manifesto inédito; None se falhar.
+
+    Inclui 1 tentativa de reparo quando a 1ª resposta não valida.
+    """
+    available = get_available_models()
+    if not available:
+        return None
+    chosen = resolve_ollama_model(available, explicit=model)
+    summaries = []
+    for s in schemas:
+        summaries.append({
+            "categoria": s.get("categoria"), "bpm": s.get("bpm"), "key_scale": s.get("key_scale"),
+            "onset_density": s.get("onset_density"), "genero": s.get("genero"),
+            "estilo": s.get("estilo"), "clima": s.get("clima"),
+            "centroid_hz": s.get("spectral_centroid_hz"), "sub_bass_ratio": s.get("sub_bass_ratio"),
+            "duration_s": s.get("duration_s"),
+        })
+    system_prompt = (
+        "Voce planeja audio procedural inedito para jogos (NUNCA copie obras de referencia; "
+        "use os schemas apenas como abstracoes numericas de estilo). Responda SOMENTE com JSON "
+        "de um manifesto: {\"items\":[{\"id\",\"type\",\"out\",\"prompt\",\"duration_s\",\"loop\",\"seed\"}]} "
+        "com type em music|sfx|ambience|voice|song, out terminando em .ogg, stems apenas em music, "
+        "voice exige text e character_id. Gere 1 a 4 itens coerentes com o pedido."
+    )
+    user_content = (
+        f"Pedido: {prompt}\nDuracao alvo (s): {duration_s}\n"
+        f"Schemas de referencia (Top-K): {json.dumps(summaries, ensure_ascii=False)}"
+    )
+    messages = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_content},
+    ]
+    client = ollama.Client()
+    last_error = ""
+    for attempt in range(2):
+        try:
+            res = client.chat(
+                model=chosen, messages=messages, format="json",
+                options={"temperature": 0.7},
+            )
+            raw = res.get("message", {}).get("content", "")
+            parsed = _extract_json(raw)
+            items = _normalize_manifest_items(
+                parsed.get("items") if isinstance(parsed, dict) else None, prompt)
+            if items:
+                manifest = {"contract_version": 1, "defaults": {}, "items": items}
+                return {"manifest": manifest, "planner": "ollama", "model": chosen}
+            last_error = "JSON sem items validos"
+            messages.append({"role": "assistant", "content": raw[:500]})
+            messages.append({"role": "user",
+                             "content": f"Resposta invalida ({last_error}). Reenvie SOMENTE o JSON corrigido."})
+        except Exception as e:
+            last_error = str(e)
+            break
+    return None
