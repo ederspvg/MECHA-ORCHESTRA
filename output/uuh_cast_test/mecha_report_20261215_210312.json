@@ -1,0 +1,2363 @@
+{
+  "contract_version": 1,
+  "mecha_version": "3.2.1-gender-fix",
+  "manifest_path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\presets\\uuh_cast_test.manifest.json",
+  "out_root": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test",
+  "started_at": "2026-12-15T20:59:46-03:00",
+  "finished_at": "2026-12-15T21:03:12-03:00",
+  "total": 43,
+  "ok": 33,
+  "skipped": 0,
+  "failed": 10,
+  "items": [
+    {
+      "id": "cast_clara_lopez_01",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\clara_lopez_01.ogg",
+      "duration_s": 1.362676,
+      "loudness_lufs": -20.18,
+      "peak_db": -4.56,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "68f09be1b451e5d233f75249f57095c42c8d81426a7e23b5c4f25d6e8105ca89",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "O que foi isso?!",
+            "engine": "kokoro",
+            "actual_voice": "pf_dora",
+            "profile": "fem_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "clara_lopez",
+        "emotion": "scared"
+      },
+      "model_name": "pf_dora",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "e94c2caabf7cadb7a3123db30bf501f0c72c9cbf3bbefb57d1c7764435c2d8dc",
+      "started_at": "2026-12-15T20:59:46-03:00",
+      "finished_at": "2026-12-15T20:59:56-03:00",
+      "elapsed_s": 10.08,
+      "timings": [
+        {
+          "text": "O que foi isso?!",
+          "start_s": 0.0,
+          "end_s": 1.363
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "O",
+          "start_s": 0.0,
+          "end_s": 0.273
+        },
+        {
+          "word": "que",
+          "start_s": 0.273,
+          "end_s": 0.545
+        },
+        {
+          "word": "foi",
+          "start_s": 0.545,
+          "end_s": 0.818
+        },
+        {
+          "word": "isso?!",
+          "start_s": 0.818,
+          "end_s": 1.363
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_clara_lopez_02",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\clara_lopez_02.ogg",
+      "duration_s": 2.69068,
+      "loudness_lufs": -19.52,
+      "peak_db": -4.59,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "0310d86e6c173c9a4f7407a340d8275446c68c3fa83403f7f6f80461e5342505",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Acho que essa porta não vai abrir...",
+            "engine": "kokoro",
+            "actual_voice": "pf_dora",
+            "profile": "fem_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "clara_lopez",
+        "emotion": "sad"
+      },
+      "model_name": "pf_dora",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "863d60d5e23bc1958e1a55b803315c1cb37e5e7430935f52c19c6c72eb31d0f4",
+      "started_at": "2026-12-15T20:59:56-03:00",
+      "finished_at": "2026-12-15T20:59:59-03:00",
+      "elapsed_s": 3.29,
+      "timings": [
+        {
+          "text": "Acho que essa porta não vai abrir...",
+          "start_s": 0.0,
+          "end_s": 2.691
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Acho",
+          "start_s": 0.0,
+          "end_s": 0.489
+        },
+        {
+          "word": "que",
+          "start_s": 0.489,
+          "end_s": 0.734
+        },
+        {
+          "word": "essa",
+          "start_s": 0.734,
+          "end_s": 1.223
+        },
+        {
+          "word": "porta",
+          "start_s": 1.223,
+          "end_s": 1.712
+        },
+        {
+          "word": "não",
+          "start_s": 1.712,
+          "end_s": 1.957
+        },
+        {
+          "word": "vai",
+          "start_s": 1.957,
+          "end_s": 2.201
+        },
+        {
+          "word": "abrir...",
+          "start_s": 2.201,
+          "end_s": 2.691
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_clara_lopez_03",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\clara_lopez_03.ogg",
+      "duration_s": 1.122018,
+      "loudness_lufs": -20.89,
+      "peak_db": -4.53,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "5b40185119fb6ac4c92b7a88f87444b301118f375c1a4868d8ce4dd7b9a432b7",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Corre, corre!",
+            "engine": "kokoro",
+            "actual_voice": "pf_dora",
+            "profile": "fem_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "clara_lopez",
+        "emotion": "scared"
+      },
+      "model_name": "pf_dora",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "4f4ea637d2b6c88d3d59ab77d029c848f6301689887d37bfd386e56ce6d4431e",
+      "started_at": "2026-12-15T20:59:59-03:00",
+      "finished_at": "2026-12-15T21:00:01-03:00",
+      "elapsed_s": 2.1,
+      "timings": [
+        {
+          "text": "Corre, corre!",
+          "start_s": 0.0,
+          "end_s": 1.122
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Corre,",
+          "start_s": 0.0,
+          "end_s": 0.561
+        },
+        {
+          "word": "corre!",
+          "start_s": 0.561,
+          "end_s": 1.122
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_clara_lopez_04",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\clara_lopez_04.ogg",
+      "duration_s": 1.054671,
+      "loudness_lufs": -17.19,
+      "peak_db": -4.54,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "d3a1a72fe20157c99f323797b5529279fbf549b82031755a1abf09fe8e4473ea",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Ei, como vai?",
+            "engine": "kokoro",
+            "actual_voice": "pf_dora",
+            "profile": "fem_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "clara_lopez",
+        "emotion": "happy"
+      },
+      "model_name": "pf_dora",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "12095b2de1ee94e8f0dc9495d7bec03833fd28bf7295ef5820cfc2d5ea768c28",
+      "started_at": "2026-12-15T21:00:01-03:00",
+      "finished_at": "2026-12-15T21:00:03-03:00",
+      "elapsed_s": 2.19,
+      "timings": [
+        {
+          "text": "Ei, como vai?",
+          "start_s": 0.0,
+          "end_s": 1.055
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Ei,",
+          "start_s": 0.0,
+          "end_s": 0.264
+        },
+        {
+          "word": "como",
+          "start_s": 0.264,
+          "end_s": 0.791
+        },
+        {
+          "word": "vai?",
+          "start_s": 0.791,
+          "end_s": 1.055
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_clara_lopez_05",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\clara_lopez_05.ogg",
+      "duration_s": 4.5,
+      "loudness_lufs": -16.69,
+      "peak_db": -4.21,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "19f8ef7c164fea0afcbc5ebbbd0e2ece9050c71ba73e1ceffd8a0605cfedf67f",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+            "engine": "kokoro",
+            "actual_voice": "pf_dora",
+            "profile": "fem_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "clara_lopez",
+        "emotion": "sonolento"
+      },
+      "model_name": "pf_dora",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "8b3a5b07a0a3c018570eb610da1e39dc17ccbde3e19edd6d6e8f411101706d37",
+      "started_at": "2026-12-15T21:00:03-03:00",
+      "finished_at": "2026-12-15T21:00:08-03:00",
+      "elapsed_s": 4.38,
+      "timings": [
+        {
+          "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+          "start_s": 0.0,
+          "end_s": 4.424
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Eu",
+          "start_s": 0.0,
+          "end_s": 0.221
+        },
+        {
+          "word": "tive",
+          "start_s": 0.221,
+          "end_s": 0.664
+        },
+        {
+          "word": "uma",
+          "start_s": 0.664,
+          "end_s": 1.106
+        },
+        {
+          "word": "noite",
+          "start_s": 1.106,
+          "end_s": 1.548
+        },
+        {
+          "word": "bem",
+          "start_s": 1.548,
+          "end_s": 1.77
+        },
+        {
+          "word": "longa",
+          "start_s": 1.77,
+          "end_s": 2.212
+        },
+        {
+          "word": "e",
+          "start_s": 2.212,
+          "end_s": 2.433
+        },
+        {
+          "word": "preciso",
+          "start_s": 2.433,
+          "end_s": 3.097
+        },
+        {
+          "word": "descansar...",
+          "start_s": 3.097,
+          "end_s": 3.982
+        },
+        {
+          "word": "Bom",
+          "start_s": 3.982,
+          "end_s": 4.203
+        },
+        {
+          "word": "dia.",
+          "start_s": 4.203,
+          "end_s": 4.424
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_dimitri_guerra_01",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\dimitri_guerra_01.ogg",
+      "duration_s": 1.207438,
+      "loudness_lufs": -16.58,
+      "peak_db": -4.37,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "4c246c3ee62def4037477c73eb0ae8eb3c956ee7473b5572a71df8cca7e41558",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "O que foi isso?!",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "dimitri_guerra",
+        "emotion": "scared"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "43c3560b805fd6326c8450aa7718d42f0b50256c8b0794ec90a8a44703ab0552",
+      "started_at": "2026-12-15T21:00:08-03:00",
+      "finished_at": "2026-12-15T21:00:14-03:00",
+      "elapsed_s": 6.66,
+      "timings": [
+        {
+          "text": "O que foi isso?!",
+          "start_s": 0.0,
+          "end_s": 1.207
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "O",
+          "start_s": 0.0,
+          "end_s": 0.241
+        },
+        {
+          "word": "que",
+          "start_s": 0.241,
+          "end_s": 0.483
+        },
+        {
+          "word": "foi",
+          "start_s": 0.483,
+          "end_s": 0.724
+        },
+        {
+          "word": "isso?!",
+          "start_s": 0.724,
+          "end_s": 1.207
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_dimitri_guerra_02",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\dimitri_guerra_02.ogg",
+      "duration_s": 2.310385,
+      "loudness_lufs": -20.28,
+      "peak_db": -4.3,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "4c60bf1f707fa433cbefe5cf9d766087b247e8ea9c91dfb693fe5c6273313ab8",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Acho que essa porta não vai abrir...",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "dimitri_guerra",
+        "emotion": "sad"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "cd155e753c17cb42acb56b31658792dc0d9f7484c311dee6ebedf7f1a3b83e11",
+      "started_at": "2026-12-15T21:00:14-03:00",
+      "finished_at": "2026-12-15T21:00:17-03:00",
+      "elapsed_s": 2.66,
+      "timings": [
+        {
+          "text": "Acho que essa porta não vai abrir...",
+          "start_s": 0.0,
+          "end_s": 2.31
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Acho",
+          "start_s": 0.0,
+          "end_s": 0.42
+        },
+        {
+          "word": "que",
+          "start_s": 0.42,
+          "end_s": 0.63
+        },
+        {
+          "word": "essa",
+          "start_s": 0.63,
+          "end_s": 1.05
+        },
+        {
+          "word": "porta",
+          "start_s": 1.05,
+          "end_s": 1.47
+        },
+        {
+          "word": "não",
+          "start_s": 1.47,
+          "end_s": 1.68
+        },
+        {
+          "word": "vai",
+          "start_s": 1.68,
+          "end_s": 1.89
+        },
+        {
+          "word": "abrir...",
+          "start_s": 1.89,
+          "end_s": 2.31
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_dimitri_guerra_03",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\dimitri_guerra_03.ogg",
+      "duration_s": 1.323537,
+      "loudness_lufs": -18.8,
+      "peak_db": -4.96,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "f73c6e52a550aad90205f860f296187c1e69ce5d5baa22a1e190717e3ab77718",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Corre, corre!",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "dimitri_guerra",
+        "emotion": "scared"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "a071bb08b1fe3eea4d82788f6c3edd759055f713f4f147d33b73c21968937887",
+      "started_at": "2026-12-15T21:00:17-03:00",
+      "finished_at": "2026-12-15T21:00:19-03:00",
+      "elapsed_s": 2.19,
+      "timings": [
+        {
+          "text": "Corre, corre!",
+          "start_s": 0.0,
+          "end_s": 1.324
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Corre,",
+          "start_s": 0.0,
+          "end_s": 0.662
+        },
+        {
+          "word": "corre!",
+          "start_s": 0.662,
+          "end_s": 1.324
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_dimitri_guerra_04",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\dimitri_guerra_04.ogg",
+      "duration_s": 1.381587,
+      "loudness_lufs": -20.98,
+      "peak_db": -4.73,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "55432a312db5c703d3e2b0eaa640996c608a28a9179e6c1a7ac777a420241116",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Ei, como vai?",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "dimitri_guerra",
+        "emotion": "happy"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "22832a80486c4392ade028c1604465d72df1dd4e49b0e84ac4b69252388b206a",
+      "started_at": "2026-12-15T21:00:19-03:00",
+      "finished_at": "2026-12-15T21:00:21-03:00",
+      "elapsed_s": 2.06,
+      "timings": [
+        {
+          "text": "Ei, como vai?",
+          "start_s": 0.0,
+          "end_s": 1.382
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Ei,",
+          "start_s": 0.0,
+          "end_s": 0.345
+        },
+        {
+          "word": "como",
+          "start_s": 0.345,
+          "end_s": 1.036
+        },
+        {
+          "word": "vai?",
+          "start_s": 1.036,
+          "end_s": 1.382
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_dimitri_guerra_05",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\dimitri_guerra_05.ogg",
+      "duration_s": 3.5,
+      "loudness_lufs": -16.54,
+      "peak_db": -4.4,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "bf2c4af0d6edae53edb32e4bf7632fc34a7ab0455f3e656adc970cf0b889bafc",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "dimitri_guerra",
+        "emotion": "sonolento"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "712c86ae7be6023481887177ab4bedb5e75b52e146c3e5d5002dec7cf732c8fd",
+      "started_at": "2026-12-15T21:00:21-03:00",
+      "finished_at": "2026-12-15T21:00:23-03:00",
+      "elapsed_s": 1.94,
+      "timings": [
+        {
+          "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+          "start_s": 0.0,
+          "end_s": 3.495
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Eu",
+          "start_s": 0.0,
+          "end_s": 0.175
+        },
+        {
+          "word": "tive",
+          "start_s": 0.175,
+          "end_s": 0.524
+        },
+        {
+          "word": "uma",
+          "start_s": 0.524,
+          "end_s": 0.874
+        },
+        {
+          "word": "noite",
+          "start_s": 0.874,
+          "end_s": 1.223
+        },
+        {
+          "word": "bem",
+          "start_s": 1.223,
+          "end_s": 1.398
+        },
+        {
+          "word": "longa",
+          "start_s": 1.398,
+          "end_s": 1.747
+        },
+        {
+          "word": "e",
+          "start_s": 1.747,
+          "end_s": 1.922
+        },
+        {
+          "word": "preciso",
+          "start_s": 1.922,
+          "end_s": 2.446
+        },
+        {
+          "word": "descansar...",
+          "start_s": 2.446,
+          "end_s": 3.145
+        },
+        {
+          "word": "Bom",
+          "start_s": 3.145,
+          "end_s": 3.32
+        },
+        {
+          "word": "dia.",
+          "start_s": 3.32,
+          "end_s": 3.495
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_mamba_black_01",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\mamba_black_01.ogg",
+      "duration_s": 1.233333,
+      "loudness_lufs": -18.8,
+      "peak_db": -4.47,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "6e4673a04ce1166a11aa3e05292ac63d4bf2fdb5cc31b84e594ee9a8888b7d40",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "O que foi isso?!",
+            "engine": "kokoro",
+            "actual_voice": "pm_alex",
+            "profile": "masc_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "mamba_black",
+        "emotion": "scared"
+      },
+      "model_name": "pm_alex",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "675d92e027d07ae10b51fd8bc63443142467f544d01ffebf444a13a3795ad32e",
+      "started_at": "2026-12-15T21:00:23-03:00",
+      "finished_at": "2026-12-15T21:00:26-03:00",
+      "elapsed_s": 2.37,
+      "timings": [
+        {
+          "text": "O que foi isso?!",
+          "start_s": 0.0,
+          "end_s": 1.233
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "O",
+          "start_s": 0.0,
+          "end_s": 0.247
+        },
+        {
+          "word": "que",
+          "start_s": 0.247,
+          "end_s": 0.493
+        },
+        {
+          "word": "foi",
+          "start_s": 0.493,
+          "end_s": 0.74
+        },
+        {
+          "word": "isso?!",
+          "start_s": 0.74,
+          "end_s": 1.233
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_mamba_black_02",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\mamba_black_02.ogg",
+      "duration_s": 2.626667,
+      "loudness_lufs": -19.73,
+      "peak_db": -5.11,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "a11174c4265997288757ac6fe56b387df386023fa5fe76beca1c616b34c3299f",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Acho que essa porta não vai abrir...",
+            "engine": "kokoro",
+            "actual_voice": "pm_alex",
+            "profile": "masc_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "mamba_black",
+        "emotion": "sad"
+      },
+      "model_name": "pm_alex",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "142c4789265dc7d72be9ba61f48410ca8ab38fd7d343e4744845da5886f29236",
+      "started_at": "2026-12-15T21:00:26-03:00",
+      "finished_at": "2026-12-15T21:00:29-03:00",
+      "elapsed_s": 3.48,
+      "timings": [
+        {
+          "text": "Acho que essa porta não vai abrir...",
+          "start_s": 0.0,
+          "end_s": 2.627
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Acho",
+          "start_s": 0.0,
+          "end_s": 0.478
+        },
+        {
+          "word": "que",
+          "start_s": 0.478,
+          "end_s": 0.716
+        },
+        {
+          "word": "essa",
+          "start_s": 0.716,
+          "end_s": 1.194
+        },
+        {
+          "word": "porta",
+          "start_s": 1.194,
+          "end_s": 1.672
+        },
+        {
+          "word": "não",
+          "start_s": 1.672,
+          "end_s": 1.91
+        },
+        {
+          "word": "vai",
+          "start_s": 1.91,
+          "end_s": 2.149
+        },
+        {
+          "word": "abrir...",
+          "start_s": 2.149,
+          "end_s": 2.627
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_mamba_black_03",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\mamba_black_03.ogg",
+      "duration_s": 0.937959,
+      "loudness_lufs": -19.56,
+      "peak_db": -4.52,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "d17787f1b76e5731c0b8de0d0f8d27de88714261384ec0e166065a635cbf9a1b",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Corre, corre!",
+            "engine": "kokoro",
+            "actual_voice": "pm_alex",
+            "profile": "masc_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "mamba_black",
+        "emotion": "scared"
+      },
+      "model_name": "pm_alex",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "5d4f5df7328ef09472af6f934bdf94b44277c0c80d4474c538d93a1695014ed8",
+      "started_at": "2026-12-15T21:00:29-03:00",
+      "finished_at": "2026-12-15T21:00:31-03:00",
+      "elapsed_s": 2.06,
+      "timings": [
+        {
+          "text": "Corre, corre!",
+          "start_s": 0.0,
+          "end_s": 0.938
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Corre,",
+          "start_s": 0.0,
+          "end_s": 0.469
+        },
+        {
+          "word": "corre!",
+          "start_s": 0.469,
+          "end_s": 0.938
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_mamba_black_04",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\mamba_black_04.ogg",
+      "duration_s": 0.979342,
+      "loudness_lufs": -17.21,
+      "peak_db": -4.62,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "74cfc45562993a1c7bee2ddda483023db882235fd209d62c8f68d7fab6558b24",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Ei, como vai?",
+            "engine": "kokoro",
+            "actual_voice": "pm_alex",
+            "profile": "masc_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "mamba_black",
+        "emotion": "happy"
+      },
+      "model_name": "pm_alex",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "41e64d735a9199ac2eb43c4ed23823169991b44f179a28f22ff942d11661c1b5",
+      "started_at": "2026-12-15T21:00:31-03:00",
+      "finished_at": "2026-12-15T21:00:33-03:00",
+      "elapsed_s": 2.23,
+      "timings": [
+        {
+          "text": "Ei, como vai?",
+          "start_s": 0.0,
+          "end_s": 0.979
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Ei,",
+          "start_s": 0.0,
+          "end_s": 0.245
+        },
+        {
+          "word": "como",
+          "start_s": 0.245,
+          "end_s": 0.735
+        },
+        {
+          "word": "vai?",
+          "start_s": 0.735,
+          "end_s": 0.979
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_mamba_black_05",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\mamba_black_05.ogg",
+      "duration_s": 4.3,
+      "loudness_lufs": -16.49,
+      "peak_db": -4.32,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "cc94e2a3f60f12b9ed5d8bbf58f56555a878ee51993d369f85a48c205a03c776",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+            "engine": "kokoro",
+            "actual_voice": "pm_alex",
+            "profile": "masc_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "mamba_black",
+        "emotion": "sonolento"
+      },
+      "model_name": "pm_alex",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "0c46a7509bd282e82ce6719fdf4832392ae7dfa3d9721db58161946d1e430ee0",
+      "started_at": "2026-12-15T21:00:33-03:00",
+      "finished_at": "2026-12-15T21:00:39-03:00",
+      "elapsed_s": 5.55,
+      "timings": [
+        {
+          "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+          "start_s": 0.0,
+          "end_s": 4.201
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Eu",
+          "start_s": 0.0,
+          "end_s": 0.21
+        },
+        {
+          "word": "tive",
+          "start_s": 0.21,
+          "end_s": 0.63
+        },
+        {
+          "word": "uma",
+          "start_s": 0.63,
+          "end_s": 1.05
+        },
+        {
+          "word": "noite",
+          "start_s": 1.05,
+          "end_s": 1.47
+        },
+        {
+          "word": "bem",
+          "start_s": 1.47,
+          "end_s": 1.68
+        },
+        {
+          "word": "longa",
+          "start_s": 1.68,
+          "end_s": 2.1
+        },
+        {
+          "word": "e",
+          "start_s": 2.1,
+          "end_s": 2.31
+        },
+        {
+          "word": "preciso",
+          "start_s": 2.31,
+          "end_s": 2.94
+        },
+        {
+          "word": "descansar...",
+          "start_s": 2.94,
+          "end_s": 3.781
+        },
+        {
+          "word": "Bom",
+          "start_s": 3.781,
+          "end_s": 3.991
+        },
+        {
+          "word": "dia.",
+          "start_s": 3.991,
+          "end_s": 4.201
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_luiz_nero_01",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\luiz_nero_01.ogg",
+      "duration_s": 1.300317,
+      "loudness_lufs": -16.12,
+      "peak_db": -4.53,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "48dff0e15ac42ab0abd81c4ee27d6de99d582294dffae5cf2f5db964bc9c14de",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "O que foi isso?!",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_normal",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "luiz_nero",
+        "emotion": "scared"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "9a8783bb28b0381d68d87873258de93519ecd172a46b55db0442be6b53edd4d4",
+      "started_at": "2026-12-15T21:00:39-03:00",
+      "finished_at": "2026-12-15T21:00:40-03:00",
+      "elapsed_s": 1.13,
+      "timings": [
+        {
+          "text": "O que foi isso?!",
+          "start_s": 0.0,
+          "end_s": 1.3
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "O",
+          "start_s": 0.0,
+          "end_s": 0.26
+        },
+        {
+          "word": "que",
+          "start_s": 0.26,
+          "end_s": 0.52
+        },
+        {
+          "word": "foi",
+          "start_s": 0.52,
+          "end_s": 0.78
+        },
+        {
+          "word": "isso?!",
+          "start_s": 0.78,
+          "end_s": 1.3
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_luiz_nero_02",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\luiz_nero_02.ogg",
+      "duration_s": 2.438095,
+      "loudness_lufs": -21.87,
+      "peak_db": -5.0,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "45f8c41e019ec675a8ff04f4ee9c71e4753b683d590bfab74df8447eeb5128b8",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Acho que essa porta não vai abrir...",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_normal",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "luiz_nero",
+        "emotion": "sad"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "df1cc1ebe1e1c4869059bec5669d882b56d27a91d8391f087b028c16da290138",
+      "started_at": "2026-12-15T21:00:40-03:00",
+      "finished_at": "2026-12-15T21:00:43-03:00",
+      "elapsed_s": 2.48,
+      "timings": [
+        {
+          "text": "Acho que essa porta não vai abrir...",
+          "start_s": 0.0,
+          "end_s": 2.438
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Acho",
+          "start_s": 0.0,
+          "end_s": 0.443
+        },
+        {
+          "word": "que",
+          "start_s": 0.443,
+          "end_s": 0.665
+        },
+        {
+          "word": "essa",
+          "start_s": 0.665,
+          "end_s": 1.108
+        },
+        {
+          "word": "porta",
+          "start_s": 1.108,
+          "end_s": 1.552
+        },
+        {
+          "word": "não",
+          "start_s": 1.552,
+          "end_s": 1.773
+        },
+        {
+          "word": "vai",
+          "start_s": 1.773,
+          "end_s": 1.995
+        },
+        {
+          "word": "abrir...",
+          "start_s": 1.995,
+          "end_s": 2.438
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_luiz_nero_03",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\luiz_nero_03.ogg",
+      "duration_s": 1.451247,
+      "loudness_lufs": -18.5,
+      "peak_db": -4.51,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "db70ef93c056a22a35f26fbecb8681c8e21ff90b0ce3f044a11dbef21ae6ec69",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Corre, corre!",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_normal",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "luiz_nero",
+        "emotion": "scared"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "cf9222f7fa0bd0595f108a6a569f3d626ece84d7f1db857bca649b09b0b98443",
+      "started_at": "2026-12-15T21:00:43-03:00",
+      "finished_at": "2026-12-15T21:00:45-03:00",
+      "elapsed_s": 2.43,
+      "timings": [
+        {
+          "text": "Corre, corre!",
+          "start_s": 0.0,
+          "end_s": 1.451
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Corre,",
+          "start_s": 0.0,
+          "end_s": 0.726
+        },
+        {
+          "word": "corre!",
+          "start_s": 0.726,
+          "end_s": 1.451
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_luiz_nero_04",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\luiz_nero_04.ogg",
+      "duration_s": 1.462857,
+      "loudness_lufs": -21.01,
+      "peak_db": -5.09,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "6083e3b73d12c9ba2c85b6b54960714955e67603c62ddfbe6395b44a0b5fc593",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Ei, como vai?",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_normal",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "luiz_nero",
+        "emotion": "happy"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "38c8334d57060c723fed5363fde234238275d7835f66dc813c52caa38c1f2061",
+      "started_at": "2026-12-15T21:00:45-03:00",
+      "finished_at": "2026-12-15T21:00:50-03:00",
+      "elapsed_s": 4.5,
+      "timings": [
+        {
+          "text": "Ei, como vai?",
+          "start_s": 0.0,
+          "end_s": 1.463
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Ei,",
+          "start_s": 0.0,
+          "end_s": 0.366
+        },
+        {
+          "word": "como",
+          "start_s": 0.366,
+          "end_s": 1.097
+        },
+        {
+          "word": "vai?",
+          "start_s": 1.097,
+          "end_s": 1.463
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_luiz_nero_05",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\luiz_nero_05.ogg",
+      "duration_s": 3.8,
+      "loudness_lufs": -16.72,
+      "peak_db": -4.37,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "640ab41c1e3bc04eaee8725dcaa772b73b7c85377e96627ef61b11fff7c5ff2e",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_normal",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "luiz_nero",
+        "emotion": "sonolento"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "0b972060cf0eed840fa6f5828411cecbb99ff9d4ca58d0a4c8367d0e06ea8a0f",
+      "started_at": "2026-12-15T21:00:50-03:00",
+      "finished_at": "2026-12-15T21:00:53-03:00",
+      "elapsed_s": 2.95,
+      "timings": [
+        {
+          "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+          "start_s": 0.0,
+          "end_s": 3.762
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Eu",
+          "start_s": 0.0,
+          "end_s": 0.188
+        },
+        {
+          "word": "tive",
+          "start_s": 0.188,
+          "end_s": 0.564
+        },
+        {
+          "word": "uma",
+          "start_s": 0.564,
+          "end_s": 0.94
+        },
+        {
+          "word": "noite",
+          "start_s": 0.94,
+          "end_s": 1.317
+        },
+        {
+          "word": "bem",
+          "start_s": 1.317,
+          "end_s": 1.505
+        },
+        {
+          "word": "longa",
+          "start_s": 1.505,
+          "end_s": 1.881
+        },
+        {
+          "word": "e",
+          "start_s": 1.881,
+          "end_s": 2.069
+        },
+        {
+          "word": "preciso",
+          "start_s": 2.069,
+          "end_s": 2.633
+        },
+        {
+          "word": "descansar...",
+          "start_s": 2.633,
+          "end_s": 3.385
+        },
+        {
+          "word": "Bom",
+          "start_s": 3.385,
+          "end_s": 3.574
+        },
+        {
+          "word": "dia.",
+          "start_s": 3.574,
+          "end_s": 3.762
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_lucrecia_vasquez_01",
+      "type": "voice",
+      "status": "error",
+      "error": {
+        "code": "GENERATION_FAILED",
+        "message": "TTS falhou no trecho 1/1"
+      },
+      "params_hash": "de69523b8f8b99cd769d2322bd14dbaf84fc45c5bfb2d7aa2fc6643436b963b9",
+      "started_at": "2026-12-15T21:00:53-03:00",
+      "finished_at": "2026-12-15T21:00:54-03:00"
+    },
+    {
+      "id": "cast_lucrecia_vasquez_02",
+      "type": "voice",
+      "status": "error",
+      "error": {
+        "code": "GENERATION_FAILED",
+        "message": "TTS falhou no trecho 1/1"
+      },
+      "params_hash": "5edcd2f984e07c4a7efd3e84df6af155632790f2cd17896dad70a5ac4ef1916f",
+      "started_at": "2026-12-15T21:00:54-03:00",
+      "finished_at": "2026-12-15T21:00:56-03:00"
+    },
+    {
+      "id": "cast_lucrecia_vasquez_03",
+      "type": "voice",
+      "status": "error",
+      "error": {
+        "code": "GENERATION_FAILED",
+        "message": "TTS falhou no trecho 1/1"
+      },
+      "params_hash": "140bb49bca52d6f490da2c561d9eef45f1e55fafe0df2630224e80f57422b75c",
+      "started_at": "2026-12-15T21:00:56-03:00",
+      "finished_at": "2026-12-15T21:00:58-03:00"
+    },
+    {
+      "id": "cast_lucrecia_vasquez_04",
+      "type": "voice",
+      "status": "error",
+      "error": {
+        "code": "GENERATION_FAILED",
+        "message": "TTS falhou no trecho 1/1"
+      },
+      "params_hash": "a7f38d23f805c47d1239e72b8df0dbbf7d43353dcbba01beaa8cd7161eea2478",
+      "started_at": "2026-12-15T21:00:58-03:00",
+      "finished_at": "2026-12-15T21:01:00-03:00"
+    },
+    {
+      "id": "cast_lucrecia_vasquez_05",
+      "type": "voice",
+      "status": "error",
+      "error": {
+        "code": "GENERATION_FAILED",
+        "message": "TTS falhou no trecho 1/1"
+      },
+      "params_hash": "3d28eec0ffdbdea02e5aeb4f90cbb9c84c79d73856b5f8ab15fb0e0b8f3dad26",
+      "started_at": "2026-12-15T21:01:00-03:00",
+      "finished_at": "2026-12-15T21:01:02-03:00"
+    },
+    {
+      "id": "cast_sylvie_lenoir_01",
+      "type": "voice",
+      "status": "error",
+      "error": {
+        "code": "GENERATION_FAILED",
+        "message": "TTS falhou no trecho 1/1"
+      },
+      "params_hash": "1d7b43aa0bd74cf57e2c58fe6f96f1608aeea1e0da904ae9d0b7a2d13a80c92c",
+      "started_at": "2026-12-15T21:01:02-03:00",
+      "finished_at": "2026-12-15T21:01:04-03:00"
+    },
+    {
+      "id": "cast_sylvie_lenoir_02",
+      "type": "voice",
+      "status": "error",
+      "error": {
+        "code": "GENERATION_FAILED",
+        "message": "TTS falhou no trecho 1/1"
+      },
+      "params_hash": "0d85566cb4f5ac54ea0144405a88e72da35c8b28b8be52a26bec7d9e0e5f4808",
+      "started_at": "2026-12-15T21:01:04-03:00",
+      "finished_at": "2026-12-15T21:01:05-03:00"
+    },
+    {
+      "id": "cast_sylvie_lenoir_03",
+      "type": "voice",
+      "status": "error",
+      "error": {
+        "code": "GENERATION_FAILED",
+        "message": "TTS falhou no trecho 1/1"
+      },
+      "params_hash": "a2439940dd3d1755ba66c78f258f4e3425920df3abc68b50b70df9366c20c9a0",
+      "started_at": "2026-12-15T21:01:05-03:00",
+      "finished_at": "2026-12-15T21:01:07-03:00"
+    },
+    {
+      "id": "cast_sylvie_lenoir_04",
+      "type": "voice",
+      "status": "error",
+      "error": {
+        "code": "GENERATION_FAILED",
+        "message": "TTS falhou no trecho 1/1"
+      },
+      "params_hash": "db4f9a544903b62265cda1fdb0fd4d42770c2a76271259a7a09b82a397b000f7",
+      "started_at": "2026-12-15T21:01:07-03:00",
+      "finished_at": "2026-12-15T21:01:09-03:00"
+    },
+    {
+      "id": "cast_sylvie_lenoir_05",
+      "type": "voice",
+      "status": "error",
+      "error": {
+        "code": "GENERATION_FAILED",
+        "message": "TTS falhou no trecho 1/1"
+      },
+      "params_hash": "ac221135c4b05383c3777fecc7bbe3a83d3643bfaaa3bd7c07659b6c78d1ed08",
+      "started_at": "2026-12-15T21:01:09-03:00",
+      "finished_at": "2026-12-15T21:01:11-03:00"
+    },
+    {
+      "id": "cast_samir_vasconcelos_01",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\samir_vasconcelos_01.ogg",
+      "duration_s": 1.416417,
+      "loudness_lufs": -17.14,
+      "peak_db": -4.67,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "27dd7e268576b757b23ad324639e3637344b5db58cbaee0d49d599b23b39dc1d",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "O que foi isso?!",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_normal",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "samir_vasconcelos",
+        "emotion": "scared"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "226b76e9e05d57f8d1b9b5c7d091256661ea364c156d9d0990f5dc79e49afabd",
+      "started_at": "2026-12-15T21:01:11-03:00",
+      "finished_at": "2026-12-15T21:01:12-03:00",
+      "elapsed_s": 1.2,
+      "timings": [
+        {
+          "text": "O que foi isso?!",
+          "start_s": 0.0,
+          "end_s": 1.416
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "O",
+          "start_s": 0.0,
+          "end_s": 0.283
+        },
+        {
+          "word": "que",
+          "start_s": 0.283,
+          "end_s": 0.567
+        },
+        {
+          "word": "foi",
+          "start_s": 0.567,
+          "end_s": 0.85
+        },
+        {
+          "word": "isso?!",
+          "start_s": 0.85,
+          "end_s": 1.416
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_samir_vasconcelos_02",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\samir_vasconcelos_02.ogg",
+      "duration_s": 2.786395,
+      "loudness_lufs": -20.61,
+      "peak_db": -4.8,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "5cfb27efba11c8331d2315cf888556e76189ecb8f45b6a1a2363d5969c2d5c27",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Acho que essa porta não vai abrir...",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_normal",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "samir_vasconcelos",
+        "emotion": "sad"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "606952089d15ac61ec4382c64a0d99d85296347e7b0d29238633913b3cef7da2",
+      "started_at": "2026-12-15T21:01:12-03:00",
+      "finished_at": "2026-12-15T21:01:14-03:00",
+      "elapsed_s": 1.53,
+      "timings": [
+        {
+          "text": "Acho que essa porta não vai abrir...",
+          "start_s": 0.0,
+          "end_s": 2.786
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Acho",
+          "start_s": 0.0,
+          "end_s": 0.507
+        },
+        {
+          "word": "que",
+          "start_s": 0.507,
+          "end_s": 0.76
+        },
+        {
+          "word": "essa",
+          "start_s": 0.76,
+          "end_s": 1.267
+        },
+        {
+          "word": "porta",
+          "start_s": 1.267,
+          "end_s": 1.773
+        },
+        {
+          "word": "não",
+          "start_s": 1.773,
+          "end_s": 2.026
+        },
+        {
+          "word": "vai",
+          "start_s": 2.026,
+          "end_s": 2.28
+        },
+        {
+          "word": "abrir...",
+          "start_s": 2.28,
+          "end_s": 2.786
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_samir_vasconcelos_03",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\samir_vasconcelos_03.ogg",
+      "duration_s": 1.532517,
+      "loudness_lufs": -17.4,
+      "peak_db": -4.39,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "6270d5bd794a825afdaad343cd8f4a44620beb66f41c7edf9de8883195a809be",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Corre, corre!",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_normal",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "samir_vasconcelos",
+        "emotion": "scared"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "2d3fd013cf3b0a08356de41c603c1436b9004502388d15e9a439a88c31ddd626",
+      "started_at": "2026-12-15T21:01:14-03:00",
+      "finished_at": "2026-12-15T21:01:15-03:00",
+      "elapsed_s": 1.25,
+      "timings": [
+        {
+          "text": "Corre, corre!",
+          "start_s": 0.0,
+          "end_s": 1.533
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Corre,",
+          "start_s": 0.0,
+          "end_s": 0.766
+        },
+        {
+          "word": "corre!",
+          "start_s": 0.766,
+          "end_s": 1.533
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_samir_vasconcelos_04",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\samir_vasconcelos_04.ogg",
+      "duration_s": 1.671837,
+      "loudness_lufs": -20.46,
+      "peak_db": -4.65,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "0d2a1bf2e1d0a70577e00b6b431e7903c59ca94b3f0f6511c3d99ca3c2e6da96",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Ei, como vai?",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_normal",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "samir_vasconcelos",
+        "emotion": "happy"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "7b383431209e17a6c5a1b5933310195be1d8152ca3e4b20cc3a8c67ab1c328b5",
+      "started_at": "2026-12-15T21:01:15-03:00",
+      "finished_at": "2026-12-15T21:01:16-03:00",
+      "elapsed_s": 1.33,
+      "timings": [
+        {
+          "text": "Ei, como vai?",
+          "start_s": 0.0,
+          "end_s": 1.672
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Ei,",
+          "start_s": 0.0,
+          "end_s": 0.418
+        },
+        {
+          "word": "como",
+          "start_s": 0.418,
+          "end_s": 1.254
+        },
+        {
+          "word": "vai?",
+          "start_s": 1.254,
+          "end_s": 1.672
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_samir_vasconcelos_05",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\samir_vasconcelos_05.ogg",
+      "duration_s": 4.3,
+      "loudness_lufs": -16.28,
+      "peak_db": -4.15,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "60dbdd5e2fd04f477f5d0b71982d9ba34def2ea033d19cc5c594f21202b8294e",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_normal",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "samir_vasconcelos",
+        "emotion": "sonolento"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "c9f90e14ee289977cec83d9808f0c7fdac3e5220a6a0ef41f5385cdc684b90a9",
+      "started_at": "2026-12-15T21:01:16-03:00",
+      "finished_at": "2026-12-15T21:01:18-03:00",
+      "elapsed_s": 1.44,
+      "timings": [
+        {
+          "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+          "start_s": 0.0,
+          "end_s": 4.203
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Eu",
+          "start_s": 0.0,
+          "end_s": 0.21
+        },
+        {
+          "word": "tive",
+          "start_s": 0.21,
+          "end_s": 0.63
+        },
+        {
+          "word": "uma",
+          "start_s": 0.63,
+          "end_s": 1.051
+        },
+        {
+          "word": "noite",
+          "start_s": 1.051,
+          "end_s": 1.471
+        },
+        {
+          "word": "bem",
+          "start_s": 1.471,
+          "end_s": 1.681
+        },
+        {
+          "word": "longa",
+          "start_s": 1.681,
+          "end_s": 2.101
+        },
+        {
+          "word": "e",
+          "start_s": 2.101,
+          "end_s": 2.312
+        },
+        {
+          "word": "preciso",
+          "start_s": 2.312,
+          "end_s": 2.942
+        },
+        {
+          "word": "descansar...",
+          "start_s": 2.942,
+          "end_s": 3.783
+        },
+        {
+          "word": "Bom",
+          "start_s": 3.783,
+          "end_s": 3.993
+        },
+        {
+          "word": "dia.",
+          "start_s": 3.993,
+          "end_s": 4.203
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_kitsune_999_01",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\kitsune_999_01.ogg",
+      "duration_s": 1.384014,
+      "loudness_lufs": -20.31,
+      "peak_db": -4.3,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "9839513fa12f15c2a0a061b760d7d8d11f87b31e1d1512c169cc8f72d0c61a2c",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "O que foi isso?!",
+            "engine": "kokoro",
+            "actual_voice": "pf_dora",
+            "profile": "fem_grossa",
+            "effect": "radio",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "kitsune_999",
+        "emotion": "scared"
+      },
+      "model_name": "pf_dora",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "ec6f7afe3bce06720a934cd2048d40cc8e39f4cab3e8246143bb306658596711",
+      "started_at": "2026-12-15T21:01:18-03:00",
+      "finished_at": "2026-12-15T21:01:20-03:00",
+      "elapsed_s": 2.01,
+      "timings": [
+        {
+          "text": "O que foi isso?!",
+          "start_s": 0.0,
+          "end_s": 1.384
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "O",
+          "start_s": 0.0,
+          "end_s": 0.277
+        },
+        {
+          "word": "que",
+          "start_s": 0.277,
+          "end_s": 0.554
+        },
+        {
+          "word": "foi",
+          "start_s": 0.554,
+          "end_s": 0.83
+        },
+        {
+          "word": "isso?!",
+          "start_s": 0.83,
+          "end_s": 1.384
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_kitsune_999_02",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\kitsune_999_02.ogg",
+      "duration_s": 2.724671,
+      "loudness_lufs": -21.02,
+      "peak_db": -4.44,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "4e58dd0fad64b5e85ae1799a9ae943c51686422bb1c25a25b05b3bcc028751f6",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Acho que essa porta não vai abrir...",
+            "engine": "kokoro",
+            "actual_voice": "pf_dora",
+            "profile": "fem_grossa",
+            "effect": "radio",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "kitsune_999",
+        "emotion": "sad"
+      },
+      "model_name": "pf_dora",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "a3ee0456ebb0f9c571294711111797df775934fc89b4c6bc7eec80f1c8fa6266",
+      "started_at": "2026-12-15T21:01:20-03:00",
+      "finished_at": "2026-12-15T21:01:23-03:00",
+      "elapsed_s": 2.94,
+      "timings": [
+        {
+          "text": "Acho que essa porta não vai abrir...",
+          "start_s": 0.0,
+          "end_s": 2.725
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Acho",
+          "start_s": 0.0,
+          "end_s": 0.495
+        },
+        {
+          "word": "que",
+          "start_s": 0.495,
+          "end_s": 0.743
+        },
+        {
+          "word": "essa",
+          "start_s": 0.743,
+          "end_s": 1.238
+        },
+        {
+          "word": "porta",
+          "start_s": 1.238,
+          "end_s": 1.734
+        },
+        {
+          "word": "não",
+          "start_s": 1.734,
+          "end_s": 1.982
+        },
+        {
+          "word": "vai",
+          "start_s": 1.982,
+          "end_s": 2.229
+        },
+        {
+          "word": "abrir...",
+          "start_s": 2.229,
+          "end_s": 2.725
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_kitsune_999_03",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\kitsune_999_03.ogg",
+      "duration_s": 1.164671,
+      "loudness_lufs": -21.81,
+      "peak_db": -4.46,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "fe9f8f303be3191d744b7ae82753d609b9d5f6d6297ab704d51cdc9c350daf93",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Corre, corre!",
+            "engine": "kokoro",
+            "actual_voice": "pf_dora",
+            "profile": "fem_grossa",
+            "effect": "radio",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "kitsune_999",
+        "emotion": "scared"
+      },
+      "model_name": "pf_dora",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "deb50599a14fce21eb71818eeddf9b9c5df7fa4290cbfcefe09fbd72813f09b1",
+      "started_at": "2026-12-15T21:01:23-03:00",
+      "finished_at": "2026-12-15T21:01:24-03:00",
+      "elapsed_s": 1.62,
+      "timings": [
+        {
+          "text": "Corre, corre!",
+          "start_s": 0.0,
+          "end_s": 1.165
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Corre,",
+          "start_s": 0.0,
+          "end_s": 0.582
+        },
+        {
+          "word": "corre!",
+          "start_s": 0.582,
+          "end_s": 1.165
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_kitsune_999_04",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\kitsune_999_04.ogg",
+      "duration_s": 1.197347,
+      "loudness_lufs": -18.77,
+      "peak_db": -4.61,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "80ad44f2c75b33059b62e0d0e1bb626324c7ffbe27488105b2f54a32fa4d9d65",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Ei, como vai?",
+            "engine": "kokoro",
+            "actual_voice": "pf_dora",
+            "profile": "fem_grossa",
+            "effect": "radio",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "kitsune_999",
+        "emotion": "happy"
+      },
+      "model_name": "pf_dora",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "e64552608d97a13de6fd9530b02a433e89d813bfd85f6d511ab74a6e0f8e7a41",
+      "started_at": "2026-12-15T21:01:24-03:00",
+      "finished_at": "2026-12-15T21:01:26-03:00",
+      "elapsed_s": 1.6,
+      "timings": [
+        {
+          "text": "Ei, como vai?",
+          "start_s": 0.0,
+          "end_s": 1.197
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Ei,",
+          "start_s": 0.0,
+          "end_s": 0.299
+        },
+        {
+          "word": "como",
+          "start_s": 0.299,
+          "end_s": 0.898
+        },
+        {
+          "word": "vai?",
+          "start_s": 0.898,
+          "end_s": 1.197
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_kitsune_999_05",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\kitsune_999_05.ogg",
+      "duration_s": 4.0,
+      "loudness_lufs": -17.03,
+      "peak_db": -4.17,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "0b7c009a192ee2d41e148de124b14b39fecd471045af2d23f6d336d3ffeb3407",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+            "engine": "kokoro",
+            "actual_voice": "pf_dora",
+            "profile": "fem_grossa",
+            "effect": "radio",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "kitsune_999",
+        "emotion": "sonolento"
+      },
+      "model_name": "pf_dora",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "c0f0954826b07d8675156526f6a0eeecf8bee82984a99f84096a70b26f0739e6",
+      "started_at": "2026-12-15T21:01:26-03:00",
+      "finished_at": "2026-12-15T21:01:30-03:00",
+      "elapsed_s": 3.75,
+      "timings": [
+        {
+          "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+          "start_s": 0.0,
+          "end_s": 3.921
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Eu",
+          "start_s": 0.0,
+          "end_s": 0.196
+        },
+        {
+          "word": "tive",
+          "start_s": 0.196,
+          "end_s": 0.588
+        },
+        {
+          "word": "uma",
+          "start_s": 0.588,
+          "end_s": 0.98
+        },
+        {
+          "word": "noite",
+          "start_s": 0.98,
+          "end_s": 1.372
+        },
+        {
+          "word": "bem",
+          "start_s": 1.372,
+          "end_s": 1.568
+        },
+        {
+          "word": "longa",
+          "start_s": 1.568,
+          "end_s": 1.96
+        },
+        {
+          "word": "e",
+          "start_s": 1.96,
+          "end_s": 2.156
+        },
+        {
+          "word": "preciso",
+          "start_s": 2.156,
+          "end_s": 2.744
+        },
+        {
+          "word": "descansar...",
+          "start_s": 2.744,
+          "end_s": 3.528
+        },
+        {
+          "word": "Bom",
+          "start_s": 3.528,
+          "end_s": 3.724
+        },
+        {
+          "word": "dia.",
+          "start_s": 3.724,
+          "end_s": 3.921
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_raimundo_silva_cue01",
+      "type": "sfx",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\sfx\\raimundo_bloco_01.ogg",
+      "duration_s": 2.0,
+      "loudness_lufs": -18.02,
+      "peak_db": -3.14,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "7b3ffb2ab3956b73487b8337ec17c67320513ccf4418eda8d75564db44d8ebec",
+      "blueprint": {
+        "category": "sfx",
+        "sfx_type": "tool_metal",
+        "material": "paper",
+        "intensity": 0.7,
+        "pitch_hz": 1200,
+        "repeat_count": 3,
+        "reverb_mix": 0.15,
+        "source": "ollama",
+        "mood_summary": "Close office writing",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "seed": 596509
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "c2cf2222cf5944d8201b7bc49d3440979f664440ff1a1244433ef73fc79b3d43",
+      "started_at": "2026-12-15T21:01:30-03:00",
+      "finished_at": "2026-12-15T21:02:36-03:00",
+      "elapsed_s": 66.31
+    },
+    {
+      "id": "cast_raimundo_silva_cue02",
+      "type": "sfx",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\sfx\\raimundo_passos_02.ogg",
+      "duration_s": 2.0,
+      "loudness_lufs": -18.74,
+      "peak_db": -2.41,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "e0766cf96bb201fda35934d34ac0364df88094c32fbca9cd5e8015a7fae4d3c2",
+      "blueprint": {
+        "category": "sfx",
+        "sfx_type": "footsteps",
+        "material": "leaves",
+        "intensity": 0.5,
+        "pitch_hz": 120,
+        "repeat_count": 4,
+        "reverb_mix": 0.15,
+        "source": "ollama",
+        "mood_summary": "stealthy and eerie",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "seed": 382837
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "6098e56acabbbb7dbadf44a12bcede14ca50bf904ad5a2ee8b3ddc2092a1e536",
+      "started_at": "2026-12-15T21:02:36-03:00",
+      "finished_at": "2026-12-15T21:02:53-03:00",
+      "elapsed_s": 17.15
+    },
+    {
+      "id": "cast_raimundo_silva_cue03",
+      "type": "sfx",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\sfx\\raimundo_toque_03.ogg",
+      "duration_s": 2.0,
+      "loudness_lufs": -19.05,
+      "peak_db": -1.77,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "13f87f26c96f858bfab89139efab99e029e420454e6a7d01f3ce44a0e007d170",
+      "blueprint": {
+        "category": "sfx",
+        "sfx_type": "footsteps",
+        "material": "wood",
+        "intensity": 0.7,
+        "pitch_hz": 120,
+        "repeat_count": 2,
+        "reverb_mix": 0.1,
+        "source": "ollama",
+        "mood_summary": "alert, polite",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "seed": 351246
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "fedfdfe38835a16cb8c882071675fb55ba184e0d10b5e141565c04b81403171d",
+      "started_at": "2026-12-15T21:02:53-03:00",
+      "finished_at": "2026-12-15T21:03:12-03:00",
+      "elapsed_s": 18.51
+    }
+  ]
+}

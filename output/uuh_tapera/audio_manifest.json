@@ -1,0 +1,150 @@
+{
+  "contract_version": 1,
+  "generated_from": "mecha_report_20261215_191209.json",
+  "items": [
+    {
+      "id": "music_serra_neblina",
+      "type": "music",
+      "path": "music_serra_neblina.ogg",
+      "duration_s": 23.3,
+      "loudness_lufs": -16.4,
+      "peak_db": -2.9,
+      "loop": true,
+      "loop_seamless": true,
+      "seed_used": 101,
+      "sha256": "e1d93e6e788cc30f6ca7a52c5825e21d7befe87517ebce479146215a6b1d9648"
+    },
+    {
+      "id": "music_tapera_interior",
+      "type": "music",
+      "path": "music_tapera_interior.ogg",
+      "duration_s": 23.3,
+      "loudness_lufs": -16.07,
+      "peak_db": -4.95,
+      "loop": true,
+      "loop_seamless": true,
+      "seed_used": 202,
+      "sha256": "42ec42e37f6db5e9552d4b8bfc6e84795e775fc06f8056080af63cebabe74c9f"
+    },
+    {
+      "id": "ambience_floresta_manha",
+      "type": "ambience",
+      "path": "ambience_floresta_manha.ogg",
+      "duration_s": 19.3,
+      "loudness_lufs": -16.1,
+      "peak_db": -1.07,
+      "loop": true,
+      "loop_seamless": true,
+      "seed_used": null,
+      "sha256": "b869914d8c32058cc9233f59af0688056a520683c6f5e836667f4fbe1452b351"
+    },
+    {
+      "id": "ambience_casa_abandonada",
+      "type": "ambience",
+      "path": "ambience_casa_abandonada.ogg",
+      "duration_s": 19.3,
+      "loudness_lufs": -16.8,
+      "peak_db": -1.37,
+      "loop": true,
+      "loop_seamless": true,
+      "seed_used": null,
+      "sha256": "2b37269cf08d735b1d7c9a1cb1eb1f18f1a37701a728d46530442334142c7a5a"
+    },
+    {
+      "id": "sfx_heartbeat",
+      "type": "sfx",
+      "path": "sfx_heartbeat.ogg",
+      "duration_s": 2.0,
+      "loudness_lufs": -18.22,
+      "peak_db": -7.22,
+      "loop": false,
+      "loop_seamless": false,
+      "seed_used": null,
+      "sha256": "b04718ce808d0ed865412b2c7802636258cd173e531dd30cbb1cd047a1450a72"
+    },
+    {
+      "id": "sfx_porta_rangendo",
+      "type": "sfx",
+      "path": "sfx_porta_rangendo.ogg",
+      "duration_s": 3.0,
+      "loudness_lufs": -18.42,
+      "peak_db": -1.22,
+      "loop": false,
+      "loop_seamless": false,
+      "seed_used": null,
+      "sha256": "c3347ed8c56d33402f36e10bfce1eaa7bfae362c58418c4ec4535818070fccb2"
+    },
+    {
+      "id": "sfx_galho_quebrando",
+      "type": "sfx",
+      "path": "sfx_galho_quebrando.ogg",
+      "duration_s": 3.0,
+      "loudness_lufs": -18.43,
+      "peak_db": -1.41,
+      "loop": false,
+      "loop_seamless": false,
+      "seed_used": null,
+      "sha256": "f642db45135e1e23c43e9f89bcd5be5e860bae4428a233814ba078086978e91f"
+    },
+    {
+      "id": "fala_narrador_abertura",
+      "type": "voice",
+      "path": "fala_narrador_abertura.ogg",
+      "duration_s": 6.3,
+      "loudness_lufs": -16.9,
+      "peak_db": -4.36,
+      "loop": false,
+      "loop_seamless": false,
+      "seed_used": null,
+      "sha256": "775808e6990f1b480cc7aec4494caff130905f78193e168b3c5aa94987dec636"
+    },
+    {
+      "id": "fala_clara_serra",
+      "type": "voice",
+      "path": "fala_clara_serra.ogg",
+      "duration_s": 3.1,
+      "loudness_lufs": -16.55,
+      "peak_db": -4.36,
+      "loop": false,
+      "loop_seamless": false,
+      "seed_used": null,
+      "sha256": "a005fa575604c768ead46253682250a1c4234623eca79306919e55f722a8e795"
+    },
+    {
+      "id": "fala_capitao_radio",
+      "type": "voice",
+      "path": "fala_capitao_radio.ogg",
+      "duration_s": 5.6,
+      "loudness_lufs": -16.96,
+      "peak_db": -3.86,
+      "loop": false,
+      "loop_seamless": false,
+      "seed_used": null,
+      "sha256": "e21086b538444e88562cc61b801269c1623046868cf7a75789776265faaf3da6"
+    },
+    {
+      "id": "fala_monstro_ameaca",
+      "type": "voice",
+      "path": "fala_monstro_ameaca.ogg",
+      "duration_s": 2.41,
+      "loudness_lufs": -19.78,
+      "peak_db": -4.46,
+      "loop": false,
+      "loop_seamless": false,
+      "seed_used": null,
+      "sha256": "c658a3630be100b44521773abce45892cf421c32a01a60acbde855fa9b6ad0f2"
+    },
+    {
+      "id": "tema_tapera_cantado",
+      "type": "song",
+      "path": "tema_tapera_cantado.ogg",
+      "duration_s": 24.0,
+      "loudness_lufs": -15.96,
+      "peak_db": -1.5,
+      "loop": false,
+      "loop_seamless": false,
+      "seed_used": 808,
+      "sha256": "bc11f2be21d7787f2996f1fb20d13006ce5e082661d7400ad02bc3b5fbb537ee"
+    }
+  ]
+}

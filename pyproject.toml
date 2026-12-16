@@ -13,7 +13,9 @@ requires-python = ">=3.12,<3.13"
 # Mesmas dependências já declaradas em requirements.txt (nenhuma removida).
 dependencies = [
     "aiofiles",
+    "edge-tts>=7.4.2",
     "fastapi",
+    "gtts>=2.5.4",
     "jinja2",
     "kokoro-onnx==0.6.1",
     "librosa>=1.0.1",
@@ -29,9 +31,11 @@ dependencies = [
     "pydantic",
     "pyfluidsynth==1.4.0",
     "python-multipart",
+    "pyttsx3>=2.99",
     "requests",
     "scipy",
     "uvicorn",
+    "yt-dlp>=2026.12.12",
 ]
 
 [dependency-groups]

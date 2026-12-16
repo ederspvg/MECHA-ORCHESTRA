@@ -45,6 +45,7 @@ data/reference_library.sqlite*
 
 # Modelos e SoundFonts pesados/baixados localmente (nunca commitar)
 models/tts/
+models/orchestra-sso/
 soundfonts/*
 
 # Áudios gerados/intermediários

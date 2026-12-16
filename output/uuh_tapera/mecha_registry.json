@@ -1,0 +1,122 @@
+{
+  "music_serra_neblina": {
+    "params_hash": "bafdcf06469e70933c432dbdcb5fb502caad7b938247245fa6bc13b2c88f6e97",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\music\\music_serra_neblina.ogg",
+    "sha256": "e1d93e6e788cc30f6ca7a52c5825e21d7befe87517ebce479146215a6b1d9648",
+    "duration_s": 23.3,
+    "loudness_lufs": -16.4,
+    "peak_db": -2.9,
+    "loop_seamless": true,
+    "updated_at": "2026-12-15T19:08:16-03:00"
+  },
+  "music_tapera_interior": {
+    "params_hash": "69dd9d815baf7073d73a556a5fd9ca5a4c426d26c66376856d47cd7cdb3f3359",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\music\\music_tapera_interior.ogg",
+    "sha256": "42ec42e37f6db5e9552d4b8bfc6e84795e775fc06f8056080af63cebabe74c9f",
+    "duration_s": 23.3,
+    "loudness_lufs": -16.07,
+    "peak_db": -4.95,
+    "loop_seamless": true,
+    "updated_at": "2026-12-15T19:09:06-03:00"
+  },
+  "ambience_floresta_manha": {
+    "params_hash": "be53b53692b2ccc1c09f0c16678ab439673b362c1c1ffc2a37ca260d41f34fc2",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\ambience\\ambience_floresta_manha.ogg",
+    "sha256": "b869914d8c32058cc9233f59af0688056a520683c6f5e836667f4fbe1452b351",
+    "duration_s": 19.3,
+    "loudness_lufs": -16.1,
+    "peak_db": -1.07,
+    "loop_seamless": true,
+    "updated_at": "2026-12-15T19:09:39-03:00"
+  },
+  "ambience_casa_abandonada": {
+    "params_hash": "1ab008a6035dd2d1a9b87192aa9e49f1327158b84e211fd0d1024ba8ef9b43e9",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\ambience\\ambience_casa_abandonada.ogg",
+    "sha256": "2b37269cf08d735b1d7c9a1cb1eb1f18f1a37701a728d46530442334142c7a5a",
+    "duration_s": 19.3,
+    "loudness_lufs": -16.8,
+    "peak_db": -1.37,
+    "loop_seamless": true,
+    "updated_at": "2026-12-15T19:10:00-03:00"
+  },
+  "sfx_heartbeat": {
+    "params_hash": "fbdb19bec01b1482ce6b02ea38cefd9beeebe1105bdfdd40a451cbb9397a17d0",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\sfx\\sfx_heartbeat.ogg",
+    "sha256": "b04718ce808d0ed865412b2c7802636258cd173e531dd30cbb1cd047a1450a72",
+    "duration_s": 2.0,
+    "loudness_lufs": -18.22,
+    "peak_db": -7.22,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T19:10:27-03:00"
+  },
+  "sfx_porta_rangendo": {
+    "params_hash": "d1f5be96d0c40584a1a694dbac1e572cfc308eba998b8fe27cf88ef90a9f214b",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\sfx\\sfx_porta_rangendo.ogg",
+    "sha256": "c3347ed8c56d33402f36e10bfce1eaa7bfae362c58418c4ec4535818070fccb2",
+    "duration_s": 3.0,
+    "loudness_lufs": -18.42,
+    "peak_db": -1.22,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T19:10:45-03:00"
+  },
+  "sfx_galho_quebrando": {
+    "params_hash": "51c3716b1ee6416b69658969bec9ff02364c8b04336279420c601d0ce9dd08e5",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\sfx\\sfx_galho_quebrando.ogg",
+    "sha256": "f642db45135e1e23c43e9f89bcd5be5e860bae4428a233814ba078086978e91f",
+    "duration_s": 3.0,
+    "loudness_lufs": -18.43,
+    "peak_db": -1.41,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T19:11:02-03:00"
+  },
+  "fala_narrador_abertura": {
+    "params_hash": "57114129205c4cf3b035ddb2d4a3dc17679c281a5522431f38bb0cfcfa01caef",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\voice\\fala_narrador_abertura.ogg",
+    "sha256": "53aece7d530f14be304a25a42383ac541b9d581250eeb934be6edf42c2b6338b",
+    "duration_s": 6.1,
+    "loudness_lufs": -16.84,
+    "peak_db": -4.32,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T21:12:57-03:00"
+  },
+  "fala_clara_serra": {
+    "params_hash": "5173296a2e7f520b7f9b394010af2506c4266e31f76d089553c4d4a84aaebfe1",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\voice\\fala_clara_serra.ogg",
+    "sha256": "6a59cb76169c87b8be29f645edda78d6e3a5ff44cfcb89965e8b396b8b322aba",
+    "duration_s": 3.1,
+    "loudness_lufs": -16.58,
+    "peak_db": -4.37,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T21:13:03-03:00"
+  },
+  "fala_capitao_radio": {
+    "params_hash": "71cab203e28b47cf284ee0bd05ceb3cae828f745c99f1b57c224708541403a00",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\voice\\fala_capitao_radio.ogg",
+    "sha256": "6a98cc803d5ec4e67d24f2d20421631efd2654961f4ccb64274593c6d4f8352a",
+    "duration_s": 5.7,
+    "loudness_lufs": -16.94,
+    "peak_db": -3.74,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T21:13:07-03:00"
+  },
+  "fala_monstro_ameaca": {
+    "params_hash": "a67baaffa6e6669a48f48b3e939beb1f049ed4af3a6d9530491d38abdfd90c0a",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\voice\\fala_monstro_ameaca.ogg",
+    "sha256": "f2e4ca49961d61b720c72ddac1b5fc4c5b01ecba4bb675fb2815fac769e3f018",
+    "duration_s": 2.421655,
+    "loudness_lufs": -19.82,
+    "peak_db": -5.0,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T21:13:09-03:00"
+  },
+  "tema_tapera_cantado": {
+    "params_hash": "66713fa0a605e906f266cc87787524579d6ff92ae5ac5b735c736068b819dae5",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\music\\tema_tapera_cantado.ogg",
+    "sha256": "5ceb021046a2b58c7069ec88adb640175348246b65729bb14a23d859b8a01391",
+    "duration_s": 24.0,
+    "loudness_lufs": -16.08,
+    "peak_db": -1.45,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T21:14:41-03:00"
+  }
+}

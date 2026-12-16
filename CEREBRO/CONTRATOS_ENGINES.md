@@ -32,7 +32,7 @@ Campos aditivos do Épico 6 (opcionais, default = comportamento atual): item `vo
 
 ## 5. Limitações honestas (registrar, nunca fingir)
 - Seed só afeta música/cancão; SFX/ambiente/voz ignoram seed no engine atual ⇒ `seed_used: null`.
-- Timings de voz são por trecho/frase, não word-level.
+- Timings de voz: por trecho/frase + `word_timings` estimados proporcionais (`estimated_proportional`, MCP voice); não são word-level fornecidos pelo engine.
 - Vozes pt-BR Edge hoje: Antonio (M), Francisca (F), ThalitaMultilingual (F) (+ Duarte/Raquel pt-PT reserva); grossa/fina = pitch/rate sobre a base.
 
 ## 6. Ponte Godot 4 / UUH-TAPERA (saída para o jogo)

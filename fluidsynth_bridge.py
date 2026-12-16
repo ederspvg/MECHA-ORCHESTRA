@@ -114,26 +114,29 @@ def build_midi(blueprint: dict, duration_s: float, out_mid: str | Path) -> dict:
         deg = chords[bar % len(chords)]
         t0 = bar * 4
         for off in (0, 2, 4):
-            midi.addNote(0, 0, _scale_midi(root_offset, intervals, deg + off, 3), t0, 4, 68)
+            midi.addNote(0, 0, _scale_midi(root_offset, intervals, deg + off, 3), t0, 4, rng.randint(58, 78))
             note_count += 1
         for beat in (0, 2):
-            midi.addNote(1, 1, _scale_midi(root_offset, intervals, deg, 1), t0 + beat, 1.8, 92)
+            accent = 92 if beat == 0 else 78
+            midi.addNote(1, 1, _scale_midi(root_offset, intervals, deg, 1),
+                         t0 + beat + rng.uniform(-0.02, 0.02), 1.8, max(40, min(110, accent + rng.randint(-5, 5))))
             note_count += 1
         for beat in range(4):
             if rng.random() <= density:
                 choice = rng.choice([deg, deg + 2, deg + 4, deg + 7])
                 midi.addNote(2, 2, _scale_midi(root_offset, intervals, choice, 4),
-                             t0 + beat, 0.9, rng.randint(65, 95))
+                             t0 + beat + rng.uniform(-0.03, 0.03), rng.uniform(0.7, 1.1), rng.randint(65, 98))
                 note_count += 1
         if drum_style != "none":
             for beat in (0, 2):
-                midi.addNote(3, 9, 36, t0 + beat, 0.4, 110)   # kick
+                midi.addNote(3, 9, 36, t0 + beat + rng.uniform(-0.01, 0.01), 0.4, rng.randint(100, 118))   # kick
                 note_count += 1
             for beat in (1, 3):
-                midi.addNote(3, 9, 38, t0 + beat, 0.3, 100)   # snare
+                midi.addNote(3, 9, 38, t0 + beat + rng.uniform(-0.015, 0.015), 0.3, rng.randint(92, 108))   # snare
                 note_count += 1
             for half in range(8):
-                midi.addNote(3, 9, 42, t0 + half * 0.5, 0.15, 45)  # hat fechado
+                hat_vel = rng.randint(52, 68) if half % 2 == 0 else rng.randint(36, 54)
+                midi.addNote(3, 9, 42, t0 + half * 0.5 + rng.uniform(-0.02, 0.02), 0.15, hat_vel)  # hat fechado
                 note_count += 1
     Path(out_mid).parent.mkdir(parents=True, exist_ok=True)
     with open(out_mid, "wb") as fh:

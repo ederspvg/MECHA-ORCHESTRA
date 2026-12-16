@@ -1,0 +1,53 @@
+{
+  "contract_version": 1,
+  "mecha_version": "3.2.1-gender-fix",
+  "manifest_path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\examples\\mecha_manifest.example.json",
+  "out_root": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\acceptance_example",
+  "started_at": "2026-12-13T22:59:25-03:00",
+  "finished_at": "2026-12-13T22:59:42-03:00",
+  "total": 1,
+  "ok": 1,
+  "skipped": 0,
+  "failed": 0,
+  "items": [
+    {
+      "id": "sfx_heartbeat",
+      "type": "sfx",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\acceptance_example\\sfx\\sfx_heartbeat.ogg",
+      "duration_s": 1.5,
+      "loudness_lufs": -18.21,
+      "peak_db": -6.66,
+      "loop_seamless": false,
+      "loop_metrics": {
+        "rms_start": 0.00854,
+        "rms_end": 0.06488,
+        "wrap_jump": 0.1476,
+        "rms_ratio_end_start": 7.598,
+        "seamless": false
+      },
+      "sha256": "e856390cf8d23e8d3aeb2e1bec9c8bcd3a0f32815d8049d0a3de32029c2f123f",
+      "blueprint": {
+        "category": "sfx",
+        "sfx_type": "murmur",
+        "material": "default",
+        "intensity": 0.7,
+        "pitch_hz": 75,
+        "repeat_count": 3,
+        "reverb_mix": 0.3,
+        "source": "ollama",
+        "mood_summary": "Mysterious and ominous",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "seed": 511150
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 7,
+      "seed_used": null,
+      "params_hash": "1d5cc36362e166016e9ecf2fbca2df18cd4ef6aa3b2294abff9f57ce850891f9",
+      "started_at": "2026-12-13T22:59:25-03:00",
+      "finished_at": "2026-12-13T22:59:42-03:00",
+      "elapsed_s": 17.37
+    }
+  ]
+}

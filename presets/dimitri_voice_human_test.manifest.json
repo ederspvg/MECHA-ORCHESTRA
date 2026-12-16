@@ -1,0 +1,71 @@
+{
+  "contract_version": 1,
+  "defaults": { "voice": { "loudness_lufs": -16 } },
+  "items": [
+    {
+      "id": "dimitri_humano_01",
+      "type": "voice",
+      "out": "voice/dimitri_humano_01.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "O que foi isso?!",
+      "emotion": "scared",
+      "voice_effect": "deep_nasal",
+      "pitch_offset": "-4Hz",
+      "rate_offset": "-10%",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-faber-medium"
+    },
+    {
+      "id": "dimitri_humano_02",
+      "type": "voice",
+      "out": "voice/dimitri_humano_02.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "Acho que essa porta não vai abrir...",
+      "emotion": "sad",
+      "voice_effect": "deep_nasal",
+      "pitch_offset": "-4Hz",
+      "rate_offset": "-10%",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-faber-medium"
+    },
+    {
+      "id": "dimitri_humano_03",
+      "type": "voice",
+      "out": "voice/dimitri_humano_03.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "Corre, corre!",
+      "emotion": "scared",
+      "voice_effect": "deep_nasal",
+      "pitch_offset": "-4Hz",
+      "rate_offset": "-10%",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-faber-medium"
+    },
+    {
+      "id": "dimitri_humano_04",
+      "type": "voice",
+      "out": "voice/dimitri_humano_04.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "Ei, como vai?",
+      "emotion": "happy",
+      "voice_effect": "deep_nasal",
+      "pitch_offset": "-4Hz",
+      "rate_offset": "-10%",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-faber-medium"
+    },
+    {
+      "id": "dimitri_humano_05",
+      "type": "voice",
+      "out": "voice/dimitri_humano_05.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+      "emotion": "sonolento",
+      "voice_effect": "deep_nasal",
+      "pitch_offset": "-4Hz",
+      "rate_offset": "-10%",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-faber-medium"
+    }
+  ]
+}

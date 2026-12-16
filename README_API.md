@@ -158,7 +158,7 @@ Campos **opcionais** em itens do manifesto (omitidos = comportamento atual):
 RAG/planejador (Sprints 6.1–6.2):
 
 - Web: `POST /api/references/ingest` → `202 {job_id, status}`, `GET /api/references/jobs/{job_id}`, `GET /api/references/search?q=&top_k=&category=`, `POST /api/references/compose` (retorna manifesto-draft + fontes + `planner/model`; **não** renderiza).
-- MCP: `mecha_ingest_references`, `mecha_reference_search`, `mecha_compose_from_references`.
+- MCP: `mecha_ingest_references`, `mecha_reference_search`, `mecha_compose_from_references`, `mecha_download_youtube_reference` (baixa MP3 do YouTube p/ `REFERÊNCIAS/<musicas|falas|sfx>/` via yt-dlp e ingere no RAG; CLI `--youtube-reference "<url|busca>" --ref-category musicas --ref-max-items N [--no-ingest]`).
 - CLI: `--ingest-references`, `--references-search <texto>`, `--compose-from-references <prompt>`, `--validate-manifest <path>`, `--export-audacity-macros <dir>`.
 
 ## Limitações honestas
@@ -166,13 +166,21 @@ RAG/planejador (Sprints 6.1–6.2):
 - **Seed**: música/cancão usam a seed do blueprint (motifs/arranjos variam com ela).
   SFX, ambiente e voz **ignoram** a seed no engine atual → `seed_used: null` no
   relatório (registrado com honestidade, sem fingir reprodutibilidade).
-- **Timings de voz**: são por trecho/frase (início/fim de cada chunk sintetizado),
-  não word-level do engine.
+- **Timings de voz**: por trecho/frase (início/fim de cada chunk sintetizado), mais
+  `word_timings` **estimados proporcionais** por palavra dentro de cada trecho
+  (`timings_kind: "estimated_proportional"` no MCP `voice`) — não são word-level
+  fornecidos pelo engine.
 - **Stems**: simulados por filtragem da mixagem (não são saídas multitrack do motor).
 - **Vozes pt-BR no Edge hoje**: Antonio (M), Francisca (F), ThalitaMultilingual (F)
   (+ Duarte/Raquel pt-PT como reserva do mesmo gênero). Grossa/fina = pitch/rate
   sobre essas bases. Se o serviço falhar, há retry no mesmo gênero → pyttsx3 offline
   do mesmo gênero → gTTS (com `fallback_warning` explícito no blueprint).
+  **Vozes locais extras (2026-12-15):** Piper pt-BR `cadu`/`jeff`/`faber` (medium,
+  CC0) e os 54 timbres Kokoro (incl. `pf_dora`/`pm_alex`/`pm_santa` pt e timbres de
+  outros idiomas sobre fonemas pt-BR, ex. `ff_siwis` p/ sotaque francês aproximado).
+  Piper/Kokoro aplicam pitch via pós-processo (asetrate+atempo) quando o perfil
+  pede deslocamento; com `pin_voice` (personagens via MCP) o timbre nunca é
+  trocado em silêncio — se a voz primária falhar, o item falha em vez de trocar.
 - **Fila serial**: uma geração por vez (CPU); lotes longos levam minutos.
   `wait=true` com `timeout_s` estourado devolve `status:"running"` para polling.
 - Tetos (configuráveis em `mecha_config.json`): SFX ≤ 30 s, voz ≤ 2000 caracteres,

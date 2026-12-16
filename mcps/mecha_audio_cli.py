@@ -9,11 +9,18 @@ import argparse
 import json
 import uuid
 
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
+
 from audacity_bridge import detect_mod_script_pipe, write_macros
 from mcps.mecha_audio import (
     WORK_ROOT,
     MechaError,
     compose_from_references,
+    download_youtube_reference,
     health_data,
     ingest_references_job,
     load_characters,
@@ -48,6 +55,14 @@ def main(argv=None) -> int:
                         help="Verifica (sem conectar) o mod-script-pipe do Audacity")
     parser.add_argument("--validate-manifest", dest="validate_manifest", default="",
                         help="Valida manifesto (schema+itens+personagens) sem renderizar")
+    parser.add_argument("--youtube-reference", dest="youtube_reference", default="",
+                        help="Baixa referência do YouTube (URL de vídeo/playlist ou termo de busca) p/ REFERÊNCIAS/")
+    parser.add_argument("--ref-category", dest="ref_category", default="musicas",
+                        choices=["musicas", "falas", "sfx"], help="Subpasta de REFERÊNCIAS/ (default musicas)")
+    parser.add_argument("--ref-max-items", dest="ref_max_items", type=int, default=1,
+                        help="Máx. itens (playlist/busca) a baixar")
+    parser.add_argument("--no-ingest", action="store_true",
+                        help="Não ingere no RAG após o download do YouTube")
     args = parser.parse_args(argv)
 
     try:
@@ -97,6 +112,14 @@ def main(argv=None) -> int:
             _ndjson({"kind": "validate_manifest", **result})
             print(json.dumps(result, ensure_ascii=False), flush=True)
             return 0 if result.get("status") == "ok" else 1
+
+        if args.youtube_reference:
+            result = download_youtube_reference(
+                args.youtube_reference, category=args.ref_category,
+                max_items=args.ref_max_items, ingest=not args.no_ingest)
+            _ndjson({"kind": "youtube_reference", **result})
+            print(json.dumps({"status": "ok", **result}, ensure_ascii=False), flush=True)
+            return 0
 
         if args.selftest:
             def _prog(pct, stage):

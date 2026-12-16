@@ -1,0 +1,60 @@
+{
+  "contract_version": 1,
+  "mecha_version": "3.2.1-gender-fix",
+  "manifest_path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\presets\\dimitri_theme.manifest.json",
+  "out_root": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme",
+  "started_at": "2026-12-15T22:45:41-03:00",
+  "finished_at": "2026-12-15T22:46:26-03:00",
+  "total": 1,
+  "ok": 1,
+  "skipped": 0,
+  "failed": 0,
+  "items": [
+    {
+      "id": "dimitri_jaguar_acao",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_jaguar_acao.ogg",
+      "duration_s": 30.0,
+      "loudness_lufs": -16.11,
+      "peak_db": -4.14,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "93cd2302e2726d7c387da6c54c73a1ef0373cd00135a9528dcbdd63cb26dae97",
+      "blueprint": {
+        "category": "music",
+        "genre": "electronic",
+        "bpm": 125,
+        "root_note": "E",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          3,
+          5,
+          6
+        ],
+        "lead_timbre": "saw_lead",
+        "bass_style": "power_chord",
+        "drum_style": "industrial_heavy",
+        "melody_density": 0.8,
+        "brightness_hz": 1500,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.15,
+        "seed": 1103,
+        "source": "ollama",
+        "mood_summary": "Dramatic, intense, action-packed",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "dsp",
+        "render_actual": "dsp"
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1103,
+      "seed_used": 1103,
+      "params_hash": "ce5e899c4c5724e4d2f70c42dd709da82fd03e7659b24be815ef6a9d23818698",
+      "started_at": "2026-12-15T22:45:41-03:00",
+      "finished_at": "2026-12-15T22:46:26-03:00",
+      "elapsed_s": 44.99
+    }
+  ]
+}

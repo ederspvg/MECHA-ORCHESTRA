@@ -1,0 +1,1385 @@
+{
+  "contract_version": 1,
+  "mecha_version": "3.2.1-gender-fix",
+  "manifest_path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\presets\\dimitri_theme.manifest.json",
+  "out_root": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme",
+  "started_at": "2026-12-15T23:29:02-03:00",
+  "finished_at": "2026-12-15T23:40:53-03:00",
+  "total": 10,
+  "ok": 10,
+  "skipped": 0,
+  "failed": 0,
+  "items": [
+    {
+      "id": "dimitri_wolf_exploracao",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_wolf_exploracao.ogg",
+      "duration_s": 39.3,
+      "loudness_lufs": -15.95,
+      "peak_db": -1.55,
+      "loop_seamless": true,
+      "loop_metrics": {
+        "rms_start": 0.00146,
+        "rms_end": 0.0104,
+        "wrap_jump": 0.00018,
+        "rms_ratio_end_start": 7.115,
+        "seamless": true
+      },
+      "sha256": "85e4535ed9785ced2a555cd970bbb26ddf7751048ee2692894fbe702ffe90202",
+      "blueprint": {
+        "category": "music",
+        "genre": "electro-pop",
+        "bpm": 118,
+        "root_note": "D",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          5,
+          3,
+          4
+        ],
+        "lead_timbre": "warm_pad",
+        "bass_style": "driving_8th",
+        "drum_style": "industrial_heavy",
+        "melody_density": 0.65,
+        "brightness_hz": 2000,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.15,
+        "seed": 1101,
+        "source": "ollama",
+        "mood_summary": "Sombrio, pulsante, noturno, ousado, cinematográfico",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "orchestra",
+        "render_actual": "orchestra",
+        "orchestra": {
+          "engine": "orchestra-sso-sfizz",
+          "sfizz_render": "C:\\Users\\eders\\AppData\\Local\\Programs\\sfizz\\1.2.3\\bin\\Release\\sfizz_render.exe",
+          "bpm": 118.0,
+          "bars": 20,
+          "sections": [
+            {
+              "name": "intro",
+              "start_bar": 0,
+              "end_bar": 4
+            },
+            {
+              "name": "build",
+              "start_bar": 4,
+              "end_bar": 10
+            },
+            {
+              "name": "climax",
+              "start_bar": 10,
+              "end_bar": 16
+            },
+            {
+              "name": "release",
+              "start_bar": 16,
+              "end_bar": 20
+            }
+          ],
+          "naipes": {
+            "strings_high_sustain": {
+              "patch": "Strings - Notation/1st Violins Sustain.sfz",
+              "events": 115
+            },
+            "strings_high_pizz": {
+              "patch": "Strings - Notation/1st Violins Pizzicato.sfz",
+              "events": 96
+            },
+            "strings_mid_sustain": {
+              "patch": "Strings - Notation/Violas Sustain.sfz",
+              "events": 16
+            },
+            "strings_low_sustain": {
+              "patch": "Strings - Notation/Celli Sustain.sfz",
+              "events": 40
+            },
+            "basses_sustain": {
+              "patch": "Strings - Notation/Basses Sustain.sfz",
+              "events": 20
+            },
+            "woodwinds_sustain": {
+              "patch": "Woodwinds - Notation/Flutes Sustain.sfz",
+              "events": 12
+            },
+            "brass_sustain": {
+              "patch": "Brass - Notation/Horns Sustain.sfz",
+              "events": 18
+            },
+            "brass_staccato": {
+              "patch": "Brass - Notation/Trumpets Staccato.sfz",
+              "events": 12
+            },
+            "harp": {
+              "patch": "Concert Harp.sfz",
+              "events": 60
+            },
+            "timpani": {
+              "patch": "Percussion/Timpani.sfz",
+              "events": 28
+            }
+          },
+          "warnings": []
+        }
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1101,
+      "seed_used": 1101,
+      "params_hash": "e3807a8282f34a66dae003cdaa04f332aecb32df62dc7767efbb04a38bfe730f",
+      "started_at": "2026-12-15T23:29:02-03:00",
+      "finished_at": "2026-12-15T23:31:21-03:00",
+      "elapsed_s": 139.58,
+      "stems": [
+        {
+          "stem": "pad",
+          "kind": "orchestra_naipe",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_wolf_exploracao_pad.ogg",
+          "loudness_lufs": -15.97,
+          "peak_db": -1.77,
+          "duration_s": 39.3,
+          "loop_seamless": true,
+          "loop_metrics": {
+            "rms_start": 0.00441,
+            "rms_end": 0.01216,
+            "wrap_jump": 0.00012,
+            "rms_ratio_end_start": 2.761,
+            "seamless": true
+          },
+          "sha256": "60fb2a2c5a77c7b6e9cfd3b5216d7109a8d9fddfec43dff7152cb3e685cb05d4"
+        },
+        {
+          "stem": "pulse",
+          "kind": "orchestra_naipe",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_wolf_exploracao_pulse.ogg",
+          "loudness_lufs": -15.86,
+          "peak_db": -2.34,
+          "duration_s": 39.3,
+          "loop_seamless": true,
+          "loop_metrics": {
+            "rms_start": 1e-05,
+            "rms_end": 0.0,
+            "wrap_jump": 0.0,
+            "rms_ratio_end_start": 0.76,
+            "seamless": true
+          },
+          "sha256": "c4b96528d8d007e0c75edf99fb75323fd1c02d5ad5966d151a21ed8f5f22863b"
+        },
+        {
+          "stem": "motif",
+          "kind": "orchestra_naipe",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_wolf_exploracao_motif.ogg",
+          "loudness_lufs": -15.98,
+          "peak_db": -2.16,
+          "duration_s": 39.3,
+          "loop_seamless": true,
+          "loop_metrics": {
+            "rms_start": 0.0,
+            "rms_end": 0.00171,
+            "wrap_jump": 2e-05,
+            "rms_ratio_end_start": 99.0,
+            "seamless": true
+          },
+          "sha256": "da0447545e74eaef002a9b41392fa501b0e3b6247c745d63d4a1ac3a9a990b56"
+        }
+      ]
+    },
+    {
+      "id": "dimitri_jungle_misterio",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_jungle_misterio.ogg",
+      "duration_s": 39.3,
+      "loudness_lufs": -16.0,
+      "peak_db": -3.61,
+      "loop_seamless": true,
+      "loop_metrics": {
+        "rms_start": 0.00051,
+        "rms_end": 0.00403,
+        "wrap_jump": 0.00012,
+        "rms_ratio_end_start": 7.86,
+        "seamless": true
+      },
+      "sha256": "5c2613526d252f2aacf29b5deb87fa5bd74915d70c780ecf2d1d11eb39cfd5e8",
+      "blueprint": {
+        "category": "music",
+        "genre": "electro-pop",
+        "bpm": 115,
+        "root_note": "A",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          3,
+          4,
+          5
+        ],
+        "lead_timbre": "saw_lead",
+        "bass_style": "driving_8th",
+        "drum_style": "industrial_heavy",
+        "melody_density": 0.75,
+        "brightness_hz": 1500,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.25,
+        "seed": 1102,
+        "source": "ollama",
+        "mood_summary": "dark, tense, suspenseful",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "orchestra",
+        "render_actual": "orchestra",
+        "orchestra": {
+          "engine": "orchestra-sso-sfizz",
+          "sfizz_render": "C:\\Users\\eders\\AppData\\Local\\Programs\\sfizz\\1.2.3\\bin\\Release\\sfizz_render.exe",
+          "bpm": 115.0,
+          "bars": 20,
+          "sections": [
+            {
+              "name": "intro",
+              "start_bar": 0,
+              "end_bar": 4
+            },
+            {
+              "name": "build",
+              "start_bar": 4,
+              "end_bar": 10
+            },
+            {
+              "name": "climax",
+              "start_bar": 10,
+              "end_bar": 16
+            },
+            {
+              "name": "release",
+              "start_bar": 16,
+              "end_bar": 20
+            }
+          ],
+          "naipes": {
+            "strings_high_sustain": {
+              "patch": "Strings - Notation/1st Violins Sustain.sfz",
+              "events": 127
+            },
+            "strings_high_pizz": {
+              "patch": "Strings - Notation/1st Violins Pizzicato.sfz",
+              "events": 96
+            },
+            "strings_mid_sustain": {
+              "patch": "Strings - Notation/Violas Sustain.sfz",
+              "events": 16
+            },
+            "strings_low_sustain": {
+              "patch": "Strings - Notation/Celli Sustain.sfz",
+              "events": 40
+            },
+            "basses_sustain": {
+              "patch": "Strings - Notation/Basses Sustain.sfz",
+              "events": 20
+            },
+            "woodwinds_sustain": {
+              "patch": "Woodwinds - Notation/Flutes Sustain.sfz",
+              "events": 12
+            },
+            "brass_sustain": {
+              "patch": "Brass - Notation/Horns Sustain.sfz",
+              "events": 18
+            },
+            "brass_staccato": {
+              "patch": "Brass - Notation/Trumpets Staccato.sfz",
+              "events": 12
+            },
+            "harp": {
+              "patch": "Concert Harp.sfz",
+              "events": 60
+            },
+            "timpani": {
+              "patch": "Percussion/Timpani.sfz",
+              "events": 28
+            }
+          },
+          "warnings": []
+        }
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1102,
+      "seed_used": 1102,
+      "params_hash": "9b251c3ab6da108b123cb015b0bdf85b1435160d2c145549e1524d9c23baed79",
+      "started_at": "2026-12-15T23:31:22-03:00",
+      "finished_at": "2026-12-15T23:32:16-03:00",
+      "elapsed_s": 54.43
+    },
+    {
+      "id": "dimitri_jaguar_acao",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_jaguar_acao.ogg",
+      "duration_s": 30.0,
+      "loudness_lufs": -16.02,
+      "peak_db": -2.85,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "347235b5d33f435ce5e210b42428f53c13a59bef4825c868f578e7851a92cb86",
+      "blueprint": {
+        "category": "music",
+        "genre": "electro-pop",
+        "bpm": 125,
+        "root_note": "E",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          4,
+          5,
+          1
+        ],
+        "lead_timbre": "saw_lead",
+        "bass_style": "driving_8th",
+        "drum_style": "industrial_heavy",
+        "melody_density": 0.8,
+        "brightness_hz": 2500,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.25,
+        "seed": 1103,
+        "source": "ollama",
+        "mood_summary": "sombrio, adrenalina, velocidade",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "orchestra",
+        "render_actual": "orchestra",
+        "orchestra": {
+          "engine": "orchestra-sso-sfizz",
+          "sfizz_render": "C:\\Users\\eders\\AppData\\Local\\Programs\\sfizz\\1.2.3\\bin\\Release\\sfizz_render.exe",
+          "bpm": 125.0,
+          "bars": 16,
+          "sections": [
+            {
+              "name": "intro",
+              "start_bar": 0,
+              "end_bar": 4
+            },
+            {
+              "name": "build",
+              "start_bar": 4,
+              "end_bar": 8
+            },
+            {
+              "name": "climax",
+              "start_bar": 8,
+              "end_bar": 13
+            },
+            {
+              "name": "release",
+              "start_bar": 13,
+              "end_bar": 16
+            }
+          ],
+          "naipes": {
+            "strings_high_sustain": {
+              "patch": "Strings - Notation/1st Violins Sustain.sfz",
+              "events": 111
+            },
+            "strings_high_pizz": {
+              "patch": "Strings - Notation/1st Violins Pizzicato.sfz",
+              "events": 72
+            },
+            "strings_mid_sustain": {
+              "patch": "Strings - Notation/Violas Sustain.sfz",
+              "events": 12
+            },
+            "strings_low_sustain": {
+              "patch": "Strings - Notation/Celli Sustain.sfz",
+              "events": 32
+            },
+            "basses_sustain": {
+              "patch": "Strings - Notation/Basses Sustain.sfz",
+              "events": 16
+            },
+            "woodwinds_sustain": {
+              "patch": "Woodwinds - Notation/Flutes Sustain.sfz",
+              "events": 8
+            },
+            "brass_sustain": {
+              "patch": "Brass - Notation/Horns Sustain.sfz",
+              "events": 14
+            },
+            "brass_staccato": {
+              "patch": "Brass - Notation/Trumpets Staccato.sfz",
+              "events": 10
+            },
+            "harp": {
+              "patch": "Concert Harp.sfz",
+              "events": 48
+            },
+            "timpani": {
+              "patch": "Percussion/Timpani.sfz",
+              "events": 25
+            }
+          },
+          "warnings": []
+        }
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1103,
+      "seed_used": 1103,
+      "params_hash": "e0b23dd561bd96c9a6ff0c69019f88cc269124f48633e4c7988e65ee68e7314a",
+      "started_at": "2026-12-15T23:32:16-03:00",
+      "finished_at": "2026-12-15T23:33:07-03:00",
+      "elapsed_s": 50.72
+    },
+    {
+      "id": "dimitri_animal_instinto",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_animal_instinto.ogg",
+      "duration_s": 29.3,
+      "loudness_lufs": -16.01,
+      "peak_db": -2.49,
+      "loop_seamless": true,
+      "loop_metrics": {
+        "rms_start": 0.00094,
+        "rms_end": 0.00798,
+        "wrap_jump": 8e-05,
+        "rms_ratio_end_start": 8.503,
+        "seamless": true
+      },
+      "sha256": "693fbce60b3402d9fe9c3b317373b2d348c8695ebf04c6d4cbf283f8377e44b3",
+      "blueprint": {
+        "category": "music",
+        "genre": "electro-pop",
+        "bpm": 119,
+        "root_note": "G",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "lead_timbre": "saw_lead",
+        "bass_style": "driving_8th",
+        "drum_style": "industrial_heavy",
+        "melody_density": 0.75,
+        "brightness_hz": 1200,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.25,
+        "seed": 1104,
+        "source": "ollama",
+        "mood_summary": "tensão atmosférica",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "orchestra",
+        "render_actual": "orchestra",
+        "orchestra": {
+          "engine": "orchestra-sso-sfizz",
+          "sfizz_render": "C:\\Users\\eders\\AppData\\Local\\Programs\\sfizz\\1.2.3\\bin\\Release\\sfizz_render.exe",
+          "bpm": 119.0,
+          "bars": 15,
+          "sections": [
+            {
+              "name": "intro",
+              "start_bar": 0,
+              "end_bar": 3
+            },
+            {
+              "name": "build",
+              "start_bar": 3,
+              "end_bar": 8
+            },
+            {
+              "name": "climax",
+              "start_bar": 8,
+              "end_bar": 12
+            },
+            {
+              "name": "release",
+              "start_bar": 12,
+              "end_bar": 15
+            }
+          ],
+          "naipes": {
+            "strings_high_sustain": {
+              "patch": "Strings - Notation/1st Violins Sustain.sfz",
+              "events": 94
+            },
+            "strings_high_pizz": {
+              "patch": "Strings - Notation/1st Violins Pizzicato.sfz",
+              "events": 72
+            },
+            "strings_mid_sustain": {
+              "patch": "Strings - Notation/Violas Sustain.sfz",
+              "events": 12
+            },
+            "strings_low_sustain": {
+              "patch": "Strings - Notation/Celli Sustain.sfz",
+              "events": 30
+            },
+            "basses_sustain": {
+              "patch": "Strings - Notation/Basses Sustain.sfz",
+              "events": 15
+            },
+            "woodwinds_sustain": {
+              "patch": "Woodwinds - Notation/Flutes Sustain.sfz",
+              "events": 10
+            },
+            "brass_sustain": {
+              "patch": "Brass - Notation/Horns Sustain.sfz",
+              "events": 14
+            },
+            "brass_staccato": {
+              "patch": "Brass - Notation/Trumpets Staccato.sfz",
+              "events": 8
+            },
+            "harp": {
+              "patch": "Concert Harp.sfz",
+              "events": 48
+            },
+            "timpani": {
+              "patch": "Percussion/Timpani.sfz",
+              "events": 25
+            }
+          },
+          "warnings": []
+        }
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1104,
+      "seed_used": 1104,
+      "params_hash": "8987f6fd5b32842376d150ea8835731ee2b1f3784419270ed5e73efa02d596ae",
+      "started_at": "2026-12-15T23:33:07-03:00",
+      "finished_at": "2026-12-15T23:34:02-03:00",
+      "elapsed_s": 54.99
+    },
+    {
+      "id": "dimitri_feral_perseguicao",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_feral_perseguicao.ogg",
+      "duration_s": 30.0,
+      "loudness_lufs": -15.95,
+      "peak_db": -1.38,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "b5ecb4114190c9915d7909c01a9436ad266886fc2dc4531f88b5790f13ee5691",
+      "blueprint": {
+        "category": "music",
+        "genre": "electronic",
+        "bpm": 124,
+        "root_note": "C#",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          2,
+          5,
+          7
+        ],
+        "lead_timbre": "gritty_guitar",
+        "bass_style": "driving_8th",
+        "drum_style": "industrial_heavy",
+        "melody_density": 0.75,
+        "brightness_hz": 2000,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.25,
+        "seed": 1105,
+        "source": "ollama",
+        "mood_summary": "Feral, intense, driving",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "orchestra",
+        "render_actual": "orchestra",
+        "orchestra": {
+          "engine": "orchestra-sso-sfizz",
+          "sfizz_render": "C:\\Users\\eders\\AppData\\Local\\Programs\\sfizz\\1.2.3\\bin\\Release\\sfizz_render.exe",
+          "bpm": 124.0,
+          "bars": 16,
+          "sections": [
+            {
+              "name": "intro",
+              "start_bar": 0,
+              "end_bar": 4
+            },
+            {
+              "name": "build",
+              "start_bar": 4,
+              "end_bar": 8
+            },
+            {
+              "name": "climax",
+              "start_bar": 8,
+              "end_bar": 13
+            },
+            {
+              "name": "release",
+              "start_bar": 13,
+              "end_bar": 16
+            }
+          ],
+          "naipes": {
+            "strings_high_sustain": {
+              "patch": "Strings - Notation/1st Violins Sustain.sfz",
+              "events": 102
+            },
+            "strings_high_pizz": {
+              "patch": "Strings - Notation/1st Violins Pizzicato.sfz",
+              "events": 72
+            },
+            "strings_mid_sustain": {
+              "patch": "Strings - Notation/Violas Sustain.sfz",
+              "events": 12
+            },
+            "strings_low_sustain": {
+              "patch": "Strings - Notation/Celli Sustain.sfz",
+              "events": 32
+            },
+            "basses_sustain": {
+              "patch": "Strings - Notation/Basses Sustain.sfz",
+              "events": 16
+            },
+            "woodwinds_sustain": {
+              "patch": "Woodwinds - Notation/Flutes Sustain.sfz",
+              "events": 8
+            },
+            "brass_sustain": {
+              "patch": "Brass - Notation/Horns Sustain.sfz",
+              "events": 14
+            },
+            "brass_staccato": {
+              "patch": "Brass - Notation/Trumpets Staccato.sfz",
+              "events": 10
+            },
+            "harp": {
+              "patch": "Concert Harp.sfz",
+              "events": 48
+            },
+            "timpani": {
+              "patch": "Percussion/Timpani.sfz",
+              "events": 25
+            }
+          },
+          "warnings": []
+        }
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1105,
+      "seed_used": 1105,
+      "params_hash": "0b84cf99039f949d5065f774e1df5482e4f5606d7320a9e90ab5f91727ac472b",
+      "started_at": "2026-12-15T23:34:02-03:00",
+      "finished_at": "2026-12-15T23:34:59-03:00",
+      "elapsed_s": 57.25
+    },
+    {
+      "id": "dimitri_dark_gemini",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_dark_gemini.ogg",
+      "duration_s": 34.3,
+      "loudness_lufs": -15.91,
+      "peak_db": -1.49,
+      "loop_seamless": true,
+      "loop_metrics": {
+        "rms_start": 0.00096,
+        "rms_end": 0.00578,
+        "wrap_jump": 0.00014,
+        "rms_ratio_end_start": 6.051,
+        "seamless": true
+      },
+      "sha256": "e3be844d9db94f30910cde8f86060949e20feab98a6120a5127f62e21c9e0e35",
+      "blueprint": {
+        "category": "music",
+        "genre": "electro-pop",
+        "bpm": 118,
+        "root_note": "F",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          2,
+          5,
+          3
+        ],
+        "lead_timbre": "warm_pad",
+        "bass_style": "driving_8th",
+        "drum_style": "cinematic_boom",
+        "melody_density": 0.85,
+        "brightness_hz": 1500,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.15,
+        "seed": 1106,
+        "source": "ollama",
+        "mood_summary": "dark, tense, cinematic",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "orchestra",
+        "render_actual": "orchestra",
+        "orchestra": {
+          "engine": "orchestra-sso-sfizz",
+          "sfizz_render": "C:\\Users\\eders\\AppData\\Local\\Programs\\sfizz\\1.2.3\\bin\\Release\\sfizz_render.exe",
+          "bpm": 118.0,
+          "bars": 18,
+          "sections": [
+            {
+              "name": "intro",
+              "start_bar": 0,
+              "end_bar": 4
+            },
+            {
+              "name": "build",
+              "start_bar": 4,
+              "end_bar": 9
+            },
+            {
+              "name": "climax",
+              "start_bar": 9,
+              "end_bar": 15
+            },
+            {
+              "name": "release",
+              "start_bar": 15,
+              "end_bar": 18
+            }
+          ],
+          "naipes": {
+            "strings_high_sustain": {
+              "patch": "Strings - Notation/1st Violins Sustain.sfz",
+              "events": 126
+            },
+            "strings_high_pizz": {
+              "patch": "Strings - Notation/1st Violins Pizzicato.sfz",
+              "events": 88
+            },
+            "strings_mid_sustain": {
+              "patch": "Strings - Notation/Violas Sustain.sfz",
+              "events": 14
+            },
+            "strings_low_sustain": {
+              "patch": "Strings - Notation/Celli Sustain.sfz",
+              "events": 36
+            },
+            "basses_sustain": {
+              "patch": "Strings - Notation/Basses Sustain.sfz",
+              "events": 18
+            },
+            "woodwinds_sustain": {
+              "patch": "Woodwinds - Notation/Flutes Sustain.sfz",
+              "events": 10
+            },
+            "brass_sustain": {
+              "patch": "Brass - Notation/Horns Sustain.sfz",
+              "events": 16
+            },
+            "brass_staccato": {
+              "patch": "Brass - Notation/Trumpets Staccato.sfz",
+              "events": 12
+            },
+            "harp": {
+              "patch": "Concert Harp.sfz",
+              "events": 54
+            },
+            "timpani": {
+              "patch": "Percussion/Timpani.sfz",
+              "events": 27
+            }
+          },
+          "warnings": []
+        }
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1106,
+      "seed_used": 1106,
+      "params_hash": "b9d1dad24d6aee0f5eb6c381d61c08114dc2d0b81957495e4d225c514438d98e",
+      "started_at": "2026-12-15T23:34:59-03:00",
+      "finished_at": "2026-12-15T23:35:57-03:00",
+      "elapsed_s": 57.55
+    },
+    {
+      "id": "dimitri_blood_moon",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_blood_moon.ogg",
+      "duration_s": 39.3,
+      "loudness_lufs": -15.99,
+      "peak_db": -3.39,
+      "loop_seamless": true,
+      "loop_metrics": {
+        "rms_start": 0.00139,
+        "rms_end": 0.01082,
+        "wrap_jump": 0.00029,
+        "rms_ratio_end_start": 7.807,
+        "seamless": true
+      },
+      "sha256": "d9410d93ed3fc1a7e7a77ee7550a280c49eec21807887e15c5a58d645b953348",
+      "blueprint": {
+        "category": "music",
+        "genre": "electro-pop",
+        "bpm": 118,
+        "root_note": "D",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          2,
+          5,
+          7
+        ],
+        "lead_timbre": "gritty_guitar",
+        "bass_style": "power_chord",
+        "drum_style": "cinematic_boom",
+        "melody_density": 0.75,
+        "brightness_hz": 2500,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.2,
+        "seed": 1107,
+        "source": "ollama",
+        "mood_summary": "tension building, dark pads, heavy bass",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "orchestra",
+        "render_actual": "orchestra",
+        "orchestra": {
+          "engine": "orchestra-sso-sfizz",
+          "sfizz_render": "C:\\Users\\eders\\AppData\\Local\\Programs\\sfizz\\1.2.3\\bin\\Release\\sfizz_render.exe",
+          "bpm": 118.0,
+          "bars": 20,
+          "sections": [
+            {
+              "name": "intro",
+              "start_bar": 0,
+              "end_bar": 4
+            },
+            {
+              "name": "build",
+              "start_bar": 4,
+              "end_bar": 10
+            },
+            {
+              "name": "climax",
+              "start_bar": 10,
+              "end_bar": 16
+            },
+            {
+              "name": "release",
+              "start_bar": 16,
+              "end_bar": 20
+            }
+          ],
+          "naipes": {
+            "strings_high_sustain": {
+              "patch": "Strings - Notation/1st Violins Sustain.sfz",
+              "events": 124
+            },
+            "strings_high_pizz": {
+              "patch": "Strings - Notation/1st Violins Pizzicato.sfz",
+              "events": 96
+            },
+            "strings_mid_sustain": {
+              "patch": "Strings - Notation/Violas Sustain.sfz",
+              "events": 16
+            },
+            "strings_low_sustain": {
+              "patch": "Strings - Notation/Celli Sustain.sfz",
+              "events": 40
+            },
+            "basses_sustain": {
+              "patch": "Strings - Notation/Basses Sustain.sfz",
+              "events": 20
+            },
+            "woodwinds_sustain": {
+              "patch": "Woodwinds - Notation/Flutes Sustain.sfz",
+              "events": 12
+            },
+            "brass_sustain": {
+              "patch": "Brass - Notation/Horns Sustain.sfz",
+              "events": 18
+            },
+            "brass_staccato": {
+              "patch": "Brass - Notation/Trumpets Staccato.sfz",
+              "events": 12
+            },
+            "harp": {
+              "patch": "Concert Harp.sfz",
+              "events": 60
+            },
+            "timpani": {
+              "patch": "Percussion/Timpani.sfz",
+              "events": 28
+            }
+          },
+          "warnings": []
+        }
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1107,
+      "seed_used": 1107,
+      "params_hash": "844bf15b5a5848ea71e9aace035758cb83a2f9a7c70225d10d3fc5291427b7a2",
+      "started_at": "2026-12-15T23:35:57-03:00",
+      "finished_at": "2026-12-15T23:37:27-03:00",
+      "elapsed_s": 90.18,
+      "stems": [
+        {
+          "stem": "pad",
+          "kind": "orchestra_naipe",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_blood_moon_pad.ogg",
+          "loudness_lufs": -15.99,
+          "peak_db": -2.84,
+          "duration_s": 39.3,
+          "loop_seamless": true,
+          "loop_metrics": {
+            "rms_start": 0.00424,
+            "rms_end": 0.01522,
+            "wrap_jump": 0.00035,
+            "rms_ratio_end_start": 3.592,
+            "seamless": true
+          },
+          "sha256": "1d3d1dc69b1a08b3f13907d38b34d6fcdd803438983ae0befd0169878963930f"
+        },
+        {
+          "stem": "pulse",
+          "kind": "orchestra_naipe",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_blood_moon_pulse.ogg",
+          "loudness_lufs": -15.85,
+          "peak_db": -2.06,
+          "duration_s": 39.3,
+          "loop_seamless": true,
+          "loop_metrics": {
+            "rms_start": 1e-05,
+            "rms_end": 0.0,
+            "wrap_jump": 0.0,
+            "rms_ratio_end_start": 0.534,
+            "seamless": true
+          },
+          "sha256": "33f0fe6e93d35834e7298448cdaf9a8ac3e923797b9cad1946e0803390d6b889"
+        },
+        {
+          "stem": "motif",
+          "kind": "orchestra_naipe",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_blood_moon_motif.ogg",
+          "loudness_lufs": -15.99,
+          "peak_db": -3.37,
+          "duration_s": 39.3,
+          "loop_seamless": true,
+          "loop_metrics": {
+            "rms_start": 0.0,
+            "rms_end": 0.00132,
+            "wrap_jump": 0.0,
+            "rms_ratio_end_start": 399.392,
+            "seamless": true
+          },
+          "sha256": "e9d64b39dd2f3387ed7387ecbbbf97193af968231520b469ae3d3e73654a6826"
+        }
+      ]
+    },
+    {
+      "id": "dimitri_moonlight_calma",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_moonlight_calma.ogg",
+      "duration_s": 44.3,
+      "loudness_lufs": -15.87,
+      "peak_db": -1.68,
+      "loop_seamless": true,
+      "loop_metrics": {
+        "rms_start": 0.00142,
+        "rms_end": 0.00645,
+        "wrap_jump": 0.00021,
+        "rms_ratio_end_start": 4.535,
+        "seamless": true
+      },
+      "sha256": "c9ae795f7033d66f6b16e214cfac67d164ec8ec956945a2210a6afea461e9687",
+      "blueprint": {
+        "category": "music",
+        "genre": "electro-pop",
+        "bpm": 116,
+        "root_note": "C",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          5,
+          3,
+          4
+        ],
+        "lead_timbre": "warm_pad",
+        "bass_style": "sustained_sub",
+        "drum_style": "none",
+        "melody_density": 0.35,
+        "brightness_hz": 2000,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.15,
+        "seed": 1108,
+        "source": "ollama",
+        "mood_summary": "Calm moonlit scene",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "orchestra",
+        "render_actual": "orchestra",
+        "orchestra": {
+          "engine": "orchestra-sso-sfizz",
+          "sfizz_render": "C:\\Users\\eders\\AppData\\Local\\Programs\\sfizz\\1.2.3\\bin\\Release\\sfizz_render.exe",
+          "bpm": 116.0,
+          "bars": 22,
+          "sections": [
+            {
+              "name": "intro",
+              "start_bar": 0,
+              "end_bar": 5
+            },
+            {
+              "name": "build",
+              "start_bar": 5,
+              "end_bar": 11
+            },
+            {
+              "name": "climax",
+              "start_bar": 11,
+              "end_bar": 18
+            },
+            {
+              "name": "release",
+              "start_bar": 18,
+              "end_bar": 22
+            }
+          ],
+          "naipes": {
+            "strings_high_sustain": {
+              "patch": "Strings - Notation/1st Violins Sustain.sfz",
+              "events": 94
+            },
+            "strings_high_pizz": {
+              "patch": "Strings - Notation/1st Violins Pizzicato.sfz",
+              "events": 104
+            },
+            "strings_mid_sustain": {
+              "patch": "Strings - Notation/Violas Sustain.sfz",
+              "events": 17
+            },
+            "strings_low_sustain": {
+              "patch": "Strings - Notation/Celli Sustain.sfz",
+              "events": 44
+            },
+            "basses_sustain": {
+              "patch": "Strings - Notation/Basses Sustain.sfz",
+              "events": 22
+            },
+            "woodwinds_sustain": {
+              "patch": "Woodwinds - Notation/Flutes Sustain.sfz",
+              "events": 14
+            },
+            "brass_sustain": {
+              "patch": "Brass - Notation/Horns Sustain.sfz",
+              "events": 20
+            },
+            "brass_staccato": {
+              "patch": "Brass - Notation/Trumpets Staccato.sfz",
+              "events": 14
+            },
+            "harp": {
+              "patch": "Concert Harp.sfz",
+              "events": 66
+            },
+            "timpani": {
+              "patch": "Percussion/Timpani.sfz",
+              "events": 29
+            }
+          },
+          "warnings": []
+        }
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1108,
+      "seed_used": 1108,
+      "params_hash": "4fd8005caa58128b52b5cc8d1df95fe0b255256ee168259159140a72db7f9147",
+      "started_at": "2026-12-15T23:37:27-03:00",
+      "finished_at": "2026-12-15T23:39:05-03:00",
+      "elapsed_s": 98.41,
+      "stems": [
+        {
+          "stem": "pad",
+          "kind": "orchestra_naipe",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_moonlight_calma_pad.ogg",
+          "loudness_lufs": -15.93,
+          "peak_db": -1.55,
+          "duration_s": 44.3,
+          "loop_seamless": true,
+          "loop_metrics": {
+            "rms_start": 0.00321,
+            "rms_end": 0.00987,
+            "wrap_jump": 6e-05,
+            "rms_ratio_end_start": 3.076,
+            "seamless": true
+          },
+          "sha256": "19daec763063677048c7a17d836ee2835bd1647b70a64d24e9a2b6895f428cea"
+        },
+        {
+          "stem": "pulse",
+          "kind": "orchestra_naipe",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_moonlight_calma_pulse.ogg",
+          "loudness_lufs": -15.8,
+          "peak_db": -2.13,
+          "duration_s": 44.3,
+          "loop_seamless": true,
+          "loop_metrics": {
+            "rms_start": 1e-05,
+            "rms_end": 1e-05,
+            "wrap_jump": 0.0,
+            "rms_ratio_end_start": 0.633,
+            "seamless": true
+          },
+          "sha256": "94df8d6df6d524aeaf9fb455d7f66da3a0ee050234382bf7cb92623fc3bd8eef"
+        },
+        {
+          "stem": "motif",
+          "kind": "orchestra_naipe",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_moonlight_calma_motif.ogg",
+          "loudness_lufs": -15.95,
+          "peak_db": -1.86,
+          "duration_s": 44.3,
+          "loop_seamless": true,
+          "loop_metrics": {
+            "rms_start": 0.0,
+            "rms_end": 0.0,
+            "wrap_jump": 0.0,
+            "rms_ratio_end_start": 0.992,
+            "seamless": true
+          },
+          "sha256": "c7ddc12b6779e39cf078c9da057464fb0c28a5f9341b496c35ac32caf6927d9e"
+        }
+      ]
+    },
+    {
+      "id": "dimitri_wolf_uivo",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_wolf_uivo.ogg",
+      "duration_s": 30.0,
+      "loudness_lufs": -15.94,
+      "peak_db": -1.53,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "027199088d868406be375003bd7eb42085b4852d2454c0f556ea5a2eb350b302",
+      "blueprint": {
+        "category": "music",
+        "genre": "electro-pop",
+        "bpm": 122,
+        "root_note": "E",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          3,
+          5,
+          7
+        ],
+        "lead_timbre": "saw_lead",
+        "bass_style": "driving_8th",
+        "drum_style": "techno_4x4",
+        "melody_density": 0.8,
+        "brightness_hz": 1000,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.25,
+        "seed": 1109,
+        "source": "ollama",
+        "mood_summary": "dramatic, intense",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "orchestra",
+        "render_actual": "orchestra",
+        "orchestra": {
+          "engine": "orchestra-sso-sfizz",
+          "sfizz_render": "C:\\Users\\eders\\AppData\\Local\\Programs\\sfizz\\1.2.3\\bin\\Release\\sfizz_render.exe",
+          "bpm": 122.0,
+          "bars": 16,
+          "sections": [
+            {
+              "name": "intro",
+              "start_bar": 0,
+              "end_bar": 4
+            },
+            {
+              "name": "build",
+              "start_bar": 4,
+              "end_bar": 8
+            },
+            {
+              "name": "climax",
+              "start_bar": 8,
+              "end_bar": 13
+            },
+            {
+              "name": "release",
+              "start_bar": 13,
+              "end_bar": 16
+            }
+          ],
+          "naipes": {
+            "strings_high_sustain": {
+              "patch": "Strings - Notation/1st Violins Sustain.sfz",
+              "events": 110
+            },
+            "strings_high_pizz": {
+              "patch": "Strings - Notation/1st Violins Pizzicato.sfz",
+              "events": 72
+            },
+            "strings_mid_sustain": {
+              "patch": "Strings - Notation/Violas Sustain.sfz",
+              "events": 12
+            },
+            "strings_low_sustain": {
+              "patch": "Strings - Notation/Celli Sustain.sfz",
+              "events": 32
+            },
+            "basses_sustain": {
+              "patch": "Strings - Notation/Basses Sustain.sfz",
+              "events": 16
+            },
+            "woodwinds_sustain": {
+              "patch": "Woodwinds - Notation/Flutes Sustain.sfz",
+              "events": 8
+            },
+            "brass_sustain": {
+              "patch": "Brass - Notation/Horns Sustain.sfz",
+              "events": 14
+            },
+            "brass_staccato": {
+              "patch": "Brass - Notation/Trumpets Staccato.sfz",
+              "events": 10
+            },
+            "harp": {
+              "patch": "Concert Harp.sfz",
+              "events": 48
+            },
+            "timpani": {
+              "patch": "Percussion/Timpani.sfz",
+              "events": 25
+            }
+          },
+          "warnings": []
+        }
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1109,
+      "seed_used": 1109,
+      "params_hash": "9eddf3bc43af95f11da318030c8ff8c44bda08999f7467d4576d1c93e40db36e",
+      "started_at": "2026-12-15T23:39:05-03:00",
+      "finished_at": "2026-12-15T23:39:54-03:00",
+      "elapsed_s": 49.03
+    },
+    {
+      "id": "dimitri_selva_final",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_selva_final.ogg",
+      "duration_s": 44.3,
+      "loudness_lufs": -15.99,
+      "peak_db": -2.82,
+      "loop_seamless": true,
+      "loop_metrics": {
+        "rms_start": 0.00057,
+        "rms_end": 0.00591,
+        "wrap_jump": 9e-05,
+        "rms_ratio_end_start": 10.293,
+        "seamless": true
+      },
+      "sha256": "8a287f5cf7309f0130ef5d6e53844bd427eee7ace4bacdcd5bc1dd541cf1c174",
+      "blueprint": {
+        "category": "music",
+        "genre": "electro-pop",
+        "bpm": 120,
+        "root_note": "A",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          5,
+          3,
+          4
+        ],
+        "lead_timbre": "saw_lead",
+        "bass_style": "driving_8th",
+        "drum_style": "industrial_heavy",
+        "melody_density": 0.8,
+        "brightness_hz": 2500,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.2,
+        "seed": 1110,
+        "source": "ollama",
+        "mood_summary": "Dark and pulsing",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "orchestra",
+        "render_actual": "orchestra",
+        "orchestra": {
+          "engine": "orchestra-sso-sfizz",
+          "sfizz_render": "C:\\Users\\eders\\AppData\\Local\\Programs\\sfizz\\1.2.3\\bin\\Release\\sfizz_render.exe",
+          "bpm": 120.0,
+          "bars": 23,
+          "sections": [
+            {
+              "name": "intro",
+              "start_bar": 0,
+              "end_bar": 5
+            },
+            {
+              "name": "build",
+              "start_bar": 5,
+              "end_bar": 12
+            },
+            {
+              "name": "climax",
+              "start_bar": 12,
+              "end_bar": 19
+            },
+            {
+              "name": "release",
+              "start_bar": 19,
+              "end_bar": 23
+            }
+          ],
+          "naipes": {
+            "strings_high_sustain": {
+              "patch": "Strings - Notation/1st Violins Sustain.sfz",
+              "events": 147
+            },
+            "strings_high_pizz": {
+              "patch": "Strings - Notation/1st Violins Pizzicato.sfz",
+              "events": 112
+            },
+            "strings_mid_sustain": {
+              "patch": "Strings - Notation/Violas Sustain.sfz",
+              "events": 18
+            },
+            "strings_low_sustain": {
+              "patch": "Strings - Notation/Celli Sustain.sfz",
+              "events": 46
+            },
+            "basses_sustain": {
+              "patch": "Strings - Notation/Basses Sustain.sfz",
+              "events": 23
+            },
+            "woodwinds_sustain": {
+              "patch": "Woodwinds - Notation/Flutes Sustain.sfz",
+              "events": 14
+            },
+            "brass_sustain": {
+              "patch": "Brass - Notation/Horns Sustain.sfz",
+              "events": 22
+            },
+            "brass_staccato": {
+              "patch": "Brass - Notation/Trumpets Staccato.sfz",
+              "events": 14
+            },
+            "harp": {
+              "patch": "Concert Harp.sfz",
+              "events": 72
+            },
+            "timpani": {
+              "patch": "Percussion/Timpani.sfz",
+              "events": 30
+            }
+          },
+          "warnings": []
+        }
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1110,
+      "seed_used": 1110,
+      "params_hash": "63bb08aaa36b219bde0dbc79b64d89f3f5b2e2df5d2018f0396867818bb88a4d",
+      "started_at": "2026-12-15T23:39:54-03:00",
+      "finished_at": "2026-12-15T23:40:53-03:00",
+      "elapsed_s": 58.36
+    }
+  ]
+}

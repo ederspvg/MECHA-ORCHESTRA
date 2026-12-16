@@ -1,0 +1,52 @@
+{
+  "dimitri_humano_01": {
+    "params_hash": "af332e5233d3894a7ada7f9600076c9b1d74726e89120767e9f8084e60e37ad8",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_voice_human\\voice\\dimitri_humano_01.ogg",
+    "sha256": "e777ee47151984ae000d4c76ee9ea73fcbfdc9faa64f9075d8db1ab5a3f95c13",
+    "duration_s": 1.383719,
+    "loudness_lufs": -17.96,
+    "peak_db": -4.47,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T22:35:22-03:00"
+  },
+  "dimitri_humano_02": {
+    "params_hash": "3b2e455a5e62173ce0fa94be56f233b34b360688f785e38219f07a27504ebc0c",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_voice_human\\voice\\dimitri_humano_02.ogg",
+    "sha256": "cb4c9123a7d82e1e0696854f2a474c96f792a2547de50f5323e085b87765e322",
+    "duration_s": 3.1,
+    "loudness_lufs": -16.71,
+    "peak_db": -4.14,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T22:35:23-03:00"
+  },
+  "dimitri_humano_03": {
+    "params_hash": "46bfe9ee847f97cc02c5fa1e9b0da26f42380248f348ce7a16d9c87f7cd4eb27",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_voice_human\\voice\\dimitri_humano_03.ogg",
+    "sha256": "0e0a16ae74c3439e016cb01f56016fd227665301ed77fb9ab4372acac9d6e048",
+    "duration_s": 1.448073,
+    "loudness_lufs": -16.02,
+    "peak_db": -5.22,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T22:35:24-03:00"
+  },
+  "dimitri_humano_04": {
+    "params_hash": "6c46961e5575f28fd9b8758b3bbe3c2a3ae0eed55c03c0ab3bd6d946ea388a89",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_voice_human\\voice\\dimitri_humano_04.ogg",
+    "sha256": "17b95a8378984aa4486fd804ff64f8ab687eb779e1b58f12b7d053a91ece33cf",
+    "duration_s": 1.691043,
+    "loudness_lufs": -18.46,
+    "peak_db": -4.38,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T22:35:25-03:00"
+  },
+  "dimitri_humano_05": {
+    "params_hash": "f96221b2bfd3f4cdfb0615f77f21a842c9f85f98c5a94ada199830da52cf488e",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_voice_human\\voice\\dimitri_humano_05.ogg",
+    "sha256": "ed756822660ba292d561b2434d5aa2759502fd63c579129b9f055fb3a4c9cf6a",
+    "duration_s": 5.2,
+    "loudness_lufs": -16.87,
+    "peak_db": -3.68,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T22:35:27-03:00"
+  }
+}

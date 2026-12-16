@@ -17,7 +17,19 @@ from pathlib import Path
 import numpy as np
 
 BASE_DIR = Path(__file__).resolve().parent
-DEFAULT_REFS_DIR = BASE_DIR / "REFERENCIAS"
+
+
+def _default_refs_dir() -> Path:
+    # A pasta canônica versionada chama-se "REFERÊNCIAS" (com acento); o alias
+    # ASCII "REFERENCIAS" só é usado se for o único existente (máquinas antigas).
+    accented = BASE_DIR / "REFERÊNCIAS"
+    if accented.exists():
+        return accented
+    ascii_dir = BASE_DIR / "REFERENCIAS"
+    return ascii_dir if ascii_dir.exists() else accented
+
+
+DEFAULT_REFS_DIR = _default_refs_dir()
 DEFAULT_DB_PATH = BASE_DIR / "data" / "reference_library.sqlite"
 DEFAULT_JSONL_PATH = BASE_DIR / "reference_library" / "schemas_catalog.jsonl"
 
@@ -141,9 +153,13 @@ def extract_mir(path: Path, category: str, rel_path: str) -> dict:
     import soundfile as sf
 
     info = sf.info(str(path))
+    full_duration = float(info.frames / info.samplerate) if info.samplerate else 0.0
+    excerpt_s = min(60.0, full_duration) if full_duration > 0 else 60.0
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        y, sr = librosa.load(str(path), sr=22050, mono=True)
+        # MIR sobre um trecho inicial de até 60 s (arquivos longos/compilações
+        # não travam a ingestão); duration_s do schema continua sendo o total real.
+        y, sr = librosa.load(str(path), sr=22050, mono=True, offset=0.0, duration=excerpt_s)
         if y.size < 2048:
             raise ValueError("áudio curto demais para análise MIR")
         duration = float(len(y) / sr)
@@ -209,7 +225,8 @@ def extract_mir(path: Path, category: str, rel_path: str) -> dict:
         "categoria": category,
         "rel_path": rel_path,
         "ext": path.suffix.lower().lstrip("."),
-        "duration_s": _r(duration, 3),
+        "duration_s": _r(full_duration, 3),
+        "mir_excerpt_s": _r(duration, 3),
         "sample_rate": int(info.samplerate),
         "channels": int(info.channels),
         "bpm": bpm,

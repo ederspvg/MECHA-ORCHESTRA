@@ -1,0 +1,75 @@
+{
+  "contract_version": 1,
+  "defaults": {
+    "voice": {
+      "loudness_lufs": -16
+    }
+  },
+  "items": [
+    {
+      "id": "wolf_dimitri_01",
+      "type": "voice",
+      "out": "voice/wolf_dimitri_01.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "O que foi isso?!",
+      "emotion": "scared",
+      "voice_effect": "werewolf",
+      "pitch_offset": "-12Hz",
+      "rate_offset": "-20%",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-jeff-medium"
+    },
+    {
+      "id": "wolf_dimitri_02",
+      "type": "voice",
+      "out": "voice/wolf_dimitri_02.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "Acho que essa porta não vai abrir...",
+      "emotion": "sad",
+      "voice_effect": "werewolf",
+      "pitch_offset": "-12Hz",
+      "rate_offset": "-20%",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-jeff-medium"
+    },
+    {
+      "id": "wolf_dimitri_03",
+      "type": "voice",
+      "out": "voice/wolf_dimitri_03.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "Corre, corre!",
+      "emotion": "scared",
+      "voice_effect": "werewolf",
+      "pitch_offset": "-12Hz",
+      "rate_offset": "-20%",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-jeff-medium"
+    },
+    {
+      "id": "wolf_dimitri_04",
+      "type": "voice",
+      "out": "voice/wolf_dimitri_04.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "Ei, como vai?",
+      "emotion": "happy",
+      "voice_effect": "werewolf",
+      "pitch_offset": "-12Hz",
+      "rate_offset": "-20%",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-jeff-medium"
+    },
+    {
+      "id": "wolf_dimitri_05",
+      "type": "voice",
+      "out": "voice/wolf_dimitri_05.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+      "emotion": "sonolento",
+      "voice_effect": "werewolf",
+      "pitch_offset": "-12Hz",
+      "rate_offset": "-20%",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-jeff-medium"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "contract_version": 1,
+  "defaults": {
+    "music": {
+      "loop": true,
+      "loudness_lufs": -16
+    }
+  },
+  "items": [
+    {
+      "id": "dimitri_wolf_exploracao",
+      "type": "music",
+      "out": "music/dimitri_wolf_exploracao.ogg",
+      "prompt": "Electro-pop sombrio, midtempo bass e indie electronic com influencia de house comercial moderno. Atmosfera pulsante, noturna, ousada e cinematografica: exploracao com misterio e tensao na mata ao entardecer, investigando pegadas. Tema: Wolf. Baixo sintetizado pesado e grave, kick profundo, sintetizadores atmosfericos minimalistas, construcao de tensao crescente. Composicao original, sem copiar referencias. Soundtrack instrumental, sem vocais.",
+      "duration_s": 40,
+      "loop": true,
+      "seed": 1101,
+      "bpm": 118,
+      "musical_key": "D",
+      "mood": "tenso",
+      "render_engine": "orchestra",
+      "stems": [
+        "pad",
+        "pulse",
+        "motif"
+      ]
+    },
+    {
+      "id": "dimitri_jungle_misterio",
+      "type": "music",
+      "out": "music/dimitri_jungle_misterio.ogg",
+      "prompt": "Electro-pop sombrio, midtempo bass e indie electronic. Selva fechada a noite, neblina, passos lentos e alerta, tensao crescente ate o drop. Tema: Jungle. Composicao original, sem copiar referencias. Soundtrack instrumental, sem vocais.",
+      "duration_s": 40,
+      "loop": true,
+      "seed": 1102,
+      "bpm": 115,
+      "musical_key": "A",
+      "mood": "tenso",
+      "render_engine": "orchestra"
+    },
+    {
+      "id": "dimitri_jaguar_acao",
+      "type": "music",
+      "out": "music/dimitri_jaguar_acao.ogg",
+      "prompt": "Electro-pop sombrio, midtempo bass e indie electronic com house comercial moderno. Acao repentina: emboscada de jaguar e fuga na mata, adrenalina e velocidade noturna. Tema: Jaguar. Kick profundo, snare estalado, baixo distorcido, drops dinamicos. Composicao original. Soundtrack instrumental, sem vocais.",
+      "duration_s": 30,
+      "loop": false,
+      "seed": 1103,
+      "bpm": 125,
+      "musical_key": "E",
+      "mood": "tenso",
+      "render_engine": "orchestra"
+    },
+    {
+      "id": "dimitri_animal_instinto",
+      "type": "music",
+      "out": "music/dimitri_animal_instinto.ogg",
+      "prompt": "Electro-pop sombrio, midtempo bass e indie electronic. O instinto animal fala mais alto durante a exploracao: tensao ritmica, baixo pulsante, sintetizadores atmosfericos minimalistas. Tema: Animal Instinct. Composicao original, sem copiar referencias. Soundtrack instrumental, sem vocais.",
+      "duration_s": 30,
+      "loop": true,
+      "seed": 1104,
+      "bpm": 119,
+      "musical_key": "G",
+      "mood": "tenso",
+      "render_engine": "orchestra"
+    },
+    {
+      "id": "dimitri_feral_perseguicao",
+      "type": "music",
+      "out": "music/dimitri_feral_perseguicao.ogg",
+      "prompt": "Electro-pop sombrio, midtempo bass, indie electronic e house comercial. Perseguicao feral, velocidade e adrenalina em rodovia noturna e mata, drops explosivos e dancantes. Tema: Feral. Composicao original. Soundtrack instrumental, sem vocais.",
+      "duration_s": 30,
+      "loop": false,
+      "seed": 1105,
+      "bpm": 124,
+      "musical_key": "C#",
+      "mood": "tenso",
+      "render_engine": "orchestra"
+    },
+    {
+      "id": "dimitri_dark_gemini",
+      "type": "music",
+      "out": "music/dimitri_dark_gemini.ogg",
+      "prompt": "Electro-pop sombrio e cinematografico. Dualidade Dark Gemini: duas identidades em tensao, pads atmosfericos, pulso eletronico crescente ate refrão instrumental expansivo. Tema: Dark Gemini. Composicao original. Soundtrack instrumental, sem vocais.",
+      "duration_s": 35,
+      "loop": true,
+      "seed": 1106,
+      "bpm": 118,
+      "musical_key": "F",
+      "mood": "tenso",
+      "render_engine": "orchestra"
+    },
+    {
+      "id": "dimitri_blood_moon",
+      "type": "music",
+      "out": "music/dimitri_blood_moon.ogg",
+      "prompt": "Electro-pop sombrio, midtempo bass e eletronico cinematografico. Ritual de Blood Moon: tensao crescente ate drop ritualistico, pads escuros e baixo pesado. Tema: Blood Moon. Composicao original, sem copiar referencias. Soundtrack instrumental, sem vocais.",
+      "duration_s": 40,
+      "loop": true,
+      "seed": 1107,
+      "bpm": 118,
+      "musical_key": "D",
+      "mood": "tenso",
+      "render_engine": "orchestra",
+      "stems": [
+        "pad",
+        "pulse",
+        "motif"
+      ]
+    },
+    {
+      "id": "dimitri_moonlight_calma",
+      "type": "music",
+      "out": "music/dimitri_moonlight_calma.ogg",
+      "prompt": "Electro-pop sombrio e cinematografico em registro calmo. Cena calma sob o luar: respiro antes da cacada, pads sustentados, sintetizadores atmosfericos minimalistas, sem bateria pesada. Tema: Moon Light. Composicao original. Soundtrack instrumental, sem vocais.",
+      "duration_s": 45,
+      "loop": true,
+      "seed": 1108,
+      "bpm": 116,
+      "musical_key": "C",
+      "mood": "tenso",
+      "render_engine": "orchestra",
+      "stems": [
+        "pad",
+        "pulse",
+        "motif"
+      ]
+    },
+    {
+      "id": "dimitri_wolf_uivo",
+      "type": "music",
+      "out": "music/dimitri_wolf_uivo.ogg",
+      "prompt": "Electro-pop sombrio, midtempo bass e house comercial. Climax noturno: uivo, chamado da alcateia interior, drop explosivo e dancante sob a lua. Tema: Wolf. Composicao original. Soundtrack instrumental, sem vocais nem canto.",
+      "duration_s": 30,
+      "loop": false,
+      "seed": 1109,
+      "bpm": 122,
+      "musical_key": "E",
+      "mood": "tenso",
+      "render_engine": "orchestra"
+    },
+    {
+      "id": "dimitri_selva_final",
+      "type": "music",
+      "out": "music/dimitri_selva_final.ogg",
+      "prompt": "Electro-pop sombrio, midtempo bass e indie electronic. Exploracao final pela selva rumo a Tapera: tensao crescente, pulso noturno, baixo pesado e atmosferas minimalistas ate o drop final. Tema: Jungle Animal. Composicao original. Soundtrack instrumental, sem vocais.",
+      "duration_s": 45,
+      "loop": true,
+      "seed": 1110,
+      "bpm": 120,
+      "musical_key": "A",
+      "mood": "tenso",
+      "render_engine": "orchestra"
+    }
+  ]
+}

@@ -312,7 +312,8 @@ def synthesize_music(blueprint: dict[str, Any], duration: float, out_wav: str, o
         for idx_n, m_note in enumerate(chord_notes):
             voice = _synth_voice(midi_to_hz(m_note), pad_dur, pad_timbre, brightness_hz * 0.85)
             pan = 0.4 + 0.2 * (idx_n - 1)
-            _mix_in(stereo, voice, int(bar_start_sec * SAMPLE_RATE), 0.26 * (1.0 - pan * 0.3), 0.26 * (0.7 + pan * 0.3))
+            pgain = 0.26 * float(py_rng.uniform(0.9, 1.08))
+            _mix_in(stereo, voice, int(bar_start_sec * SAMPLE_RATE), pgain * (1.0 - pan * 0.3), pgain * (0.7 + pan * 0.3))
             if midi:
                 midi.addNote(0, 0, m_note, bar * 4, 4, 70)
 
@@ -333,8 +334,9 @@ def synthesize_music(blueprint: dict[str, Any], duration: float, out_wav: str, o
                     note_deg = deg if bass_style != "walking" else deg + (s % 4)
                     b_note = scale_midi(note_deg, 2)
                     b_voice = _synth_voice(midi_to_hz(b_note), step_sec * 0.85, "saw_lead" if "driving" in bass_style else "warm_pad", 550.0)
-                    t_idx = int((bar_start_sec + s * step_sec) * SAMPLE_RATE)
-                    _mix_in(stereo, b_voice, t_idx, 0.38 * section_gain, 0.38 * section_gain)
+                    accent = [1.0, 0.72, 0.88, 0.72][s % 4] * float(py_rng.uniform(0.9, 1.05))
+                    t_idx = int((bar_start_sec + s * step_sec + float(py_rng.uniform(-0.012, 0.012))) * SAMPLE_RATE)
+                    _mix_in(stereo, b_voice, t_idx, 0.38 * section_gain * accent, 0.38 * section_gain * accent)
                     if midi:
                         midi.addNote(1, 1, b_note, bar * 4 + s * (4.0 / steps), 4.0 / steps, 92)
 
@@ -351,47 +353,53 @@ def synthesize_music(blueprint: dict[str, Any], duration: float, out_wav: str, o
                 dur_note = step_sec * (1.4 if s % 2 == 0 else 0.85)
                 l_voice = _synth_voice(midi_to_hz(m_note), dur_note, lead_timbre, brightness_hz)
                 pan_l = 0.55 if s % 2 == 0 else 0.45
-                t_idx = int((bar_start_sec + s * step_sec) * SAMPLE_RATE)
-                _mix_in(stereo, l_voice, t_idx, 0.34 * pan_l * section_gain, 0.34 * (1.0 - pan_l + 0.1) * section_gain)
+                lgain = float(py_rng.uniform(0.8, 1.05))
+                t_idx = int((bar_start_sec + s * step_sec + float(py_rng.uniform(-0.015, 0.015))) * SAMPLE_RATE)
+                _mix_in(stereo, l_voice, t_idx, 0.34 * pan_l * section_gain * lgain, 0.34 * (1.0 - pan_l + 0.1) * section_gain * lgain)
                 if midi:
-                    midi.addNote(2, 2, m_note, bar * 4 + s * 0.5, 0.5, 95)
+                    midi.addNote(2, 2, m_note, bar * 4 + s * 0.5, 0.5, int(py_rng.randint(80, 102)))
 
         # 4. Drums / Percussion
         if drum_style != "none" and not is_intro:
             step_16 = bar_sec / 16.0
             for s in range(16):
-                t_idx = int((bar_start_sec + s * step_16) * SAMPLE_RATE)
+                jg = float(py_rng.uniform(0.88, 1.06))
+                jt = int(py_rng.uniform(-0.008, 0.008) * SAMPLE_RATE)
+                t_idx = int((bar_start_sec + s * step_16) * SAMPLE_RATE) + jt
                 if drum_style in ["techno_4x4", "industrial_heavy"]:
                     if s % 4 == 0:
-                        _mix_in(stereo, kick, t_idx, 0.55, 0.55)
+                        _mix_in(stereo, kick, t_idx, 0.55 * jg, 0.55 * jg)
                     if s in [4, 12] or (drum_style == "industrial_heavy" and s == 14):
-                        _mix_in(stereo, snare, t_idx, 0.42, 0.42)
+                        _mix_in(stereo, snare, t_idx, 0.42 * jg, 0.42 * jg)
                     if s % 2 == 1 or (drum_style == "industrial_heavy" and s % 2 == 0):
-                        _mix_in(stereo, hat, t_idx, 0.22, 0.25)
+                        _mix_in(stereo, hat, t_idx, 0.22 * jg, 0.25 * jg)
                 elif drum_style == "rock_kit":
                     if s in [0, 6, 8, 10]:
-                        _mix_in(stereo, kick, t_idx, 0.55, 0.55)
+                        _mix_in(stereo, kick, t_idx, 0.55 * jg, 0.55 * jg)
                     if s in [4, 12]:
-                        _mix_in(stereo, snare, t_idx, 0.48, 0.48)
+                        _mix_in(stereo, snare, t_idx, 0.48 * jg, 0.48 * jg)
                     if s % 2 == 0:
-                        _mix_in(stereo, hat, t_idx, 0.24, 0.20)
+                        _mix_in(stereo, hat, t_idx, 0.24 * jg, 0.20 * jg)
                 elif drum_style == "jazz_brush":
                     if s in [0, 10]:
-                        _mix_in(stereo, kick, t_idx, 0.35, 0.35)
+                        _mix_in(stereo, kick, t_idx, 0.35 * jg, 0.35 * jg)
                     if s in [0, 4, 7, 8, 12, 15]:
-                        _mix_in(stereo, hat, t_idx, 0.18, 0.22)
+                        _mix_in(stereo, hat, t_idx, 0.18 * jg, 0.22 * jg)
                 elif drum_style == "folk_perc":
                     if s in [0, 8]:
-                        _mix_in(stereo, kick, t_idx, 0.42, 0.42)
+                        _mix_in(stereo, kick, t_idx, 0.42 * jg, 0.42 * jg)
                     if s in [4, 12, 14]:
-                        _mix_in(stereo, rim, t_idx, 0.35, 0.30)
+                        _mix_in(stereo, rim, t_idx, 0.35 * jg, 0.30 * jg)
                 elif drum_style == "cinematic_boom":
                     if s == 0:
-                        _mix_in(stereo, boom, t_idx, 0.62, 0.62)
+                        _mix_in(stereo, boom, t_idx, 0.62 * jg, 0.62 * jg)
                     if s == 8 and bar % 2 == 1:
-                        _mix_in(stereo, snare, t_idx, 0.32, 0.32)
+                        _mix_in(stereo, snare, t_idx, 0.32 * jg, 0.32 * jg)
 
     stereo = _apply_delay_reverb(stereo, delay_sec=beat_sec * 0.75, delay_mix=delay_mix, reverb_mix=reverb_mix)
+
+    # Cola de mixagem: saturação suave (glue) antes dos fades — menos "MIDI seco"
+    stereo = np.tanh(stereo * 1.2) * 0.85
 
     # Smooth fade-in and fade-out
     fade = min(int(1.5 * SAMPLE_RATE), n_samples // 6)
@@ -571,6 +579,41 @@ def synthesize_sfx(blueprint: dict[str, Any], duration: float, out_wav: str) -> 
     elif sfx_type in ["wind", "water_drip", "murmur", "city"]:
         layer_map = {"wind": "wind", "water_drip": "water_drips", "murmur": "crowd_murmur", "city": "urban_city"}
         return synthesize_ambient({"layers": [layer_map[sfx_type]], "density": 0.8, "reverb_mix": reverb_mix}, dur, out_wav)
+
+    elif sfx_type in ["paper_scribble", "paper_write", "scribble"]:
+        pos = int(0.05 * SAMPLE_RATE)
+        while pos < n_samples - int(0.06 * SAMPLE_RATE):
+            stroke_dur = float(rng.uniform(0.06, 0.22))
+            sn = int(stroke_dur * SAMPLE_RATE)
+            st = np.arange(sn) / SAMPLE_RATE
+            env = np.sin(np.pi * np.clip(st / max(stroke_dur, 1e-6), 0, 1)) ** 1.5
+            noise = _bandpass(rng.standard_normal(sn), 1300.0, 3800.0)
+            squeak = np.sin(2.0 * np.pi * (1700.0 + 600.0 * st) * st) * 0.10
+            hit = (noise * 0.55 + squeak) * env * intensity
+            _mix_in(stereo, hit, pos, 0.5, 0.5)
+            pos += sn + int(rng.uniform(0.02, 0.14) * SAMPLE_RATE)
+
+    elif sfx_type in ["soft_steps", "soft_footsteps"]:
+        steps = max(2, min(8, int(dur / 0.45)))
+        interval = dur / max(1, steps)
+        for s in range(steps):
+            pos = int(s * interval * SAMPLE_RATE)
+            sn = int(0.16 * SAMPLE_RATE)
+            st = np.arange(sn) / SAMPLE_RATE
+            grit = _lowpass(rng.standard_normal(sn), 700.0) * np.exp(-20.0 * st) * 0.35
+            thump = np.sin(2.0 * np.pi * 65.0 * st) * np.exp(-22.0 * st) * 0.35
+            _mix_in(stereo, (grit + thump) * intensity, pos, 0.45 if s % 2 == 0 else 0.55,
+                    0.55 if s % 2 == 0 else 0.45)
+
+    elif sfx_type in ["gentle_taps", "soft_tap"]:
+        tap_positions = [0.08, 0.45, 0.78]
+        for frac in tap_positions:
+            pos = int(frac * dur * SAMPLE_RATE)
+            sn = int(0.14 * SAMPLE_RATE)
+            st = np.arange(sn) / SAMPLE_RATE
+            tap = (np.sin(2.0 * np.pi * 260.0 * st) + 0.4 * np.sin(2.0 * np.pi * 520.0 * st)) * np.exp(-18.0 * st)
+            click = _bandpass(rng.standard_normal(sn), 900.0, 3000.0) * np.exp(-30.0 * st) * 0.25
+            _mix_in(stereo, (tap * 0.6 + click) * intensity, pos, 0.5, 0.5)
 
     elif sfx_type == "tool_metal":
         t = np.arange(n_samples) / SAMPLE_RATE

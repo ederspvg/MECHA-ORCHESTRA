@@ -52,7 +52,7 @@ _GENDER_BY_EDGE_VOICE: dict[str, str] = {
 
 VOICE_EFFECTS: dict[str, dict[str, Any]] = {
     "clean":   {"label": "Limpa (sem efeito)",        "filter": ""},
-    "radio":   {"label": "Rádio / toca-fitas Lo-Fi",  "filter": "highpass=f=350,lowpass=f=3400,aecho=0.8:0.88:30:0.25"},
+    "radio":   {"label": "Rádio / toca-fitas Lo-Fi",  "filter": "highpass=f=350,lowpass=f=3400"},
     "cave":    {"label": "Caverna / eco longo",       "filter": "aecho=0.8:0.85:120|200:0.35|0.25,lowpass=f=3200"},
     "robot":   {"label": "Robô futurista",            "filter": "flanger=delay=2:depth=1:regen=0.1:width=50:speed=2,highpass=f=180,aecho=0.8:0.7:40:0.15"},
     "monster": {"label": "Monstro grave",             "filter": "asetrate=33075,aresample=44100,atempo=1.333,aecho=0.8:0.8:90:0.25,lowpass=f=2200"},
@@ -60,6 +60,11 @@ VOICE_EFFECTS: dict[str, dict[str, Any]] = {
     # Épico 6.3: rádio com cama de estática (processamento dedicado) e entidade (pitch+modulação+eco)
     "radio_static": {"label": "Rádio com estática",   "filter": ""},
     "entity_mod":   {"label": "Entidade espectral",   "filter": "asetrate=33075,aresample=44100,atempo=1.333,flanger=delay=2:depth=1:regen=0.3:width=50:speed=0.7,aecho=0.8:0.85:80:0.3,lowpass=f=2600"},
+    # Lobisomem: pitch p/ baixo + ressonâncias nasais (900Hz/2500Hz) + corte de graves —
+    # soturno e anasalado SEM eco de caverna (secura preservada).
+    "werewolf":     {"label": "Lobisomem (grosso anasalado)", "filter": "asetrate=33075,aresample=44100,atempo=1.333,highpass=f=140,equalizer=f=900:width_type=o:width=1.3:g=9,equalizer=f=2500:width_type=o:width=1:g=4,lowpass=f=3600"},
+    # Homem adulto grave e anasalado, voz baixa e seca (sem pitch drop de monstro)
+    "deep_nasal":   {"label": "Masculina grave anasalada (humana)", "filter": "highpass=f=90,equalizer=f=850:width_type=o:width=1.2:g=6,equalizer=f=2500:width_type=o:width=1:g=3,lowpass=f=5200"},
 }
 
 # Motores neurais locais (Épico 6.3): modelos em models/tts/ (gitignored).
@@ -396,6 +401,36 @@ def _try_kokoro_speech(text: str, out_path: Path, resolved: dict[str, Any],
         return None, f"falha Kokoro: {str(e)[:300]}"
 
 
+def _apply_pitch_shift(wav_path: Path, pitch_hz: int, gender: str = "") -> bool:
+    """Desloca o pitch de WAV já sintetizado (Piper/Kokoro ignoram pitch_offset;
+    Edge já aplica no serviço). Preserva a duração via atempo inverso."""
+    if not pitch_hz or not wav_path.exists():
+        return True
+    base = 120.0 if gender == "masculina" else 195.0 if gender == "feminina" else 160.0
+    ratio = max(0.7, min(1.45, (base + float(pitch_hz)) / base))
+    if abs(ratio - 1.0) < 0.01:
+        return True
+    ffmpeg_exe = shutil.which("ffmpeg")
+    if not ffmpeg_exe:
+        return False
+    tmp = wav_path.with_suffix(".pitch.wav")
+    chain = f"asetrate={int(44100 * ratio)},aresample=44100,atempo={1.0 / ratio:.4f}"
+    cmd = [ffmpeg_exe, "-y", "-hide_banner", "-loglevel", "error", "-i", str(wav_path),
+           "-af", chain, "-ar", "44100", "-ac", "1", str(tmp)]
+    try:
+        res = subprocess.run(cmd, capture_output=True, timeout=60)
+        if res.returncode == 0 and tmp.exists() and tmp.stat().st_size > 100:
+            wav_path.unlink()
+            tmp.rename(wav_path)
+            return True
+        print(f"[PITCH SHIFT] erro: {(res.stderr or b'').decode(errors='replace')[-300:]}")
+    except Exception as e:
+        print(f"[PITCH SHIFT] exceção: {e}")
+    if tmp.exists():
+        tmp.unlink(missing_ok=True)
+    return False
+
+
 def generate_neural_speech(
     text: str,
     output_wav: str,
@@ -406,6 +441,7 @@ def generate_neural_speech(
     effect: str | None = None,
     engine: str = "edge",
     voice_model: str = "",
+    pin_voice: bool = False,
 ) -> dict[str, Any]:
     """
     Gera fala neural resolvendo perfil de voz + efeito. `engine` (Épico 6.3):
@@ -430,10 +466,15 @@ def generate_neural_speech(
     temp_mp3 = out_path.with_suffix(".tmp.mp3")
 
     gender = resolved.get("gender") or _GENDER_BY_EDGE_VOICE.get(resolved.get("edge_voice", ""), "")
-    attempts: list[str] = []
-    for cand in [resolved["edge_voice"]] + _FALLBACK_VOICES_BY_GENDER.get(gender, []):
-        if cand and cand not in attempts:
-            attempts.append(cand)
+    if pin_voice:
+        # Consistência de timbre por personagem: só a voz primária (3 tentativas);
+        # nunca substitui por outra voz/engines de fallback.
+        attempts: list[str] = [resolved["edge_voice"]] * 3
+    else:
+        attempts = []
+        for cand in [resolved["edge_voice"]] + _FALLBACK_VOICES_BY_GENDER.get(gender, []):
+            if cand and cand not in attempts:
+                attempts.append(cand)
 
     engine_used: str | None = None
     actual_voice: str | None = None
@@ -452,6 +493,7 @@ def generate_neural_speech(
             engine_used, actual_voice, produced_direct_wav = "piper", voz_real, True
             _normalize_peak_wav(out_path)
             _convert_wav_44100(out_path)
+            _apply_pitch_shift(out_path, int(resolved.get("pitch_hz", 0) or 0), gender)
         else:
             fallback_warning = f"Piper indisponível ({aviso}); tentando Edge."
     elif engine_norm == "kokoro":
@@ -460,6 +502,7 @@ def generate_neural_speech(
             engine_used, actual_voice, produced_direct_wav = "kokoro", voz_real, True
             _normalize_peak_wav(out_path)
             _convert_wav_44100(out_path)
+            _apply_pitch_shift(out_path, int(resolved.get("pitch_hz", 0) or 0), gender)
         else:
             fallback_warning = f"Kokoro indisponível ({aviso}); tentando Edge."
 
@@ -478,7 +521,10 @@ def generate_neural_speech(
                 actual_voice = av
                 break
 
-    if engine_used is None:
+    if engine_used is None and pin_voice:
+        fallback_warning = "pin_voice: voz primária indisponível; nenhuma voz substituta usada (consistência de timbre do personagem)."
+
+    if engine_used is None and not pin_voice:
         # Fallback offline respeitando o gênero
         py_name = _try_pyttsx3(text, out_path, {**resolved, "gender": gender})
         if py_name:
@@ -487,7 +533,7 @@ def generate_neural_speech(
             produced_direct_wav = True
             fallback_warning = "Serviço neural indisponível; usada voz do sistema (pyttsx3) do mesmo gênero."
 
-    if engine_used is None:
+    if engine_used is None and not pin_voice:
         # Último recurso: gTTS (voz feminina padrão — por isso o aviso explícito)
         try:
             from gtts import gTTS

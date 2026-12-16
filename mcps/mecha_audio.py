@@ -46,6 +46,8 @@ from ollama_bridge import (
     generate_audio_blueprint,
     structure_lyrics,
 )
+from orchestra import OrchestraUnavailable
+from orchestra import compose_and_render as _orchestra_render
 from references_service import (
     ingest_references,
     references_count,
@@ -60,6 +62,7 @@ from tts_engine import (
     parse_hz_offset,
     parse_rate_offset,
 )
+from youtube_refs import download_reference as _download_youtube_reference
 
 CONTRACT_VERSION = 1
 try:
@@ -82,11 +85,11 @@ STEM_FILTERS = {
 }
 EMOTION_OFFSETS = {
     "neutral": (0, 0),
-    "happy": (8, 8),
-    "sad": (-8, -10),
-    "angry": (4, 16),
-    "scared": (16, 18),
-    "whisper": (-12, -8),
+    "happy": (4, 8),
+    "sad": (-6, -10),
+    "angry": (3, 16),
+    "scared": (6, 18),
+    "whisper": (-8, -10),
 }
 
 EMOTION_ALIASES = {
@@ -94,6 +97,8 @@ EMOTION_ALIASES = {
     "triste": "sad", "bravo": "angry", "brava": "angry", "raiva": "angry",
     "assustada": "scared", "assustado": "scared", "medo": "scared", "apavorada": "scared",
     "sussurro": "whisper", "sussurrando": "whisper",
+    "decepcionado": "sad", "decepcionada": "sad", "desapontado": "sad",
+    "sonolento": "whisper", "sonolenta": "whisper", "cansado": "whisper", "cansada": "whisper",
 }
 
 DEFAULT_CONFIG: dict[str, Any] = {
@@ -278,6 +283,8 @@ def register_character(data: dict[str, Any]) -> dict[str, Any]:
         "description": str(data.get("description", "") or ""),
         "id": cid,
         "lang": str(data.get("lang", "pt-BR") or "pt-BR"),
+        "tts_engine": str(data.get("tts_engine", "edge") or "edge"),
+        "voice_model": str(data.get("voice_model", "") or ""),
     }
     chars = load_characters()
     for i, c in enumerate(chars):
@@ -525,7 +532,48 @@ def _gen_music_like(item: dict[str, Any], work_dir: Path, progress: Callable, ca
             bp["seed"] = int(seed_in)
         except Exception:
             pass
+    # Voz seca por padrão (feedback de escuta 2026-12-15): reverb/delay do
+    # blueprint são limitados — ambiente molhado só quando o pedido for espaço.
+    try:
+        bp["reverb_mix"] = min(float(bp.get("reverb_mix", 0.25) or 0.0), 0.25)
+    except Exception:
+        bp["reverb_mix"] = 0.25
+    try:
+        bp["delay_mix"] = min(float(bp.get("delay_mix", 0.2) or 0.0), 0.25)
+    except Exception:
+        bp["delay_mix"] = 0.2
+    # Timbres explícitos do manifesto têm prioridade sobre o blueprint do Ollama
+    for _k in ("lead_timbre", "bass_style", "drum_style"):
+        if item.get(_k):
+            bp[_k] = str(item[_k]).lower()
+    if item.get("melody_density") is not None:
+        try:
+            bp["melody_density"] = float(item["melody_density"])
+        except Exception:
+            pass
     _check_cancel(cancel_check)
+
+    # Sprint 6.10: orquestra virtual (partitura por naipe via sfizz+SSO).
+    # Indisponível => fallback DSP/hybrid abaixo com render_warning (nunca finge).
+    render_engine_req = str(item.get("render_engine") or "dsp").strip().lower()
+    if render_engine_req == "orchestra":
+        try:
+            progress(40, "renderizando orquestra (sfizz+SSO)")
+            orch = _orchestra_render(bp, duration, work_dir)
+            bp["render_engine"] = "orchestra"
+            bp["render_actual"] = "orchestra"
+            bp["orchestra"] = orch.get("info")
+            return {
+                "raw_wav": orch["raw_wav"],
+                "blueprint": bp,
+                "seed_used": bp.get("seed"),
+                "render_engine": "orchestra",
+                "stem_wavs": orch.get("stem_wavs") or {},
+                "model_name": bp.get("model_used") or "procedural-fallback",
+            }
+        except OrchestraUnavailable as e:
+            bp["render_warning"] = f"orquestra indisponível ({e}); fallback DSP"
+
     progress(35, "sintetizando música")
     raw = str(Path(work_dir) / "music_raw.wav")
     synthesize_music(bp, duration, raw, out_mid=str(Path(work_dir) / "music.mid"))
@@ -568,6 +616,12 @@ def _gen_sfx_like(item: dict[str, Any], work_dir: Path, progress: Callable, canc
     prompt = str(item.get("prompt") or "")
     duration = float(item.get("duration_s") or 2.0)
     bp = generate_audio_blueprint(prompt=prompt, category="sfx", duration=duration, model=str(item.get("model") or ""))
+    if item.get("sfx_type"):
+        bp["sfx_type"] = str(item["sfx_type"]).lower()
+    try:
+        bp["reverb_mix"] = min(float(bp.get("reverb_mix", 0.15) or 0.0), 0.15)
+    except Exception:
+        bp["reverb_mix"] = 0.15
     _check_cancel(cancel_check)
     progress(35, "sintetizando sfx")
     raw = str(Path(work_dir) / "sfx_raw.wav")
@@ -579,6 +633,10 @@ def _gen_ambience_like(item: dict[str, Any], work_dir: Path, progress: Callable,
     prompt = str(item.get("prompt") or "")
     duration = float(item.get("duration_s") or 60.0)
     bp = generate_audio_blueprint(prompt=prompt, category="ambient", duration=duration, model=str(item.get("model") or ""))
+    try:
+        bp["reverb_mix"] = min(float(bp.get("reverb_mix", 0.3) or 0.0), 0.35)
+    except Exception:
+        bp["reverb_mix"] = 0.3
     _check_cancel(cancel_check)
     progress(35, "sintetizando ambiente")
     raw = str(Path(work_dir) / "ambience_raw.wav")
@@ -619,6 +677,34 @@ def _emotion_offsets(emotion: str) -> tuple[int, int]:
     return EMOTION_OFFSETS[key]
 
 
+def _estimate_word_timings(text: str, start_s: float, end_s: float) -> list[dict[str, Any]]:
+    """
+    Estima o timing de cada palavra dentro de um trecho de voz já sintetizado,
+    alocando a duração do trecho proporcionalmente ao peso silábico aproximado
+    de cada palavra (grupos de vogais). NÃO é saída do engine de TTS: tratar
+    como `estimated_proportional` (legendas/leitura, não karaokê frame-exato).
+    """
+    words = re.findall(r"\S+", text or "")
+    if not words or end_s <= start_s:
+        return []
+
+    def _weight(w: str) -> int:
+        norm = re.sub(r"[^a-zà-ÿ]", "", w.lower())
+        groups = len(re.findall(r"[aeiouáéíóúâêôãõà]+", norm))
+        return max(1, groups) + (1 if len(norm) >= 8 else 0)
+
+    weights = [_weight(w) for w in words]
+    total_w = float(sum(weights))
+    span = float(end_s) - float(start_s)
+    out: list[dict[str, Any]] = []
+    cursor = float(start_s)
+    for i, (w, wt) in enumerate(zip(words, weights)):
+        seg_end = float(end_s) if i == len(words) - 1 else cursor + span * (wt / total_w)
+        out.append({"word": w, "start_s": round(cursor, 3), "end_s": round(seg_end, 3)})
+        cursor = seg_end
+    return out
+
+
 def _gen_voice_like(item: dict[str, Any], work_dir: Path, progress: Callable, cancel_check) -> dict[str, Any]:
     text = str(item.get("text") or "")
     cfg = character_voice_config(
@@ -646,6 +732,7 @@ def _gen_voice_like(item: dict[str, Any], work_dir: Path, progress: Callable, ca
             effect=cfg["effect"] or None,
             engine=str(item.get("tts_engine") or cfg.get("tts_engine") or "edge"),
             voice_model=str(item.get("voice_model") or cfg.get("voice_model") or ""),
+            pin_voice=True,
         )
         if not res.get("ok"):
             raise _err("GENERATION_FAILED", f"TTS falhou no trecho {i + 1}/{len(chunks)}")
@@ -660,7 +747,8 @@ def _gen_voice_like(item: dict[str, Any], work_dir: Path, progress: Callable, ca
         raw = clip_paths[0]
         dur = probe_duration(raw) or 0.0
         timings = [{"text": chunks[0], "start_s": 0.0, "end_s": round(float(dur), 3)}]
-        return {"raw_wav": raw, "blueprint": {"voice_chunks": chunk_meta, "character_id": item.get("character_id"), "emotion": item.get("emotion") or "neutral"}, "seed_used": None, "model_name": chunk_meta[0].get("actual_voice") or "edge-tts", "timings": timings}
+        word_timings = _estimate_word_timings(chunks[0], 0.0, float(dur))
+        return {"raw_wav": raw, "blueprint": {"voice_chunks": chunk_meta, "character_id": item.get("character_id"), "emotion": item.get("emotion") or "neutral"}, "seed_used": None, "model_name": chunk_meta[0].get("actual_voice") or "edge-tts", "timings": timings, "word_timings": word_timings, "timings_kind": "estimated_proportional"}
 
     total = 0.3
     for p in clip_paths:
@@ -671,9 +759,11 @@ def _gen_voice_like(item: dict[str, Any], work_dir: Path, progress: Callable, ca
     if not asm.get("ok"):
         raise _err("GENERATION_FAILED", f"Falha ao unir trechos de voz: {asm.get('error')}")
     timings = []
+    word_timings: list[dict[str, Any]] = []
     for seg, chunk in zip(asm.get("segments", []), chunks):
         timings.append({"text": chunk, "start_s": seg.get("start"), "end_s": seg.get("end")})
-    return {"raw_wav": assembled, "blueprint": {"voice_chunks": chunk_meta, "character_id": item.get("character_id"), "emotion": item.get("emotion") or "neutral"}, "seed_used": None, "model_name": chunk_meta[0].get("actual_voice") or "edge-tts", "timings": timings}
+        word_timings.extend(_estimate_word_timings(chunk, float(seg.get("start") or 0.0), float(seg.get("end") or 0.0)))
+    return {"raw_wav": assembled, "blueprint": {"voice_chunks": chunk_meta, "character_id": item.get("character_id"), "emotion": item.get("emotion") or "neutral"}, "seed_used": None, "model_name": chunk_meta[0].get("actual_voice") or "edge-tts", "timings": timings, "word_timings": word_timings, "timings_kind": "estimated_proportional"}
 
 
 _SECTION_ALIASES = {
@@ -745,6 +835,12 @@ def _gen_song_like(item: dict[str, Any], work_dir: Path, progress: Callable, can
             bp["seed"] = int(item["seed"])
         except Exception:
             pass
+    try:
+        bp["reverb_mix"] = min(float(bp.get("reverb_mix", 0.25) or 0.0), 0.25)
+        bp["delay_mix"] = min(float(bp.get("delay_mix", 0.2) or 0.0), 0.25)
+    except Exception:
+        bp["reverb_mix"] = 0.25
+        bp["delay_mix"] = 0.2
     _check_cancel(cancel_check)
 
     if not character_id:
@@ -772,6 +868,7 @@ def _gen_song_like(item: dict[str, Any], work_dir: Path, progress: Callable, can
             effect=cfg["effect"] or None,
             engine=str(item.get("tts_engine") or cfg.get("tts_engine") or "edge"),
             voice_model=str(item.get("voice_model") or cfg.get("voice_model") or ""),
+            pin_voice=True,
         )
         if not res.get("ok"):
             raise _err("GENERATION_FAILED", f"TTS falhou na seção {sec.get('type')}")
@@ -841,13 +938,19 @@ def _execute_item(resolved: dict[str, Any], work_dir: Path, progress: Callable, 
     for stem in (resolved.get("stems") or []):
         _check_cancel(cancel_check)
         stem_raw = str(work_dir / f"stem_{stem}.wav")
-        _make_stem_raw(gen["raw_wav"], stem, stem_raw)
+        orchestra_stem = (gen.get("stem_wavs") or {}).get(stem)
+        if orchestra_stem:
+            stem_raw = orchestra_stem
+            stem_kind = "orchestra_naipe"
+        else:
+            _make_stem_raw(gen["raw_wav"], stem, stem_raw)
+            stem_kind = "simulated_filter"
         stem_dest = dest.with_name(f"{dest.stem}_{stem}.ogg")
         validate_allowed(stem_dest)
         sexp = _export_final(stem_raw, stem_dest, work_dir, f"stem_{stem}", float(resolved["loudness_lufs"]), bool(resolved.get("loop")))
         stems_report.append({
             "stem": stem,
-            "kind": "simulated_filter",
+            "kind": stem_kind,
             "path": str(stem_dest),
             "loudness_lufs": sexp.get("loudness_lufs"),
             "peak_db": sexp.get("peak_db"),
@@ -879,6 +982,9 @@ def _execute_item(resolved: dict[str, Any], work_dir: Path, progress: Callable, 
     }
     if gen.get("timings") is not None:
         report["timings"] = gen.get("timings")
+    if gen.get("word_timings") is not None:
+        report["word_timings"] = gen.get("word_timings")
+        report["timings_kind"] = gen.get("timings_kind")
     if stems_report:
         report["stems"] = stems_report
     return report
@@ -973,8 +1079,8 @@ def _resolve_item(raw: dict[str, Any], defaults: dict[str, Any], out_root: Path)
             raise _err("INVALID_ITEM", f"Item {item_id}: stems inválidos (use apenas {list(STEM_FILTERS)}).")
 
     render_engine = str(raw.get("render_engine") or dm.get("render_engine") or "dsp").strip().lower()
-    if typ == "music" and render_engine not in ("dsp", "fluidsynth", "hybrid"):
-        raise _err("INVALID_ITEM", f"Item {item_id}: render_engine inválido '{render_engine}' (use dsp|fluidsynth|hybrid).")
+    if typ == "music" and render_engine not in ("dsp", "fluidsynth", "hybrid", "orchestra"):
+        raise _err("INVALID_ITEM", f"Item {item_id}: render_engine inválido '{render_engine}' (use dsp|fluidsynth|hybrid|orchestra).")
     tts_engine = str(raw.get("tts_engine") or dm.get("tts_engine") or "edge").strip().lower()
     if typ in ("voice", "song") and tts_engine not in ("edge", "piper", "kokoro"):
         raise _err("INVALID_ITEM", f"Item {item_id}: tts_engine inválido '{tts_engine}' (use edge|piper|kokoro).")
@@ -1017,6 +1123,11 @@ def _resolve_item(raw: dict[str, Any], defaults: dict[str, Any], out_root: Path)
         "rate_offset": raw.get("rate_offset", "+0%"),
         "mood": raw.get("mood", ""),
         "instruments": raw.get("instruments", ""),
+        "lead_timbre": raw.get("lead_timbre", ""),
+        "bass_style": raw.get("bass_style", ""),
+        "drum_style": raw.get("drum_style", ""),
+        "melody_density": raw.get("melody_density"),
+        "sfx_type": raw.get("sfx_type", ""),
         "model": raw.get("model", ""),
         "bpm": raw.get("bpm"),
         "musical_key": raw.get("musical_key", ""),
@@ -1888,6 +1999,8 @@ def mecha_register_voice(
     rate_offset: str = "+0%",
     description: str = "",
     lang: str = "pt-BR",
+    tts_engine: str = "edge",
+    voice_model: str = "",
 ) -> dict[str, Any]:
     """Cria/atualiza um personagem no elenco (persiste em characters.json)."""
     try:
@@ -1895,8 +2008,61 @@ def mecha_register_voice(
             "id": id, "name": name or id, "voice_profile": voice_profile,
             "voice_effect": voice_effect, "pitch_offset": pitch_offset,
             "rate_offset": rate_offset, "description": description, "lang": lang,
+            "tts_engine": tts_engine, "voice_model": voice_model,
         })
         return {"status": "success", "voice": entry}
+    except MechaError as e:
+        return {"status": "error", "error": e.to_dict()}
+
+
+def download_youtube_reference(
+    url_or_query: str,
+    category: str = "musicas",
+    max_items: int = 1,
+    ingest: bool = True,
+) -> dict[str, Any]:
+    """Baixa referência(s) do YouTube p/ REFERÊNCIAS/<category>/ e (opcional) ingere no RAG."""
+    try:
+        result = _download_youtube_reference(url_or_query, category=category, max_items=max_items)
+    except ValueError as e:
+        raise _err("INVALID_ITEM", str(e))
+    except RuntimeError as e:
+        raise _err("MODEL_UNAVAILABLE", str(e))
+    except Exception as e:
+        raise _err("GENERATION_FAILED", f"Download do YouTube falhou: {str(e)[:500]}")
+    if result.get("count", 0) == 0:
+        raise _err("GENERATION_FAILED", "Nenhum áudio foi baixado do YouTube.")
+    out: dict[str, Any] = {"downloaded": result}
+    if ingest:
+        try:
+            out["ingest"] = ingest_references()
+        except Exception as e:
+            out["ingest_error"] = str(e)[:500]
+    return out
+
+
+@mcp.tool()
+def mecha_download_youtube_reference(
+    url_or_query: str,
+    category: str = "musicas",
+    max_items: int = 1,
+    ingest: bool = True,
+    wait: bool = True,
+    timeout_s: float = 900,
+) -> dict[str, Any]:
+    """
+    Baixa áudio(s) do YouTube p/ REFERÊNCIAS/<musicas|falas|sfx>/ como MP3 e
+    (ingerir=true) atualiza o SQLite RAG via MIR. Aceita URL de vídeo, URL de
+    playlist ou termo de busca (ytsearch). Download roda no worker serial.
+    """
+    def _fn(job_id, progress, cancel_check):
+        progress(20, "baixando referência do YouTube")
+        res = download_youtube_reference(url_or_query, category=category, max_items=max_items, ingest=ingest)
+        progress(90, "referência baixada/indexada")
+        return res
+
+    try:
+        return _submit_and_wait("youtube_ref", _fn, wait=wait, timeout_s=timeout_s)
     except MechaError as e:
         return {"status": "error", "error": e.to_dict()}
 

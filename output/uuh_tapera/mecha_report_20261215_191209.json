@@ -1,0 +1,671 @@
+{
+  "contract_version": 1,
+  "mecha_version": "3.2.1-gender-fix",
+  "manifest_path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\presets\\uuh_tapera.manifest.json",
+  "out_root": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera",
+  "started_at": "2026-12-15T19:05:48-03:00",
+  "finished_at": "2026-12-15T19:12:09-03:00",
+  "total": 12,
+  "ok": 12,
+  "skipped": 0,
+  "failed": 0,
+  "items": [
+    {
+      "id": "music_serra_neblina",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\music\\music_serra_neblina.ogg",
+      "duration_s": 23.3,
+      "loudness_lufs": -16.4,
+      "peak_db": -2.9,
+      "loop_seamless": true,
+      "loop_metrics": {
+        "rms_start": 0.0225,
+        "rms_end": 0.03125,
+        "wrap_jump": 0.00179,
+        "rms_ratio_end_start": 1.389,
+        "seamless": true
+      },
+      "sha256": "e1d93e6e788cc30f6ca7a52c5825e21d7befe87517ebce479146215a6b1d9648",
+      "blueprint": {
+        "category": "music",
+        "genre": "orchestral-electronic",
+        "bpm": 84,
+        "root_note": "D",
+        "scale": "harmonic_minor",
+        "chord_progression": [
+          0,
+          3,
+          5,
+          0
+        ],
+        "lead_timbre": "opera_strings",
+        "bass_style": "driving_8th",
+        "drum_style": "cinematic_boom",
+        "melody_density": 0.35,
+        "brightness_hz": 3000,
+        "reverb_mix": 0.55,
+        "delay_mix": 0.15,
+        "seed": 101,
+        "source": "ollama",
+        "mood_summary": "dark, tense, atmospheric",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "hybrid",
+        "fluidsynth_midi_notes": 165,
+        "soundfont_used": "MuseScore_General.sf2",
+        "render_actual": "hybrid"
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 101,
+      "seed_used": 101,
+      "params_hash": "bafdcf06469e70933c432dbdcb5fb502caad7b938247245fa6bc13b2c88f6e97",
+      "started_at": "2026-12-15T19:05:48-03:00",
+      "finished_at": "2026-12-15T19:08:16-03:00",
+      "elapsed_s": 147.7,
+      "stems": [
+        {
+          "stem": "pad",
+          "kind": "simulated_filter",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\music\\music_serra_neblina_pad.ogg",
+          "loudness_lufs": -16.41,
+          "peak_db": -2.85,
+          "duration_s": 23.3,
+          "loop_seamless": true,
+          "loop_metrics": {
+            "rms_start": 0.02316,
+            "rms_end": 0.03177,
+            "wrap_jump": 0.00201,
+            "rms_ratio_end_start": 1.372,
+            "seamless": true
+          },
+          "sha256": "e14ebdcd8820c474796495512c624c653271cd1043b96b0c2431e38ffda36cf3"
+        },
+        {
+          "stem": "pulse",
+          "kind": "simulated_filter",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\music\\music_serra_neblina_pulse.ogg",
+          "loudness_lufs": -16.39,
+          "peak_db": -1.42,
+          "duration_s": 23.3,
+          "loop_seamless": true,
+          "loop_metrics": {
+            "rms_start": 0.0247,
+            "rms_end": 0.02288,
+            "wrap_jump": 0.00014,
+            "rms_ratio_end_start": 0.926,
+            "seamless": true
+          },
+          "sha256": "88e58c5ff6fee6c6d9bbc8fce8a11f21c71643f831981956129d8befcd6754d4"
+        },
+        {
+          "stem": "motif",
+          "kind": "simulated_filter",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\music\\music_serra_neblina_motif.ogg",
+          "loudness_lufs": -16.41,
+          "peak_db": -1.6,
+          "duration_s": 23.3,
+          "loop_seamless": true,
+          "loop_metrics": {
+            "rms_start": 0.01081,
+            "rms_end": 0.02489,
+            "wrap_jump": 0.00018,
+            "rms_ratio_end_start": 2.301,
+            "seamless": true
+          },
+          "sha256": "48e560b0965c4ba6617d8a3fd4f4ebce97ef4ea3a85a2f06c38853376e3f3ef0"
+        }
+      ]
+    },
+    {
+      "id": "music_tapera_interior",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\music\\music_tapera_interior.ogg",
+      "duration_s": 23.3,
+      "loudness_lufs": -16.07,
+      "peak_db": -4.95,
+      "loop_seamless": true,
+      "loop_metrics": {
+        "rms_start": 0.07734,
+        "rms_end": 0.06697,
+        "wrap_jump": 0.0024,
+        "rms_ratio_end_start": 0.866,
+        "seamless": true
+      },
+      "sha256": "42ec42e37f6db5e9552d4b8bfc6e84795e775fc06f8056080af63cebabe74c9f",
+      "blueprint": {
+        "category": "music",
+        "genre": "horror",
+        "bpm": 72,
+        "root_note": "A",
+        "scale": "phrygian",
+        "chord_progression": [
+          0,
+          5,
+          3,
+          4
+        ],
+        "lead_timbre": "bell_fm",
+        "bass_style": "sustained_sub",
+        "drum_style": "none",
+        "melody_density": 0.3,
+        "brightness_hz": 1500,
+        "reverb_mix": 0.5,
+        "delay_mix": 0.1,
+        "seed": 202,
+        "source": "ollama",
+        "mood_summary": "dreadful, still",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "fluidsynth",
+        "fluidsynth_midi_notes": 48,
+        "soundfont_used": "MuseScore_General.sf2",
+        "render_actual": "fluidsynth"
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 202,
+      "seed_used": 202,
+      "params_hash": "69dd9d815baf7073d73a556a5fd9ca5a4c426d26c66376856d47cd7cdb3f3359",
+      "started_at": "2026-12-15T19:08:16-03:00",
+      "finished_at": "2026-12-15T19:09:06-03:00",
+      "elapsed_s": 49.79,
+      "stems": [
+        {
+          "stem": "pad",
+          "kind": "simulated_filter",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\music\\music_tapera_interior_pad.ogg",
+          "loudness_lufs": -16.14,
+          "peak_db": -4.69,
+          "duration_s": 23.3,
+          "loop_seamless": true,
+          "loop_metrics": {
+            "rms_start": 0.08687,
+            "rms_end": 0.07697,
+            "wrap_jump": 0.00195,
+            "rms_ratio_end_start": 0.886,
+            "seamless": true
+          },
+          "sha256": "1a7a8ff20de4e6c68302bec05fdfe1922a168b63b81bf56da858dc0acb25f3c5"
+        },
+        {
+          "stem": "motif",
+          "kind": "simulated_filter",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\music\\music_tapera_interior_motif.ogg",
+          "loudness_lufs": -16.03,
+          "peak_db": -4.72,
+          "duration_s": 23.3,
+          "loop_seamless": true,
+          "loop_metrics": {
+            "rms_start": 0.03007,
+            "rms_end": 0.05107,
+            "wrap_jump": 0.0007,
+            "rms_ratio_end_start": 1.698,
+            "seamless": true
+          },
+          "sha256": "4d9a8f5f0897813491f10ee51f5eb8ad5e335c844f3153cf3b71a7224482ad12"
+        }
+      ]
+    },
+    {
+      "id": "ambience_floresta_manha",
+      "type": "ambience",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\ambience\\ambience_floresta_manha.ogg",
+      "duration_s": 19.3,
+      "loudness_lufs": -16.1,
+      "peak_db": -1.07,
+      "loop_seamless": true,
+      "loop_metrics": {
+        "rms_start": 0.00203,
+        "rms_end": 0.02992,
+        "wrap_jump": 0.00143,
+        "rms_ratio_end_start": 14.718,
+        "seamless": true
+      },
+      "sha256": "b869914d8c32058cc9233f59af0688056a520683c6f5e836667f4fbe1452b351",
+      "blueprint": {
+        "category": "ambient",
+        "layers": [
+          "forest_birds",
+          "wind"
+        ],
+        "density": 0.7,
+        "brightness_hz": 2000,
+        "reverb_mix": 0.5,
+        "mood": "atmospheric",
+        "source": "ollama",
+        "mood_summary": "Calm and serene",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "seed": 100970
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 303,
+      "seed_used": null,
+      "params_hash": "be53b53692b2ccc1c09f0c16678ab439673b362c1c1ffc2a37ca260d41f34fc2",
+      "started_at": "2026-12-15T19:09:06-03:00",
+      "finished_at": "2026-12-15T19:09:39-03:00",
+      "elapsed_s": 32.72
+    },
+    {
+      "id": "ambience_casa_abandonada",
+      "type": "ambience",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\ambience\\ambience_casa_abandonada.ogg",
+      "duration_s": 19.3,
+      "loudness_lufs": -16.8,
+      "peak_db": -1.37,
+      "loop_seamless": true,
+      "loop_metrics": {
+        "rms_start": 0.00135,
+        "rms_end": 0.01642,
+        "wrap_jump": 0.00124,
+        "rms_ratio_end_start": 12.136,
+        "seamless": true
+      },
+      "sha256": "2b37269cf08d735b1d7c9a1cb1eb1f18f1a37701a728d46530442334142c7a5a",
+      "blueprint": {
+        "category": "ambient",
+        "layers": [
+          "wind",
+          "water_drips",
+          "forest_birds"
+        ],
+        "density": 0.7,
+        "brightness_hz": 1000,
+        "reverb_mix": 0.5,
+        "mood": "atmospheric",
+        "source": "ollama",
+        "mood_summary": "Cold and eerie",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "seed": 461402
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 404,
+      "seed_used": null,
+      "params_hash": "1ab008a6035dd2d1a9b87192aa9e49f1327158b84e211fd0d1024ba8ef9b43e9",
+      "started_at": "2026-12-15T19:09:39-03:00",
+      "finished_at": "2026-12-15T19:10:00-03:00",
+      "elapsed_s": 21.05
+    },
+    {
+      "id": "sfx_heartbeat",
+      "type": "sfx",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\sfx\\sfx_heartbeat.ogg",
+      "duration_s": 2.0,
+      "loudness_lufs": -18.22,
+      "peak_db": -7.22,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "b04718ce808d0ed865412b2c7802636258cd173e531dd30cbb1cd047a1450a72",
+      "blueprint": {
+        "category": "sfx",
+        "sfx_type": "murmur",
+        "material": "default",
+        "intensity": 0.7,
+        "pitch_hz": 80,
+        "repeat_count": 3,
+        "reverb_mix": 0.3,
+        "source": "ollama",
+        "mood_summary": "slow and ominous",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "seed": 459893
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 505,
+      "seed_used": null,
+      "params_hash": "fbdb19bec01b1482ce6b02ea38cefd9beeebe1105bdfdd40a451cbb9397a17d0",
+      "started_at": "2026-12-15T19:10:00-03:00",
+      "finished_at": "2026-12-15T19:10:27-03:00",
+      "elapsed_s": 27.77
+    },
+    {
+      "id": "sfx_porta_rangendo",
+      "type": "sfx",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\sfx\\sfx_porta_rangendo.ogg",
+      "duration_s": 3.0,
+      "loudness_lufs": -18.42,
+      "peak_db": -1.22,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "c3347ed8c56d33402f36e10bfce1eaa7bfae362c58418c4ec4535818070fccb2",
+      "blueprint": {
+        "category": "sfx",
+        "sfx_type": "footsteps",
+        "material": "wood",
+        "intensity": 0.7,
+        "pitch_hz": 120,
+        "repeat_count": 3,
+        "reverb_mix": 0.3,
+        "source": "ollama",
+        "mood_summary": "slow, eerie",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "seed": 350637
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 606,
+      "seed_used": null,
+      "params_hash": "d1f5be96d0c40584a1a694dbac1e572cfc308eba998b8fe27cf88ef90a9f214b",
+      "started_at": "2026-12-15T19:10:27-03:00",
+      "finished_at": "2026-12-15T19:10:45-03:00",
+      "elapsed_s": 17.49
+    },
+    {
+      "id": "sfx_galho_quebrando",
+      "type": "sfx",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\sfx\\sfx_galho_quebrando.ogg",
+      "duration_s": 3.0,
+      "loudness_lufs": -18.43,
+      "peak_db": -1.41,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "f642db45135e1e23c43e9f89bcd5be5e860bae4428a233814ba078086978e91f",
+      "blueprint": {
+        "category": "sfx",
+        "sfx_type": "footsteps",
+        "material": "wood",
+        "intensity": 0.8,
+        "pitch_hz": 1200,
+        "repeat_count": 1,
+        "reverb_mix": 0.2,
+        "source": "ollama",
+        "mood_summary": "dark and eerie",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "seed": 724676
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 707,
+      "seed_used": null,
+      "params_hash": "51c3716b1ee6416b69658969bec9ff02364c8b04336279420c601d0ce9dd08e5",
+      "started_at": "2026-12-15T19:10:45-03:00",
+      "finished_at": "2026-12-15T19:11:02-03:00",
+      "elapsed_s": 17.12
+    },
+    {
+      "id": "fala_narrador_abertura",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\voice\\fala_narrador_abertura.ogg",
+      "duration_s": 6.3,
+      "loudness_lufs": -16.9,
+      "peak_db": -4.36,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "775808e6990f1b480cc7aec4494caff130905f78193e168b3c5aa94987dec636",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "O caminho termina onde a mata fecha. Depois disso, só quem conhece a serra volta.",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "narrador",
+            "effect": "cave",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "narrador",
+        "emotion": "neutral"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "a39d2957a9c0035936269ee6b864c6d9dc7af7030f20926acfc09bea3345c1a4",
+      "started_at": "2026-12-15T19:11:02-03:00",
+      "finished_at": "2026-12-15T19:11:08-03:00",
+      "elapsed_s": 5.56,
+      "timings": [
+        {
+          "text": "O caminho termina onde a mata fecha. Depois disso, só quem conhece a serra volta.",
+          "start_s": 0.0,
+          "end_s": 6.272
+        }
+      ]
+    },
+    {
+      "id": "fala_clara_serra",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\voice\\fala_clara_serra.ogg",
+      "duration_s": 3.1,
+      "loudness_lufs": -16.55,
+      "peak_db": -4.36,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "a005fa575604c768ead46253682250a1c4234623eca79306919e55f722a8e795",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Tem alguém aí? Eu ouvi um barulho estranho atrás da serra.",
+            "engine": "kokoro",
+            "actual_voice": "pf_dora",
+            "profile": "fem_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "clara",
+        "emotion": "assustada"
+      },
+      "model_name": "pf_dora",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "5173296a2e7f520b7f9b394010af2506c4266e31f76d089553c4d4a84aaebfe1",
+      "started_at": "2026-12-15T19:11:08-03:00",
+      "finished_at": "2026-12-15T19:11:15-03:00",
+      "elapsed_s": 7.46,
+      "timings": [
+        {
+          "text": "Tem alguém aí? Eu ouvi um barulho estranho atrás da serra.",
+          "start_s": 0.0,
+          "end_s": 3.077
+        }
+      ]
+    },
+    {
+      "id": "fala_capitao_radio",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\voice\\fala_capitao_radio.ogg",
+      "duration_s": 5.6,
+      "loudness_lufs": -16.96,
+      "peak_db": -3.86,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "e21086b538444e88562cc61b801269c1623046868cf7a75789776265faaf3da6",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Base, aqui é o Capitão. O sinal sumiu depois da porteira. Câmbio.",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_normal",
+            "effect": "radio_static",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "capitao",
+        "emotion": "neutral"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "71cab203e28b47cf284ee0bd05ceb3cae828f745c99f1b57c224708541403a00",
+      "started_at": "2026-12-15T19:11:15-03:00",
+      "finished_at": "2026-12-15T19:11:21-03:00",
+      "elapsed_s": 5.53,
+      "timings": [
+        {
+          "text": "Base, aqui é o Capitão. O sinal sumiu depois da porteira. Câmbio.",
+          "start_s": 0.0,
+          "end_s": 5.573
+        }
+      ]
+    },
+    {
+      "id": "fala_monstro_ameaca",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\voice\\fala_monstro_ameaca.ogg",
+      "duration_s": 2.41,
+      "loudness_lufs": -19.78,
+      "peak_db": -4.46,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "c658a3630be100b44521773abce45892cf421c32a01a60acbde855fa9b6ad0f2",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Corre... a mata já conhece o teu nome.",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "monstro",
+            "effect": "monster",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "monstro",
+        "emotion": "scared"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "a67baaffa6e6669a48f48b3e939beb1f049ed4af3a6d9530491d38abdfd90c0a",
+      "started_at": "2026-12-15T19:11:21-03:00",
+      "finished_at": "2026-12-15T19:11:23-03:00",
+      "elapsed_s": 2.32,
+      "timings": [
+        {
+          "text": "Corre... a mata já conhece o teu nome.",
+          "start_s": 0.0,
+          "end_s": 2.41
+        }
+      ]
+    },
+    {
+      "id": "tema_tapera_cantado",
+      "type": "song",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\music\\tema_tapera_cantado.ogg",
+      "duration_s": 24.0,
+      "loudness_lufs": -15.96,
+      "peak_db": -1.5,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "bc11f2be21d7787f2996f1fb20d13006ce5e082661d7400ad02bc3b5fbb537ee",
+      "blueprint": {
+        "music": {
+          "category": "music",
+          "genre": "folk",
+          "bpm": 75,
+          "root_note": "G",
+          "scale": "pentatonic_major",
+          "chord_progression": [
+            0,
+            4,
+            2,
+            1
+          ],
+          "lead_timbre": "gritty_guitar",
+          "bass_style": "sustained_sub",
+          "drum_style": "folk_perc",
+          "melody_density": 0.3,
+          "brightness_hz": 800,
+          "reverb_mix": 0.4,
+          "delay_mix": 0.2,
+          "seed": 808,
+          "source": "ollama",
+          "mood_summary": "dark and poignant",
+          "model_used": "qwen2.5-coder:7b-instruct-q4_K_M"
+        },
+        "lyric_structure": {
+          "source": "bracket-sections",
+          "loop_from_index": 1,
+          "sections": [
+            {
+              "type": "verse",
+              "text": "Correndo na noite sem parar\nO motor ronca sem parar",
+              "repeat": 1
+            },
+            {
+              "type": "chorus",
+              "text": "Neon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim",
+              "repeat": 1
+            }
+          ],
+          "segments": [
+            {
+              "index": 0,
+              "start": 2.5,
+              "end": 5.401,
+              "duration": 2.901,
+              "type": "verse",
+              "text": "Correndo na noite sem parar\nO motor ronca sem parar"
+            },
+            {
+              "index": 1,
+              "start": 5.901,
+              "end": 9.578,
+              "duration": 3.677,
+              "type": "chorus",
+              "text": "Neon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim"
+            },
+            {
+              "index": 1,
+              "start": 10.078,
+              "end": 13.755,
+              "duration": 3.677,
+              "type": "chorus",
+              "text": "Neon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim"
+            },
+            {
+              "index": 1,
+              "start": 14.255,
+              "end": 17.931,
+              "duration": 3.677,
+              "type": "chorus",
+              "text": "Neon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim"
+            },
+            {
+              "index": 1,
+              "start": 18.431,
+              "end": 22.108,
+              "duration": 3.677,
+              "type": "chorus",
+              "text": "Neon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim"
+            },
+            {
+              "index": 1,
+              "start": 22.608,
+              "end": 24.0,
+              "duration": 1.392,
+              "type": "chorus",
+              "text": "Neon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim"
+            }
+          ],
+          "intro_sec": 2.5
+        },
+        "character_id": "clara"
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 808,
+      "seed_used": 808,
+      "params_hash": "66713fa0a605e906f266cc87787524579d6ff92ae5ac5b735c736068b819dae5",
+      "started_at": "2026-12-15T19:11:23-03:00",
+      "finished_at": "2026-12-15T19:12:09-03:00",
+      "elapsed_s": 46.02
+    }
+  ]
+}

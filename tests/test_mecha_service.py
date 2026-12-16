@@ -129,6 +129,94 @@ class MechaServiceTests(unittest.TestCase):
         for c in svc.load_characters():
             self.assertTrue(c.get("id"), f"sem id: {c}")
 
+    # ---- word timings estimados ---------------------------------------------------
+    def test_pitch_shift_preserves_duration_and_moves_pitch(self):
+        import numpy as np
+        from scipy.io import wavfile
+
+        from tts_engine import _apply_pitch_shift
+
+        sr = 44100
+        t = np.arange(sr) / sr
+        sig = (0.5 * np.sin(2 * np.pi * 150 * t) * 32767).astype(np.int16)
+        p = OUT_ROOT / "sine150.wav"
+        wavfile.write(str(p), sr, sig)
+        self.assertTrue(_apply_pitch_shift(p, 60, "masculina"))
+        sr2, data = wavfile.read(str(p))
+        x = data.astype(float)
+        self.assertAlmostEqual(len(x) / sr2, 1.0, delta=0.08)
+        spectrum = np.abs(np.fft.rfft(x * np.hanning(len(x))))
+        peak_hz = float(np.argmax(spectrum) * sr2 / len(x))
+        self.assertGreater(peak_hz, 180)
+
+    def test_new_sfx_types_produce_audio(self):
+        from audio_engine import synthesize_sfx
+
+        for sfx_type in ("paper_scribble", "soft_steps", "gentle_taps"):
+            out = str(OUT_ROOT / f"{sfx_type}.wav")
+            bp = {"sfx_type": sfx_type, "intensity": 0.8, "reverb_mix": 0.0}
+            synthesize_sfx(bp, 1.0, out)
+            self.assertTrue(Path(out).exists() and Path(out).stat().st_size > 1000, sfx_type)
+
+    def test_werewolf_effect_is_nasal_and_dry(self):
+        from tts_engine import VOICE_EFFECTS
+        chain = VOICE_EFFECTS["werewolf"]["filter"]
+        self.assertIn("equalizer=f=900", chain)
+        self.assertNotIn("aecho", chain)
+        self.assertNotIn("aecho", VOICE_EFFECTS["radio"]["filter"])
+
+    def test_deep_nasal_effect_is_dry_and_nasal(self):
+        from tts_engine import VOICE_EFFECTS
+        chain = VOICE_EFFECTS["deep_nasal"]["filter"]
+        self.assertIn("equalizer=f=850", chain)
+        self.assertNotIn("aecho", chain)
+        self.assertNotIn("asetrate", chain)
+
+    def test_dimitri_theme_manifest_is_all_instrumental(self):
+        manifest = json.loads((PROJECT_ROOT / "presets" / "dimitri_theme.manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(manifest["items"]), 10)
+        for item in manifest["items"]:
+            self.assertEqual(item["type"], "music", item["id"])
+            self.assertEqual(item.get("render_engine"), "orchestra", item["id"])
+            self.assertNotIn("character_id", item)
+            self.assertNotIn("lyrics", item)
+
+    def test_orchestra_score_deterministic_and_valid(self):
+        from orchestra import compose_score
+
+        bp = {"bpm": 118, "root_note": "D", "scale": "minor", "chord_progression": [0, 5, 3, 4],
+              "seed": 1101, "melody_density": 0.45}
+        s1 = compose_score(bp, 20.0)
+        s2 = compose_score(dict(bp), 20.0)
+        self.assertEqual(s1["events_by_naipe"], s2["events_by_naipe"])
+        self.assertGreaterEqual(len(s1["events_by_naipe"]), 6)
+        for naipe, evs in s1["events_by_naipe"].items():
+            for e in evs:
+                self.assertGreaterEqual(e["start_beat"], 0.0, naipe)
+                self.assertTrue(20 <= e["velocity"] <= 122, naipe)
+                self.assertTrue(24 <= e["midi"] <= 100, naipe)
+
+    def test_youtube_source_and_category_validation(self):
+        from youtube_refs import build_source, download_reference
+        self.assertEqual(build_source("dark ambient floresta", 1), "ytsearch1:dark ambient floresta")
+        self.assertEqual(build_source("https://youtube.com/watch?v=x", 1), "https://youtube.com/watch?v=x")
+        with self.assertRaises(ValueError):
+            download_reference("qualquer", category="filmes")
+
+    def test_word_timings_cover_span_monotonic(self):
+        wt = svc._estimate_word_timings("Ola mundo cruel e veloz", 1.0, 5.0)
+        self.assertEqual([w["word"] for w in wt], ["Ola", "mundo", "cruel", "e", "veloz"])
+        self.assertEqual(wt[0]["start_s"], 1.0)
+        self.assertEqual(wt[-1]["end_s"], 5.0)
+        for a, b in zip(wt, wt[1:]):
+            self.assertLessEqual(a["start_s"], a["end_s"])
+            self.assertAlmostEqual(a["end_s"], b["start_s"], places=3)
+
+    def test_word_timings_empty_and_single_word(self):
+        self.assertEqual(svc._estimate_word_timings("", 0.0, 3.0), [])
+        one = svc._estimate_word_timings("Oi", 2.0, 4.5)
+        self.assertEqual(one, [{"word": "Oi", "start_s": 2.0, "end_s": 4.5}])
+
 
 if __name__ == "__main__":
     unittest.main()

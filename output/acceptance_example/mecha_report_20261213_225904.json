@@ -1,0 +1,336 @@
+{
+  "contract_version": 1,
+  "mecha_version": "3.2.1-gender-fix",
+  "manifest_path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\examples\\mecha_manifest.example.json",
+  "out_root": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\acceptance_example",
+  "started_at": "2026-12-13T22:56:21-03:00",
+  "finished_at": "2026-12-13T22:59:04-03:00",
+  "total": 5,
+  "ok": 5,
+  "skipped": 0,
+  "failed": 0,
+  "items": [
+    {
+      "id": "music_serra_mist",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\acceptance_example\\music\\music_serra_mist.ogg",
+      "duration_s": 19.3,
+      "loudness_lufs": -15.52,
+      "peak_db": -3.36,
+      "loop_seamless": false,
+      "loop_metrics": {
+        "rms_start": 0.00374,
+        "rms_end": 0.05339,
+        "wrap_jump": 0.02667,
+        "rms_ratio_end_start": 14.273,
+        "seamless": false
+      },
+      "sha256": "492c7b8604fac1f0312d465563266d644771f1c18de05d2393b761c8ab9c12d5",
+      "blueprint": {
+        "category": "music",
+        "genre": "orchestral-electronic",
+        "bpm": 80,
+        "root_note": "D",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          3,
+          5,
+          6
+        ],
+        "lead_timbre": "opera_strings",
+        "bass_style": "sustained_sub",
+        "drum_style": "cinematic_boom",
+        "melody_density": 0.3,
+        "brightness_hz": 3000,
+        "reverb_mix": 0.5,
+        "delay_mix": 0.2,
+        "seed": 42,
+        "source": "ollama",
+        "mood_summary": "tense and spacious",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M"
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 42,
+      "seed_used": 42,
+      "params_hash": "81579e3b53e667923d61ce8d084f65217c03b3fcab97f2aafb3427a1bf5a9495",
+      "started_at": "2026-12-13T22:56:21-03:00",
+      "finished_at": "2026-12-13T22:57:22-03:00",
+      "elapsed_s": 60.25,
+      "stems": [
+        {
+          "stem": "pad",
+          "kind": "simulated_filter",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\acceptance_example\\music\\music_serra_mist_pad.ogg",
+          "loudness_lufs": -15.54,
+          "peak_db": -2.92,
+          "duration_s": 19.3,
+          "loop_seamless": false,
+          "loop_metrics": {
+            "rms_start": 0.00379,
+            "rms_end": 0.05445,
+            "wrap_jump": 0.02611,
+            "rms_ratio_end_start": 14.382,
+            "seamless": false
+          },
+          "sha256": "b332a37b84c15546f52091ae6a4b479a6262e77492d7f431370e4b2d9f9d2e9d"
+        },
+        {
+          "stem": "pulse",
+          "kind": "simulated_filter",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\acceptance_example\\music\\music_serra_mist_pulse.ogg",
+          "loudness_lufs": -16.08,
+          "peak_db": -0.99,
+          "duration_s": 19.3,
+          "loop_seamless": true,
+          "loop_metrics": {
+            "rms_start": 0.00294,
+            "rms_end": 0.00978,
+            "wrap_jump": 0.01379,
+            "rms_ratio_end_start": 3.327,
+            "seamless": true
+          },
+          "sha256": "90cde4067539e01c7e6b65138e477f77e8ef26dc08defa6fd6d61e9fe64d3a10"
+        },
+        {
+          "stem": "motif",
+          "kind": "simulated_filter",
+          "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\acceptance_example\\music\\music_serra_mist_motif.ogg",
+          "loudness_lufs": -15.48,
+          "peak_db": -1.53,
+          "duration_s": 19.3,
+          "loop_seamless": false,
+          "loop_metrics": {
+            "rms_start": 0.00335,
+            "rms_end": 0.03343,
+            "wrap_jump": 0.00699,
+            "rms_ratio_end_start": 9.993,
+            "seamless": false
+          },
+          "sha256": "7ce2ddd852b3441a31244978a7ae4720b9f983298b221374d1988bd6d26d1f2d"
+        }
+      ]
+    },
+    {
+      "id": "sfx_heartbeat",
+      "type": "sfx",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\acceptance_example\\sfx\\sfx_heartbeat.ogg",
+      "duration_s": 1.5,
+      "loudness_lufs": -18.27,
+      "peak_db": -8.08,
+      "loop_seamless": false,
+      "loop_metrics": {
+        "rms_start": 0.0081,
+        "rms_end": 0.06438,
+        "wrap_jump": 0.0013,
+        "rms_ratio_end_start": 7.945,
+        "seamless": false
+      },
+      "sha256": "c215197e2c4e4d38247b29aea1e66922c3ba937d2ca5ec106ec34b39167a6059",
+      "blueprint": {
+        "category": "sfx",
+        "sfx_type": "murmur",
+        "material": "default",
+        "intensity": 0.8,
+        "pitch_hz": 60,
+        "repeat_count": 4,
+        "reverb_mix": 0.3,
+        "source": "ollama",
+        "mood_summary": "slow deep heartbeat",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "seed": 445173
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 7,
+      "seed_used": null,
+      "params_hash": "1d5cc36362e166016e9ecf2fbca2df18cd4ef6aa3b2294abff9f57ce850891f9",
+      "started_at": "2026-12-13T22:57:22-03:00",
+      "finished_at": "2026-12-13T22:57:47-03:00",
+      "elapsed_s": 25.07
+    },
+    {
+      "id": "ambience_floresta",
+      "type": "ambience",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\acceptance_example\\ambience\\ambience_floresta.ogg",
+      "duration_s": 14.3,
+      "loudness_lufs": -16.1,
+      "peak_db": -1.41,
+      "loop_seamless": false,
+      "loop_metrics": {
+        "rms_start": 0.00161,
+        "rms_end": 0.03454,
+        "wrap_jump": 0.02889,
+        "rms_ratio_end_start": 21.473,
+        "seamless": false
+      },
+      "sha256": "38c9089dae98558042226ff11236d92092a4741a47a42195c87266c31897a425",
+      "blueprint": {
+        "category": "ambient",
+        "layers": [
+          "forest_birds",
+          "wind"
+        ],
+        "density": 0.7,
+        "brightness_hz": 1500,
+        "reverb_mix": 0.5,
+        "mood": "atmospheric",
+        "source": "ollama",
+        "mood_summary": "Calm and serene",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "seed": 626135
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "bbd2b5d77f9b443226b7ab7fa989616a8d0fa95519569948a021e854cbabbc85",
+      "started_at": "2026-12-13T22:57:47-03:00",
+      "finished_at": "2026-12-13T22:58:03-03:00",
+      "elapsed_s": 16.52
+    },
+    {
+      "id": "fala_clara_01",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\acceptance_example\\voice\\fala_clara_01.ogg",
+      "duration_s": 3.3,
+      "loudness_lufs": -15.89,
+      "peak_db": -5.06,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "9357ae78d7b53718255ffee91cc406715557b00a907138cfc01f1c70ed67bd65",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Tem alguém aí? Eu ouvi um barulho estranho atrás da serra.",
+            "engine": "edge-tts",
+            "actual_voice": "pt-BR-ThalitaMultilingualNeural",
+            "profile": "fem_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "clara",
+        "emotion": "assustada"
+      },
+      "model_name": "pt-BR-ThalitaMultilingualNeural",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "f0dd617c6b8c6b7d1e7d914cca7df3c88d263152d25a379485fabd4bbe216aef",
+      "started_at": "2026-12-13T22:58:03-03:00",
+      "finished_at": "2026-12-13T22:58:09-03:00",
+      "elapsed_s": 6.0,
+      "timings": [
+        {
+          "text": "Tem alguém aí? Eu ouvi um barulho estranho atrás da serra.",
+          "start_s": 0.0,
+          "end_s": 3.288
+        }
+      ]
+    },
+    {
+      "id": "tema_cantado",
+      "type": "song",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\acceptance_example\\music\\tema_cantado.ogg",
+      "duration_s": 20.0,
+      "loudness_lufs": -15.83,
+      "peak_db": -1.32,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "fa80be728f6338c6b2e3fdcd9f5a0ae474a41f0dbf246fc3cfc082d3278542e7",
+      "blueprint": {
+        "music": {
+          "category": "music",
+          "genre": "synthwave",
+          "bpm": 130,
+          "root_note": "C#",
+          "scale": "phrygian",
+          "chord_progression": [
+            0,
+            2,
+            3,
+            0
+          ],
+          "lead_timbre": "gritty_guitar",
+          "bass_style": "driving_8th",
+          "drum_style": "industrial_heavy",
+          "melody_density": 0.75,
+          "brightness_hz": 2000,
+          "reverb_mix": 0.3,
+          "delay_mix": 0.2,
+          "seed": 456385,
+          "source": "ollama",
+          "mood_summary": "dark and intense",
+          "model_used": "qwen2.5-coder:7b-instruct-q4_K_M"
+        },
+        "lyric_structure": {
+          "source": "bracket-sections",
+          "loop_from_index": 1,
+          "sections": [
+            {
+              "type": "verse",
+              "text": "Correndo na noite sem parar\nO motor ronca sem parar",
+              "repeat": 1
+            },
+            {
+              "type": "chorus",
+              "text": "Neon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim",
+              "repeat": 1
+            }
+          ],
+          "segments": [
+            {
+              "index": 0,
+              "start": 1.846,
+              "end": 5.23,
+              "duration": 3.384,
+              "type": "verse",
+              "text": "Correndo na noite sem parar\nO motor ronca sem parar"
+            },
+            {
+              "index": 1,
+              "start": 5.73,
+              "end": 10.266,
+              "duration": 4.536,
+              "type": "chorus",
+              "text": "Neon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim"
+            },
+            {
+              "index": 1,
+              "start": 10.766,
+              "end": 15.302,
+              "duration": 4.536,
+              "type": "chorus",
+              "text": "Neon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim"
+            },
+            {
+              "index": 1,
+              "start": 15.802,
+              "end": 20.0,
+              "duration": 4.198,
+              "type": "chorus",
+              "text": "Neon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim"
+            }
+          ],
+          "intro_sec": 1.8461538461538463
+        },
+        "character_id": "clara"
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": 456385,
+      "params_hash": "0fe3039c3def7f2203f3cd10ef3499ef6057ae1f767a2c5be797034061ea3c3a",
+      "started_at": "2026-12-13T22:58:09-03:00",
+      "finished_at": "2026-12-13T22:59:04-03:00",
+      "elapsed_s": 54.46
+    }
+  ]
+}

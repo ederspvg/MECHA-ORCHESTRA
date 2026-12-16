@@ -1,0 +1,52 @@
+{
+  "wolf_dimitri_01": {
+    "params_hash": "c84d8b61dbf83be0ea695869d7650aa93e21a5a1657911952e2f770973e2fa2a",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_voice_test\\voice\\wolf_dimitri_01.ogg",
+    "sha256": "5f3c74f3ac8f691232bf375bc0d0fc8e0f8ada919c43f4333acbf2e8b0aa5727",
+    "duration_s": 1.115374,
+    "loudness_lufs": -16.54,
+    "peak_db": -4.63,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T22:04:31-03:00"
+  },
+  "wolf_dimitri_02": {
+    "params_hash": "3e1a1e5e9987558523cf93822928be80a39fab7e1716d74bb1f5763ed3acee24",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_voice_test\\voice\\wolf_dimitri_02.ogg",
+    "sha256": "3a0e3d58ebe5a03100556f9f1fb1032b36a184d7603cd3897fe2ac70f52a2fb8",
+    "duration_s": 2.506916,
+    "loudness_lufs": -18.45,
+    "peak_db": -4.06,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T22:04:34-03:00"
+  },
+  "wolf_dimitri_03": {
+    "params_hash": "3ec66546d70955569c1b1d1342ddb96e4278a64e21628730db99b9dfc9a8d500",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_voice_test\\voice\\wolf_dimitri_03.ogg",
+    "sha256": "fd518cd2379471f122bb71cf98363210cbdf8b25fe254d4eac8d9adab4df9bf6",
+    "duration_s": 1.327732,
+    "loudness_lufs": -16.06,
+    "peak_db": -4.55,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T22:04:36-03:00"
+  },
+  "wolf_dimitri_04": {
+    "params_hash": "678b33115c4a6b18f02ad538fbd915d3032a2400f345744e2362269df9c12975",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_voice_test\\voice\\wolf_dimitri_04.ogg",
+    "sha256": "0d5677032ec89b4c7eaa510a115bd706720638dcea917240f25b27982419717a",
+    "duration_s": 1.345102,
+    "loudness_lufs": -17.85,
+    "peak_db": -4.0,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T22:04:37-03:00"
+  },
+  "wolf_dimitri_05": {
+    "params_hash": "aed23bb3526fd98253d3a4ba44767f894e73425a8ccabac1908310e41f5d539b",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_voice_test\\voice\\wolf_dimitri_05.ogg",
+    "sha256": "047ad852945dcb2fbcc365bcba1816ff5ee99d9b3f13517c5c960fcb2a2ddd47",
+    "duration_s": 3.8,
+    "loudness_lufs": -16.5,
+    "peak_db": -4.19,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T22:04:39-03:00"
+  }
+}

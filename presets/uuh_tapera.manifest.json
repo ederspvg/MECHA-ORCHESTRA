@@ -88,7 +88,7 @@
       "character_id": "narrador",
       "text": "O caminho termina onde a mata fecha. Depois disso, só quem conhece a serra volta.",
       "emotion": "neutral",
-      "voice_effect": "cave",
+      "voice_effect": "clean",
       "tts_engine": "piper",
       "voice_model": "pt_BR-cadu-medium"
     },

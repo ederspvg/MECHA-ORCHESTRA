@@ -1,0 +1,126 @@
+{
+  "contract_version": 1,
+  "generated_from": "mecha_report_20261215_234053.json",
+  "items": [
+    {
+      "id": "dimitri_wolf_exploracao",
+      "type": "music",
+      "path": "dimitri_wolf_exploracao.ogg",
+      "duration_s": 39.3,
+      "loudness_lufs": -15.95,
+      "peak_db": -1.55,
+      "loop": true,
+      "loop_seamless": true,
+      "seed_used": 1101,
+      "sha256": "85e4535ed9785ced2a555cd970bbb26ddf7751048ee2692894fbe702ffe90202"
+    },
+    {
+      "id": "dimitri_jungle_misterio",
+      "type": "music",
+      "path": "dimitri_jungle_misterio.ogg",
+      "duration_s": 39.3,
+      "loudness_lufs": -16.0,
+      "peak_db": -3.61,
+      "loop": true,
+      "loop_seamless": true,
+      "seed_used": 1102,
+      "sha256": "5c2613526d252f2aacf29b5deb87fa5bd74915d70c780ecf2d1d11eb39cfd5e8"
+    },
+    {
+      "id": "dimitri_jaguar_acao",
+      "type": "music",
+      "path": "dimitri_jaguar_acao.ogg",
+      "duration_s": 30.0,
+      "loudness_lufs": -16.02,
+      "peak_db": -2.85,
+      "loop": false,
+      "loop_seamless": false,
+      "seed_used": 1103,
+      "sha256": "347235b5d33f435ce5e210b42428f53c13a59bef4825c868f578e7851a92cb86"
+    },
+    {
+      "id": "dimitri_animal_instinto",
+      "type": "music",
+      "path": "dimitri_animal_instinto.ogg",
+      "duration_s": 29.3,
+      "loudness_lufs": -16.01,
+      "peak_db": -2.49,
+      "loop": true,
+      "loop_seamless": true,
+      "seed_used": 1104,
+      "sha256": "693fbce60b3402d9fe9c3b317373b2d348c8695ebf04c6d4cbf283f8377e44b3"
+    },
+    {
+      "id": "dimitri_feral_perseguicao",
+      "type": "music",
+      "path": "dimitri_feral_perseguicao.ogg",
+      "duration_s": 30.0,
+      "loudness_lufs": -15.95,
+      "peak_db": -1.38,
+      "loop": false,
+      "loop_seamless": false,
+      "seed_used": 1105,
+      "sha256": "b5ecb4114190c9915d7909c01a9436ad266886fc2dc4531f88b5790f13ee5691"
+    },
+    {
+      "id": "dimitri_dark_gemini",
+      "type": "music",
+      "path": "dimitri_dark_gemini.ogg",
+      "duration_s": 34.3,
+      "loudness_lufs": -15.91,
+      "peak_db": -1.49,
+      "loop": true,
+      "loop_seamless": true,
+      "seed_used": 1106,
+      "sha256": "e3be844d9db94f30910cde8f86060949e20feab98a6120a5127f62e21c9e0e35"
+    },
+    {
+      "id": "dimitri_blood_moon",
+      "type": "music",
+      "path": "dimitri_blood_moon.ogg",
+      "duration_s": 39.3,
+      "loudness_lufs": -15.99,
+      "peak_db": -3.39,
+      "loop": true,
+      "loop_seamless": true,
+      "seed_used": 1107,
+      "sha256": "d9410d93ed3fc1a7e7a77ee7550a280c49eec21807887e15c5a58d645b953348"
+    },
+    {
+      "id": "dimitri_moonlight_calma",
+      "type": "music",
+      "path": "dimitri_moonlight_calma.ogg",
+      "duration_s": 44.3,
+      "loudness_lufs": -15.87,
+      "peak_db": -1.68,
+      "loop": true,
+      "loop_seamless": true,
+      "seed_used": 1108,
+      "sha256": "c9ae795f7033d66f6b16e214cfac67d164ec8ec956945a2210a6afea461e9687"
+    },
+    {
+      "id": "dimitri_wolf_uivo",
+      "type": "music",
+      "path": "dimitri_wolf_uivo.ogg",
+      "duration_s": 30.0,
+      "loudness_lufs": -15.94,
+      "peak_db": -1.53,
+      "loop": false,
+      "loop_seamless": false,
+      "seed_used": 1109,
+      "sha256": "027199088d868406be375003bd7eb42085b4852d2454c0f556ea5a2eb350b302"
+    },
+    {
+      "id": "dimitri_selva_final",
+      "type": "music",
+      "path": "dimitri_selva_final.ogg",
+      "duration_s": 44.3,
+      "loudness_lufs": -15.99,
+      "peak_db": -2.82,
+      "loop": true,
+      "loop_seamless": true,
+      "seed_used": 1110,
+      "sha256": "8a287f5cf7309f0130ef5d6e53844bd427eee7ace4bacdcd5bc1dd541cf1c174"
+    }
+  ]
+}

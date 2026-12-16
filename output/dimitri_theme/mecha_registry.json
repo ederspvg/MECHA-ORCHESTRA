@@ -1,0 +1,102 @@
+{
+  "dimitri_wolf_exploracao": {
+    "params_hash": "e3807a8282f34a66dae003cdaa04f332aecb32df62dc7767efbb04a38bfe730f",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_wolf_exploracao.ogg",
+    "sha256": "85e4535ed9785ced2a555cd970bbb26ddf7751048ee2692894fbe702ffe90202",
+    "duration_s": 39.3,
+    "loudness_lufs": -15.95,
+    "peak_db": -1.55,
+    "loop_seamless": true,
+    "updated_at": "2026-12-15T23:31:21-03:00"
+  },
+  "dimitri_jungle_misterio": {
+    "params_hash": "9b251c3ab6da108b123cb015b0bdf85b1435160d2c145549e1524d9c23baed79",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_jungle_misterio.ogg",
+    "sha256": "5c2613526d252f2aacf29b5deb87fa5bd74915d70c780ecf2d1d11eb39cfd5e8",
+    "duration_s": 39.3,
+    "loudness_lufs": -16.0,
+    "peak_db": -3.61,
+    "loop_seamless": true,
+    "updated_at": "2026-12-15T23:32:16-03:00"
+  },
+  "dimitri_jaguar_acao": {
+    "params_hash": "e0b23dd561bd96c9a6ff0c69019f88cc269124f48633e4c7988e65ee68e7314a",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_jaguar_acao.ogg",
+    "sha256": "347235b5d33f435ce5e210b42428f53c13a59bef4825c868f578e7851a92cb86",
+    "duration_s": 30.0,
+    "loudness_lufs": -16.02,
+    "peak_db": -2.85,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T23:33:07-03:00"
+  },
+  "dimitri_animal_instinto": {
+    "params_hash": "8987f6fd5b32842376d150ea8835731ee2b1f3784419270ed5e73efa02d596ae",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_animal_instinto.ogg",
+    "sha256": "693fbce60b3402d9fe9c3b317373b2d348c8695ebf04c6d4cbf283f8377e44b3",
+    "duration_s": 29.3,
+    "loudness_lufs": -16.01,
+    "peak_db": -2.49,
+    "loop_seamless": true,
+    "updated_at": "2026-12-15T23:34:02-03:00"
+  },
+  "dimitri_feral_perseguicao": {
+    "params_hash": "0b84cf99039f949d5065f774e1df5482e4f5606d7320a9e90ab5f91727ac472b",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_feral_perseguicao.ogg",
+    "sha256": "b5ecb4114190c9915d7909c01a9436ad266886fc2dc4531f88b5790f13ee5691",
+    "duration_s": 30.0,
+    "loudness_lufs": -15.95,
+    "peak_db": -1.38,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T23:34:59-03:00"
+  },
+  "dimitri_dark_gemini": {
+    "params_hash": "b9d1dad24d6aee0f5eb6c381d61c08114dc2d0b81957495e4d225c514438d98e",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_dark_gemini.ogg",
+    "sha256": "e3be844d9db94f30910cde8f86060949e20feab98a6120a5127f62e21c9e0e35",
+    "duration_s": 34.3,
+    "loudness_lufs": -15.91,
+    "peak_db": -1.49,
+    "loop_seamless": true,
+    "updated_at": "2026-12-15T23:35:57-03:00"
+  },
+  "dimitri_blood_moon": {
+    "params_hash": "844bf15b5a5848ea71e9aace035758cb83a2f9a7c70225d10d3fc5291427b7a2",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_blood_moon.ogg",
+    "sha256": "d9410d93ed3fc1a7e7a77ee7550a280c49eec21807887e15c5a58d645b953348",
+    "duration_s": 39.3,
+    "loudness_lufs": -15.99,
+    "peak_db": -3.39,
+    "loop_seamless": true,
+    "updated_at": "2026-12-15T23:37:27-03:00"
+  },
+  "dimitri_moonlight_calma": {
+    "params_hash": "4fd8005caa58128b52b5cc8d1df95fe0b255256ee168259159140a72db7f9147",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_moonlight_calma.ogg",
+    "sha256": "c9ae795f7033d66f6b16e214cfac67d164ec8ec956945a2210a6afea461e9687",
+    "duration_s": 44.3,
+    "loudness_lufs": -15.87,
+    "peak_db": -1.68,
+    "loop_seamless": true,
+    "updated_at": "2026-12-15T23:39:05-03:00"
+  },
+  "dimitri_wolf_uivo": {
+    "params_hash": "9eddf3bc43af95f11da318030c8ff8c44bda08999f7467d4576d1c93e40db36e",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_wolf_uivo.ogg",
+    "sha256": "027199088d868406be375003bd7eb42085b4852d2454c0f556ea5a2eb350b302",
+    "duration_s": 30.0,
+    "loudness_lufs": -15.94,
+    "peak_db": -1.53,
+    "loop_seamless": false,
+    "updated_at": "2026-12-15T23:39:54-03:00"
+  },
+  "dimitri_selva_final": {
+    "params_hash": "63bb08aaa36b219bde0dbc79b64d89f3f5b2e2df5d2018f0396867818bb88a4d",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_selva_final.ogg",
+    "sha256": "8a287f5cf7309f0130ef5d6e53844bd427eee7ace4bacdcd5bc1dd541cf1c174",
+    "duration_s": 44.3,
+    "loudness_lufs": -15.99,
+    "peak_db": -2.82,
+    "loop_seamless": true,
+    "updated_at": "2026-12-15T23:40:53-03:00"
+  }
+}

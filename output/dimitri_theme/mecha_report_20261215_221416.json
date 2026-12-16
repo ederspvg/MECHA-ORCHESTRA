@@ -1,0 +1,715 @@
+{
+  "contract_version": 1,
+  "mecha_version": "3.2.1-gender-fix",
+  "manifest_path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\presets\\dimitri_theme.manifest.json",
+  "out_root": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme",
+  "started_at": "2026-12-15T22:04:42-03:00",
+  "finished_at": "2026-12-15T22:14:16-03:00",
+  "total": 10,
+  "ok": 10,
+  "skipped": 0,
+  "failed": 0,
+  "items": [
+    {
+      "id": "dimitri_wolf_exploracao",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_wolf_exploracao.ogg",
+      "duration_s": 39.3,
+      "loudness_lufs": -16.15,
+      "peak_db": -1.62,
+      "loop_seamless": true,
+      "loop_metrics": {
+        "rms_start": 0.02634,
+        "rms_end": 0.02579,
+        "wrap_jump": 0.00073,
+        "rms_ratio_end_start": 0.979,
+        "seamless": true
+      },
+      "sha256": "a60451cc4dd6394bc795729b08632a2c656a434400f540cfd353daca00cf2f74",
+      "blueprint": {
+        "category": "music",
+        "genre": "electronic",
+        "bpm": 118,
+        "root_note": "D",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          5,
+          6,
+          4
+        ],
+        "lead_timbre": "pluck_harp",
+        "bass_style": "syncopated_arp",
+        "drum_style": "techno_4x4",
+        "melody_density": 0.63,
+        "brightness_hz": 2200,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.25,
+        "seed": 1101,
+        "source": "fallback",
+        "ollama_error": "llama-server process no longer running: exit status 1 ggml_backend_cpu_buffer_type_alloc_buffer: failed to allocate buffer of size 3121348608\nggml_backend_buft_alloc_buffer_n_default: failed to allocate CPU_REPACK buffer of size 3121348608\nerror loading model: unable to allocate CPU_REPACK buffer (status code: 500)",
+        "render_engine": "hybrid",
+        "fluidsynth_midi_notes": 387,
+        "soundfont_used": "MuseScore_General.sf2",
+        "render_actual": "hybrid"
+      },
+      "model_name": "procedural-fallback",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1101,
+      "seed_used": 1101,
+      "params_hash": "7a8924bb25fe0b099e102aa29d27c203397e25ee64928795d4ae81f56d652e8b",
+      "started_at": "2026-12-15T22:04:42-03:00",
+      "finished_at": "2026-12-15T22:04:54-03:00",
+      "elapsed_s": 11.67
+    },
+    {
+      "id": "dimitri_jungle_misterio",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_jungle_misterio.ogg",
+      "duration_s": 39.3,
+      "loudness_lufs": -16.19,
+      "peak_db": -1.32,
+      "loop_seamless": true,
+      "loop_metrics": {
+        "rms_start": 0.03863,
+        "rms_end": 0.02644,
+        "wrap_jump": 0.0004,
+        "rms_ratio_end_start": 0.685,
+        "seamless": true
+      },
+      "sha256": "e35c4e9871798f1ac2031eae46d010bf38eeaffcb005a69159905c6d5625afc7",
+      "blueprint": {
+        "category": "music",
+        "genre": "electro-pop",
+        "bpm": 115,
+        "root_note": "A",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          5,
+          3,
+          4
+        ],
+        "lead_timbre": "saw_lead",
+        "bass_style": "driving_8th",
+        "drum_style": "industrial_heavy",
+        "melody_density": 0.75,
+        "brightness_hz": 2500,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.2,
+        "seed": 1102,
+        "source": "ollama",
+        "mood_summary": "dark, intense, pulsing, cinematic, night journey",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "hybrid",
+        "fluidsynth_midi_notes": 398,
+        "soundfont_used": "MuseScore_General.sf2",
+        "render_actual": "hybrid"
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1102,
+      "seed_used": 1102,
+      "params_hash": "61bd47bc8dca4a2edf56aec94b7d8dd9c10e0ddc8627c005ceda32df723eab9a",
+      "started_at": "2026-12-15T22:04:54-03:00",
+      "finished_at": "2026-12-15T22:06:24-03:00",
+      "elapsed_s": 89.75
+    },
+    {
+      "id": "dimitri_jaguar_acao",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_jaguar_acao.ogg",
+      "duration_s": 30.0,
+      "loudness_lufs": -16.07,
+      "peak_db": -1.76,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "31006f1adec5301b0cdbe091b041a23fbce8670eeac31f7122f71428aa478064",
+      "blueprint": {
+        "category": "music",
+        "genre": "electro-pop",
+        "bpm": 125,
+        "root_note": "E",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          2,
+          5,
+          6
+        ],
+        "lead_timbre": "saw_lead",
+        "bass_style": "sustained_sub",
+        "drum_style": "industrial_heavy",
+        "melody_density": 0.75,
+        "brightness_hz": 3000,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.2,
+        "seed": 1103,
+        "source": "ollama",
+        "mood_summary": "Misterioso, pulsante, noturno",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "dsp",
+        "render_actual": "dsp"
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1103,
+      "seed_used": 1103,
+      "params_hash": "c15787785df0cb13b540274ef3938f2eae567599e72e408933e37af30f8eca96",
+      "started_at": "2026-12-15T22:06:24-03:00",
+      "finished_at": "2026-12-15T22:07:22-03:00",
+      "elapsed_s": 57.78
+    },
+    {
+      "id": "dimitri_animal_instinto",
+      "type": "song",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_animal_instinto.ogg",
+      "duration_s": 30.0,
+      "loudness_lufs": -15.97,
+      "peak_db": -1.17,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "2ae92886b6d68f01ae12c257b7c8a5764e1b2ea052b6f5e18c91aaeba036ff35",
+      "blueprint": {
+        "music": {
+          "category": "music",
+          "genre": "electro-pop",
+          "bpm": 119,
+          "root_note": "D",
+          "scale": "minor",
+          "chord_progression": [
+            0,
+            2,
+            5,
+            7
+          ],
+          "lead_timbre": "saw_lead",
+          "bass_style": "bass_house",
+          "drum_style": "industrial_heavy",
+          "melody_density": 0.75,
+          "brightness_hz": 2000,
+          "reverb_mix": 0.25,
+          "delay_mix": 0.2,
+          "seed": 1104,
+          "source": "ollama",
+          "mood_summary": "Sombrio, pulsante, noturno",
+          "model_used": "qwen2.5-coder:7b-instruct-q4_K_M"
+        },
+        "lyric_structure": {
+          "source": "bracket-sections",
+          "loop_from_index": 1,
+          "sections": [
+            {
+              "type": "verse",
+              "text": "Animal no peito, faro na trilha\nA lua chama e nao da pra fugir",
+              "repeat": 1
+            },
+            {
+              "type": "chorus",
+              "text": "Instinct que corre no sangue\nAnimal que nao se doma\nDark Gemini acordando\nSob a lua que me chama",
+              "repeat": 1
+            }
+          ],
+          "segments": [
+            {
+              "index": 0,
+              "start": 2.017,
+              "end": 5.136,
+              "duration": 3.119,
+              "type": "verse",
+              "text": "Animal no peito, faro na trilha\nA lua chama e nao da pra fugir"
+            },
+            {
+              "index": 1,
+              "start": 5.636,
+              "end": 10.539,
+              "duration": 4.904,
+              "type": "chorus",
+              "text": "Instinct que corre no sangue\nAnimal que nao se doma\nDark Gemini acordando\nSob a "
+            },
+            {
+              "index": 1,
+              "start": 11.039,
+              "end": 15.943,
+              "duration": 4.904,
+              "type": "chorus",
+              "text": "Instinct que corre no sangue\nAnimal que nao se doma\nDark Gemini acordando\nSob a "
+            },
+            {
+              "index": 1,
+              "start": 16.443,
+              "end": 21.347,
+              "duration": 4.904,
+              "type": "chorus",
+              "text": "Instinct que corre no sangue\nAnimal que nao se doma\nDark Gemini acordando\nSob a "
+            },
+            {
+              "index": 1,
+              "start": 21.847,
+              "end": 26.75,
+              "duration": 4.904,
+              "type": "chorus",
+              "text": "Instinct que corre no sangue\nAnimal que nao se doma\nDark Gemini acordando\nSob a "
+            },
+            {
+              "index": 1,
+              "start": 27.25,
+              "end": 30.0,
+              "duration": 2.75,
+              "type": "chorus",
+              "text": "Instinct que corre no sangue\nAnimal que nao se doma\nDark Gemini acordando\nSob a "
+            }
+          ],
+          "intro_sec": 2.0168067226890756
+        },
+        "character_id": "clara_lopez"
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1104,
+      "seed_used": 1104,
+      "params_hash": "ddad7007777adf0a9c4cdf89895e1a000cffb0113b260841c023543f7eed05d7",
+      "started_at": "2026-12-15T22:07:22-03:00",
+      "finished_at": "2026-12-15T22:08:39-03:00",
+      "elapsed_s": 77.13
+    },
+    {
+      "id": "dimitri_feral_perseguicao",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_feral_perseguicao.ogg",
+      "duration_s": 30.0,
+      "loudness_lufs": -15.96,
+      "peak_db": -1.94,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "23502bc7b88c072008ffb60d1b7f7a296fe5f54113b6d5efe1469fecee5a09a5",
+      "blueprint": {
+        "category": "music",
+        "genre": "electronic",
+        "bpm": 124,
+        "root_note": "C#",
+        "scale": "phrygian",
+        "chord_progression": [
+          0,
+          2,
+          5,
+          3
+        ],
+        "lead_timbre": "saw_lead",
+        "bass_style": "driving_8th",
+        "drum_style": "industrial_heavy",
+        "melody_density": 0.85,
+        "brightness_hz": 2500,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.25,
+        "seed": 1105,
+        "source": "ollama",
+        "mood_summary": "Feral, intense, pulsating",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "dsp",
+        "render_actual": "dsp"
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1105,
+      "seed_used": 1105,
+      "params_hash": "3314153f13094ecd65b4297a9f5020daca06b9762ea6a0646a2df1e633a83872",
+      "started_at": "2026-12-15T22:08:39-03:00",
+      "finished_at": "2026-12-15T22:09:31-03:00",
+      "elapsed_s": 52.32
+    },
+    {
+      "id": "dimitri_dark_gemini",
+      "type": "song",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_dark_gemini.ogg",
+      "duration_s": 35.0,
+      "loudness_lufs": -16.19,
+      "peak_db": -1.02,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "4cf9d0c77e2103c81e5a2a5d0135c0515ceb43acfaa3523839441753ec5044ef",
+      "blueprint": {
+        "music": {
+          "category": "music",
+          "genre": "electronic",
+          "bpm": 118,
+          "root_note": "D",
+          "scale": "minor",
+          "chord_progression": [
+            0,
+            2,
+            5,
+            3
+          ],
+          "lead_timbre": "saw_lead",
+          "bass_style": "power_chord",
+          "drum_style": "techno_4x4",
+          "melody_density": 0.8,
+          "brightness_hz": 1000,
+          "reverb_mix": 0.25,
+          "delay_mix": 0.2,
+          "seed": 1106,
+          "source": "ollama",
+          "mood_summary": "dark, pulsating, atmospheric",
+          "model_used": "qwen2.5-coder:7b-instruct-q4_K_M"
+        },
+        "lyric_structure": {
+          "source": "bracket-sections",
+          "loop_from_index": 1,
+          "sections": [
+            {
+              "type": "verse",
+              "text": "Duas sombras no espelho da mata\nQuem sou eu quando a lua se levanta",
+              "repeat": 1
+            },
+            {
+              "type": "chorus",
+              "text": "Dark Gemini dentro de mim\nMetade homem, metade instinct\nA noite me chama pelo nome\nE eu nao consigo fugir",
+              "repeat": 1
+            }
+          ],
+          "segments": [
+            {
+              "index": 0,
+              "start": 2.034,
+              "end": 5.509,
+              "duration": 3.475,
+              "type": "verse",
+              "text": "Duas sombras no espelho da mata\nQuem sou eu quando a lua se levanta"
+            },
+            {
+              "index": 1,
+              "start": 6.009,
+              "end": 11.693,
+              "duration": 5.684,
+              "type": "chorus",
+              "text": "Dark Gemini dentro de mim\nMetade homem, metade instinct\nA noite me chama pelo no"
+            },
+            {
+              "index": 1,
+              "start": 12.193,
+              "end": 17.878,
+              "duration": 5.684,
+              "type": "chorus",
+              "text": "Dark Gemini dentro de mim\nMetade homem, metade instinct\nA noite me chama pelo no"
+            },
+            {
+              "index": 1,
+              "start": 18.378,
+              "end": 24.062,
+              "duration": 5.684,
+              "type": "chorus",
+              "text": "Dark Gemini dentro de mim\nMetade homem, metade instinct\nA noite me chama pelo no"
+            },
+            {
+              "index": 1,
+              "start": 24.562,
+              "end": 30.247,
+              "duration": 5.684,
+              "type": "chorus",
+              "text": "Dark Gemini dentro de mim\nMetade homem, metade instinct\nA noite me chama pelo no"
+            },
+            {
+              "index": 1,
+              "start": 30.747,
+              "end": 35.0,
+              "duration": 4.253,
+              "type": "chorus",
+              "text": "Dark Gemini dentro de mim\nMetade homem, metade instinct\nA noite me chama pelo no"
+            }
+          ],
+          "intro_sec": 2.0338983050847457
+        },
+        "character_id": "clara_lopez"
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1106,
+      "seed_used": 1106,
+      "params_hash": "15b6418e137a0ff8b968f67ce5408c500e2dbbe6cfec2d53947ec38361e8784b",
+      "started_at": "2026-12-15T22:09:31-03:00",
+      "finished_at": "2026-12-15T22:10:34-03:00",
+      "elapsed_s": 62.39
+    },
+    {
+      "id": "dimitri_blood_moon",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_blood_moon.ogg",
+      "duration_s": 39.3,
+      "loudness_lufs": -16.21,
+      "peak_db": -2.23,
+      "loop_seamless": true,
+      "loop_metrics": {
+        "rms_start": 0.02947,
+        "rms_end": 0.02717,
+        "wrap_jump": 0.00084,
+        "rms_ratio_end_start": 0.922,
+        "seamless": true
+      },
+      "sha256": "c45ae23aaf96774ebd8bc3100dc2307d8cd3be6ba1ee9afee7ff07eac726f58a",
+      "blueprint": {
+        "category": "music",
+        "genre": "electro-pop",
+        "bpm": 118,
+        "root_note": "D",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          5,
+          3,
+          4
+        ],
+        "lead_timbre": "saw_lead",
+        "bass_style": "driving_8th",
+        "drum_style": "industrial_heavy",
+        "melody_density": 0.85,
+        "brightness_hz": 1200,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.25,
+        "seed": 1107,
+        "source": "ollama",
+        "mood_summary": "Dark, pulsating, intense",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "hybrid",
+        "fluidsynth_midi_notes": 403,
+        "soundfont_used": "MuseScore_General.sf2",
+        "render_actual": "hybrid"
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1107,
+      "seed_used": 1107,
+      "params_hash": "1ab98f4979bd187a88e794d7582b54d8734fd9c563404c2c5587154caedeb092",
+      "started_at": "2026-12-15T22:10:34-03:00",
+      "finished_at": "2026-12-15T22:11:29-03:00",
+      "elapsed_s": 55.22
+    },
+    {
+      "id": "dimitri_moonlight_calma",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_moonlight_calma.ogg",
+      "duration_s": 44.3,
+      "loudness_lufs": -16.2,
+      "peak_db": -2.45,
+      "loop_seamless": true,
+      "loop_metrics": {
+        "rms_start": 0.0224,
+        "rms_end": 0.02346,
+        "wrap_jump": 0.0011,
+        "rms_ratio_end_start": 1.048,
+        "seamless": true
+      },
+      "sha256": "501dd100fdc2587e90adee705778d88b304fbdac2123b9b9e44f455cd10ad645",
+      "blueprint": {
+        "category": "music",
+        "genre": "electro-pop",
+        "bpm": 116,
+        "root_note": "C",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          4,
+          5,
+          2
+        ],
+        "lead_timbre": "saw_lead",
+        "bass_style": "driving_8th",
+        "drum_style": "none",
+        "melody_density": 0.75,
+        "brightness_hz": 2500,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.2,
+        "seed": 1108,
+        "source": "ollama",
+        "mood_summary": "dark, pulsating, cinematic",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "hybrid",
+        "fluidsynth_midi_notes": 173,
+        "soundfont_used": "MuseScore_General.sf2",
+        "render_actual": "hybrid"
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1108,
+      "seed_used": 1108,
+      "params_hash": "9908b7bd2725ce484e99bb1892f4596a49b43b1ebadf60291b0283d9bc93e776",
+      "started_at": "2026-12-15T22:11:29-03:00",
+      "finished_at": "2026-12-15T22:12:25-03:00",
+      "elapsed_s": 56.45
+    },
+    {
+      "id": "dimitri_wolf_uivo",
+      "type": "song",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_wolf_uivo.ogg",
+      "duration_s": 30.0,
+      "loudness_lufs": -16.1,
+      "peak_db": -1.42,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "427021ca1551b13896c16ec2f80754c6a66cecb41b60a9b5b533a16de3aade87",
+      "blueprint": {
+        "music": {
+          "category": "music",
+          "genre": "electro-pop",
+          "bpm": 122,
+          "root_note": "G",
+          "scale": "minor",
+          "chord_progression": [
+            0,
+            3,
+            5,
+            6
+          ],
+          "lead_timbre": "saw_lead",
+          "bass_style": "driving_8th",
+          "drum_style": "techno_4x4",
+          "melody_density": 0.85,
+          "brightness_hz": 2000,
+          "reverb_mix": 0.25,
+          "delay_mix": 0.2,
+          "seed": 1109,
+          "source": "ollama",
+          "mood_summary": "Dark, intense, electronic, cinematic",
+          "model_used": "qwen2.5-coder:7b-instruct-q4_K_M"
+        },
+        "lyric_structure": {
+          "source": "bracket-sections",
+          "loop_from_index": 1,
+          "sections": [
+            {
+              "type": "verse",
+              "text": "Ouve o chamado na montanha\nO vento traz o meu nome",
+              "repeat": 1
+            },
+            {
+              "type": "chorus",
+              "text": "Wolf, wolf, uivando pra lua\nAnimal, instinct, sem coleira\nBlood Moon queimando no ceu\nE a selva inteira me espera",
+              "repeat": 1
+            }
+          ],
+          "segments": [
+            {
+              "index": 0,
+              "start": 1.967,
+              "end": 4.61,
+              "duration": 2.643,
+              "type": "verse",
+              "text": "Ouve o chamado na montanha\nO vento traz o meu nome"
+            },
+            {
+              "index": 1,
+              "start": 5.11,
+              "end": 10.766,
+              "duration": 5.656,
+              "type": "chorus",
+              "text": "Wolf, wolf, uivando pra lua\nAnimal, instinct, sem coleira\nBlood Moon queimando n"
+            },
+            {
+              "index": 1,
+              "start": 11.266,
+              "end": 16.922,
+              "duration": 5.656,
+              "type": "chorus",
+              "text": "Wolf, wolf, uivando pra lua\nAnimal, instinct, sem coleira\nBlood Moon queimando n"
+            },
+            {
+              "index": 1,
+              "start": 17.422,
+              "end": 23.078,
+              "duration": 5.656,
+              "type": "chorus",
+              "text": "Wolf, wolf, uivando pra lua\nAnimal, instinct, sem coleira\nBlood Moon queimando n"
+            },
+            {
+              "index": 1,
+              "start": 23.578,
+              "end": 29.233,
+              "duration": 5.656,
+              "type": "chorus",
+              "text": "Wolf, wolf, uivando pra lua\nAnimal, instinct, sem coleira\nBlood Moon queimando n"
+            },
+            {
+              "index": 1,
+              "start": 29.733,
+              "end": 30.0,
+              "duration": 0.267,
+              "type": "chorus",
+              "text": "Wolf, wolf, uivando pra lua\nAnimal, instinct, sem coleira\nBlood Moon queimando n"
+            }
+          ],
+          "intro_sec": 1.9672131147540983
+        },
+        "character_id": "clara_lopez"
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1109,
+      "seed_used": 1109,
+      "params_hash": "5bee885f2236d77500646c658e78138f3b4b14046f3f5c6079c19ed98ec9d9f7",
+      "started_at": "2026-12-15T22:12:25-03:00",
+      "finished_at": "2026-12-15T22:13:23-03:00",
+      "elapsed_s": 58.0
+    },
+    {
+      "id": "dimitri_selva_final",
+      "type": "music",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_theme\\music\\dimitri_selva_final.ogg",
+      "duration_s": 44.3,
+      "loudness_lufs": -15.91,
+      "peak_db": -1.39,
+      "loop_seamless": true,
+      "loop_metrics": {
+        "rms_start": 0.00281,
+        "rms_end": 0.01223,
+        "wrap_jump": 9e-05,
+        "rms_ratio_end_start": 4.349,
+        "seamless": true
+      },
+      "sha256": "cd9f139850aecebdc008053b08aeb9a4300711015081a0be62069c72c934647f",
+      "blueprint": {
+        "category": "music",
+        "genre": "electronic",
+        "bpm": 120,
+        "root_note": "A",
+        "scale": "minor",
+        "chord_progression": [
+          0,
+          2,
+          5,
+          7
+        ],
+        "lead_timbre": "saw_lead",
+        "bass_style": "driving_8th",
+        "drum_style": "industrial_heavy",
+        "melody_density": 0.8,
+        "brightness_hz": 3500,
+        "reverb_mix": 0.25,
+        "delay_mix": 0.2,
+        "seed": 1110,
+        "source": "ollama",
+        "mood_summary": "dark, pulsating, intense",
+        "model_used": "qwen2.5-coder:7b-instruct-q4_K_M",
+        "render_engine": "dsp",
+        "render_actual": "dsp"
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 1110,
+      "seed_used": 1110,
+      "params_hash": "2ff23fc8636406f79dcc97093bcd36ba12020581ec945ef5495f1a2b55cbc168",
+      "started_at": "2026-12-15T22:13:23-03:00",
+      "finished_at": "2026-12-15T22:14:16-03:00",
+      "elapsed_s": 52.99
+    }
+  ]
+}

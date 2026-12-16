@@ -323,7 +323,7 @@ def mix_vocal_with_music(
         "[1:a]aresample=44100,aformat=sample_fmts=fltp,asplit=2[vmain][vside];"
         "[gmusic][vside]sidechaincompress=threshold=0.015:ratio=8:attack=15:release=280:makeup=1[ducked];"
         f"[ducked]volume={float(music_duck_volume):.2f}[mvol];"
-        f"[vmain]volume={float(vocal_volume):.2f},aecho=0.85:0.75:160:0.22[vfin];"
+        f"[vmain]volume={float(vocal_volume):.2f}[vfin];"
         "[mvol][vfin]amix=inputs=2:duration=first:normalize=0:dropout_transition=0,"
         "alimiter=limit=0.95[out]"
     )

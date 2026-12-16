@@ -18,48 +18,48 @@
 - [x] Instalar `uv` nesta máquina (0.13.15 via WinGet; hardlink em `WinGet\Links` porque o symlink exigia admin) e rodar `uv sync` — Python **3.12.16** em `.venv` + `uv.lock` gerado (incluir `uv.lock` no commit)
 - [x] Rodar `uv run pytest` — **13/13 passed** (41,94 s, pytest 9.2.0, Python 3.12.16)
 - [~] `uv run ruff check` **vermelho no baseline legado**: 336 erros pré-existentes (UP006×175, BLE001×52, UP045×39, UP035×17, S110×16, I001×13, PLW1510×10, F401×6…); em `--select E,F`: E501×328, E402×29 (hack `sys.path` intencional em `mcps/`), F401×6, F841×2. Nenhum código alterado só para lint. Perfil E/F definido e verde na tarefa **6.0.1** (Épico 6); aplicar `--fix` das regras expandidas com pytest de regressão na **6.0.2**
-- [ ] Auditoria acústica matemática dos geradores atuais (NaN/RMS/Peak/loop) — nenhum áudio gerado validado nesta montagem
+- [x] Auditoria acústica matemática dos geradores atuais (NaN/RMS/Peak/loop) — executada nas Sprints 6.0.3/6.5 (`audit_batch.py` 12/12; revalidada nesta máquina em 2026-12-15 no re-render UUH-TAPERA)
 - [x] Commit local da Primeira Montagem **feito** (`32bc4d1`, 2026-12-14); **push não feito** — aguarda aprovação explícita (gate humano)
 
 ## Épico 1 — TTS Neural (falas realistas em CPU)
 - [~] TTS atual via Edge (Microsoft) com perfis por gênero/espessura e correção v3.2.1-gender-fix (`tts_engine.py`: Antonio/Francisca/ThalitaMultilingual + reservas pt-PT) e FX por filtro FFmpeg (`clean|radio|cave|robot|monster|fina`)
 - [~] Fallback documentado: retry mesmo gênero → pyttsx3 offline → gTTS, com `fallback_warning` (`README_API.md`)
-- [ ] Piper TTS (`piper-tts`/`onnxruntime`, MIT) offline em pt-BR — modelos em `models/tts/` (gitignored)
-- [ ] Kokoro-82M (`kokoro-onnx`, Apache-2.0) como alternativa expressiva
-- [ ] Pós-processamento vocal DSP ampliado (rádio VHF, reverb de galeria, pitch/formant) integrado à API/MCP
-- [ ] Timings word-level (hoje são por trecho/frase — limitação honesta já documentada)
+- [x] Piper TTS (`piper-tts`/`onnxruntime`) offline em pt-BR — modelos em `models/tts/` (gitignored) — executado na Sprint 6.3.2/6.3.4 (licença do pacote corrigida p/ GPL-3.0 em [UPD-009])
+- [x] Kokoro-82M (`kokoro-onnx`, Apache-2.0) como alternativa expressiva — executado na Sprint 6.3.2/6.3.5
+- [x] Pós-processamento vocal DSP ampliado (rádio VHF, reverb de galeria, pitch/formant) integrado à API/MCP — executado na Sprint 6.3.6 (`radio_static`/`entity_mod` + FX existentes)
+- [x] Timings word-level **estimados proporcionais** (`word_timings`/`estimated_proportional` no MCP voice, por peso silábico dentro de cada trecho; não são fornecidos pelo engine) — 2026-12-15, testes em `tests/test_mecha_service.py`
 
 ## Épico 2 — REFERÊNCIAS/ + MIR + SQLite RAG (anti-plágio)
 - [x] Estrutura vazia criada: `REFERÊNCIAS/{musicas,falas,sfx}/` + `REFERÊNCIAS/README.md` (originais fora do Git)
 - [x] Catálogo portátil criado vazio: `reference_library/schemas_catalog.jsonl` (0 registros)
-- [ ] Extrator MIR (`librosa`/`scipy`/`mutagen`): bpm, onset_density, key_scale, pitch_class_hist, chord_markov_matrix, HPSS, centroid, sub_bass_ratio, mfcc_summary, ADSR
-- [ ] Ingestão incremental com hash SHA-256 (pula já indexados) via CLI/endpoint
-- [ ] Banco `data/reference_library.sqlite` (tabela + FTS5 + `embedding_vec`) com rebuild automático a partir do `.jsonl`
-- [ ] Busca RAG híbrida Top-K (FTS5 + cosseno NumPy; embedding Ollama `nomic-embed-text` ou fallback TF-IDF)
-- [ ] Taxonomia completa por schema: `categoria`, `genero`, `estilo`, `clima`, `instrumentos_inferidos`, `voz_perfil`
-- [ ] Testes de rebuild `.jsonl` → SQLite e de busca RAG (`audio-qa-acoustician`)
+- [x] Extrator MIR (`librosa`/`scipy`/`mutagen`): bpm, onset_density, key_scale, pitch_class_hist, chord_markov_matrix, HPSS, centroid, sub_bass_ratio, mfcc_summary, ADSR — executado na Sprint 6.1.3
+- [x] Ingestão incremental com hash SHA-256 (pula já indexados) via CLI/endpoint — executado na Sprint 6.1.6/6.1.7
+- [x] Banco `data/reference_library.sqlite` (tabela + FTS5 + `embedding_vec`) com rebuild automático a partir do `.jsonl` — executado na Sprint 6.1.5/6.1.8
+- [x] Busca RAG híbrida Top-K (FTS5 + cosseno NumPy; embedding Ollama `nomic-embed-text` ou fallback TF-IDF) — executado na Sprint 6.1.9 (cosseno sobre vetor acústico MIR)
+- [x] Taxonomia completa por schema: `categoria`, `genero`, `estilo`, `clima`, `instrumentos_inferidos`, `voz_perfil` — executado na Sprint 6.1.2/6.1.4
+- [x] Testes de rebuild `.jsonl` → SQLite e de busca RAG (`audio-qa-acoustician`) — executado na Sprint 6.1 (testes em `tests/test_references_service.py`)
 
 ## Épico 3 — Combinador Híbrido Ollama + SoundFonts `.sf2`/FluidSynth
 - [~] Planejador atual: `ollama_bridge.py` gera blueprint; sem RAG e sem fallback RAG→manifesto ainda
-- [ ] Combinação/interpolação de schemas Top-K via Ollama local (ex.: `qwen2.5:7b`) com fallback 100% determinístico offline, emitindo `mecha_manifest.json` inédito
-- [ ] Alinhar `DEFAULT_MODEL` do `ollama_bridge.py` aos modelos realmente instalados (ver `UPDATE.MD` [UPD-003])
-- [ ] `fluidsynth` no PATH + `pyfluidsynth` nas dependências (ausentes nesta máquina/deps)
-- [ ] SoundFonts livres CC0/MIT em `soundfonts/` (download local via instalador; nunca commitados)
-- [ ] Render MIDI inédito via FluidSynth misturado a texturas DSP da raiz (assinatura própria, sem plágio)
+- [x] Combinação/interpolação de schemas Top-K via Ollama local (ex.: `qwen2.5:7b`) com fallback 100% determinístico offline, emitindo `mecha_manifest.json` inédito — executado na Sprint 6.2.2/6.2.3
+- [x] Alinhar `DEFAULT_MODEL` do `ollama_bridge.py` aos modelos realmente instalados (ver `UPDATE.MD` [UPD-003]) — executado na Sprint 6.2.1 (`resolve_ollama_model`)
+- [x] `fluidsynth` no PATH + `pyfluidsynth` nas dependências — executado na Sprint 6.2.4 (binário oficial v2.6.4 pinado)
+- [x] SoundFonts livres CC0/MIT em `soundfonts/` (download local via instalador; nunca commitados) — executado na Sprint 6.2.5 (MuseScore_General MIT)
+- [x] Render MIDI inédito via FluidSynth misturado a texturas DSP da raiz (assinatura própria, sem plágio) — executado na Sprint 6.2.6/6.2.7
 
 ## Épico 4 — Ponte Audacity / API / Godot
 - [x] Contrato web real preservado (`app.py`): `GET /api/health`, `GET /api/voice-profiles`, `GET|POST /api/characters`, `POST /api/characters/delete`, `GET /api/tracks`, `POST /api/generate`, `POST /api/generate-dialogue`, `POST /api/mix`, `POST /api/export-godot`
 - [x] Contrato MCP real preservado (`README_API.md`): `mecha_health`, `mecha_generate_{music,sfx,ambience,voice,song}`, `mecha_batch`, `mecha_job_status`, `mecha_cancel_job`, `mecha_list_voices`, `mecha_register_voice`, `mecha_selftest`
 - [x] Exportação `.ogg` Vorbis 44,1 kHz com relatório/proveniência e idempotência por `params_hash` (`mcps/mecha_audio.py`)
-- [ ] Rotas novas `/references/ingest` e `/references/compose` (planejadas na skill `mecha-api-godot-bridge`; ainda não existem — não confundir com as rotas atuais)
-- [ ] Macros Nyquist (`.ny`) para Audacity (eco de galeria, fita K7, rádio) — ponte opcional, nunca bloqueante
-- [ ] Auxiliar `mod-script-pipe` do Audacity com aviso limpo quando inativo
-- [ ] Contrato de saída Godot 4 formalizado para `AudioDirector.gd` (ver `CONTRATOS_ENGINES.md`)
+- [x] Rotas novas `/references/ingest` e `/references/compose` (planejadas na skill `mecha-api-godot-bridge`) — executadas como `/api/references/*` (decisão D2 da Sprint 6.1/6.2)
+- [x] Macros Nyquist (`.ny`) para Audacity (eco de galeria, fita K7, rádio) — executado na Sprint 6.4.1 (ponte opcional, nunca bloqueante)
+- [x] Auxiliar `mod-script-pipe` do Audacity com aviso limpo quando inativo — executado na Sprint 6.4.2 (detector não-bloqueante)
+- [x] Contrato de saída Godot 4 formalizado para `AudioDirector.gd` (ver `CONTRATOS_ENGINES.md` §6 + `audio_manifest.json` da Sprint 6.5.7)
 
 ## Épico 5 — Presets de Jogos (começando por UUH-TAPERA)
 - [x] Template agnóstico reutilizável (`examples/mecha_manifest.example.json`)
-- [ ] Criar pasta `presets/` (planejada; não criada na montagem para não simular estrutura inexistente)
-- [ ] `presets/uuh_tapera.manifest.json` exportando `.ogg` + `audio_manifest.json`
+- [x] Criar pasta `presets/` — executado na Sprint 6.5
+- [x] `presets/uuh_tapera.manifest.json` exportando `.ogg` + `audio_manifest.json` — executado nas Sprints 6.5.2/6.5.7
 - [ ] Presets adicionais por jogo/projeto consumidor, sempre via manifesto versionado
 
 ---
@@ -112,5 +112,35 @@
 - [x] 6.5.3 Validação via `validate_manifest_file` + CLI `--validate-manifest` (schema + resolução + personagens existentes) → 12/12 válidos; testes em `tests/test_uuh_preset.py` (incl. personagem inexistente ⇒ exit 1)
 - [x] 6.5.4 Render em lote via CLI p/ `output/uuh_tapera/` → **12/12 ok** (relatório `mecha_report_final.json` mescla rerender `--only --force` da ambiência); proveniência em `mecha_provenance.jsonl`/registry
 - [x] 6.5.5 Auditoria acústica por item via `audit_batch.py` (NaN/RMS/Peak/seam de loop no OGG decodificado + loudness medido do relatório) → **12/12 aprovados** após micro-fade de borda de 100 ms no `_make_loopable` (falhas iniciais de seam 0,02–0,22 corrigidas e re-renderizadas)
-- [~] 6.5.6 **Gate de escuta do Mestre PENDENTE** (ele testa tudo no final, conforme sua instrução); ajustes só via novos params/seeds + `--only --force`
+- [~] 6.5.6 **Gate de escuta do Mestre PENDENTE** (ele testa tudo no final, conforme sua instrução); ajustes só via novos params/seeds + `--only --force` — **áudios re-renderizados nesta máquina em 2026-12-15** (`output/uuh_tapera/`, auditoria 12/12) e prontos p/ escuta
 - [x] 6.5.7 Entrega pronta p/ Godot: `.ogg` em `output/uuh_tapera/**` + `audio_manifest.json` (id→path/duração/loudness/peak/loop/seamless/seed/sha256) gerado pelo `audit_batch.py`; copiar p/ pasta do jogo via `export_to_godot_folder`/allowed_roots quando ele apontar o destino
+
+### Sprint 6.6 — Escuta do Mestre, vozes secas, elenco UUH e referências do YouTube (2026-12-15)
+- [x] 6.6.1 Vozes secas por padrão: removido `aecho` do efeito `radio` e da mixagem vocal da música cantada (`mix_vocal_with_music`); reverb de blueprint limitado (música/cancão ≤0,25, ambiente ≤0,35, SFX ≤0,15) no serviço MCP; preset UUH com narrador `cave`→`clean` (eco só em cena/efeito explícito: caverna, monstro, entidade)
+- [x] 6.6.2 Elenco UUH registrado em `characters.json` (9 personagens com ids da lore + variante `dimitri_besta`; **Raimundo mudo** = sem falas, só cues não-verbais) e lote de teste `presets/uuh_cast_test.manifest.json` renderizado 43/43 (8 falantes × 5 falas Piper/Kokoro/Edge + 3 cues do Raimundo) em `output/uuh_cast_test/`
+- [x] 6.6.3 Fixes de ambiente uv: `edge-tts`/`pyttsx3`/`gtts` declarados no `pyproject.toml` (fallback Edge estava sem pacote no `.venv`) e stdout UTF-8 na CLI (nomes com emoji/acentos quebram cp1252)
+- [x] 6.6.4 `DEFAULT_REFS_DIR` resolvendo a pasta real `REFERÊNCIAS/` (o alias ASCII apontava p/ pasta inexistente — ingestão varria zero arquivos) + excerpt MIR de 60s por arquivo (duração total preservada no schema)
+- [x] 6.6.5 Ingestão das referências locais do Mestre: **72 MP3s** em `REFERÊNCIAS/musicas/` indexados 72/72 no SQLite RAG (catálogo `.jsonl` exportado); busca RAG validada (top hit *EPIC Forest Battle* 152 BPM/D major)
+- [x] 6.6.6 Download de referências do YouTube (`youtube_refs.py` + tool MCP `mecha_download_youtube_reference` + CLI `--youtube-reference`): URL única, playlist (primeiros N) ou busca; MP3 192k em `REFERÊNCIAS/<categoria>/` + ingestão incremental — provado com busca "Eivor Helvegen" (403s, indexado)
+- [x] 6.6.7 Re-render seco das vozes do preset UUH (`--only` nas 4 falas + tema cantado, `--force`) + reauditoria 12/12 (`audio_manifest.json` integral restaurado)
+
+### Sprint 6.7 — Consistência de timbre por personagem, vozes extras e cues do Raimundo (2026-12-15)
+- [x] 6.7.1 Pitch pós-síntese p/ Piper/Kokoro (`_apply_pitch_shift` asetrate+atempo; antes os motores locais ignoravam `pitch_offset`) + emoções com pitch reduzido (medo +6Hz etc.) — timbre estável por personagem entre falas
+- [x] 6.7.2 `pin_voice` em voz/cancão via MCP: só a voz primária do personagem (retries nela), sem troca silenciosa de timbre/fallback de gênero divergente
+- [x] 6.7.3 Elenco UUH v2 (idades/personalidades): Clara jovem (`pf_dora` pitch+), Lucrécia mais velha/grave/lenta (`fem_idosa` Francisca travada), Dimitri (Piper jeff), Luiz (Piper faber), Samir (Edge Antonio grave/lento), Sylvie (Kokoro `ff_siwis` francês), Kitsune (`af_heart` + máscara rádio) — lote `presets/uuh_cast_test.manifest.json` re-renderizado **43/43** em `output/uuh_cast_test/`
+- [x] 6.7.4 Vozes Piper pt-BR `jeff`/`faber` (medium, CC0) baixadas com SHA pinado no `fetch_piper_voices.py`; timbres Kokoro de outros idiomas (54 no pacote) utilizáveis sobre fonemas pt-BR
+- [x] 6.7.5 Cues não-verbais dedicados p/ Raimundo (mudo): SFX `paper_scribble`/`soft_steps`/`gentle_taps` em `audio_engine.py` + campo `sfx_type` no manifesto (antes caíam em batidas/cliques genéricos)
+- [x] 6.7.6 YouTube retestado com nova busca ("Heilung Anoana", 300s, MP3 em `REFERÊNCIAS/musicas/` + ingestão incremental 74 no catálogo) e RAG/compose validados sobre o acervo real (72 locais + downloads)
+
+### Sprint 6.8 — Voz lobisomem do Dimitri + playlist temática e 10 músicas do personagem (2026-12-15)
+- [x] 6.8.1 Efeito `werewolf` em `VOICE_EFFECTS` (pitch p/ baixo + ressonâncias nasais 900/2500Hz, sem eco) — F0 medido 146→105 Hz; 5 falas-teste do Dimitri (lento/grosso/anasalado) em `output/dimitri_voice_test/` via `presets/dimitri_wolf_voice_test.manifest.json`; **vozes do YouTube NÃO baixadas** (MIR não cria timbre — só estatísticas; timbre vem de DSP)
+- [x] 6.8.2 Playlist do Mestre: IDs `PLX4kIjZ9iyKY` inexistente no YouTube (sondado) → baixadas pela lista de 20 títulos fornecida (18/20 na 1ª rodada, 20/20 após retry dos 403) em `REFERÊNCIAS/musicas/` + âncora SIAMÉS *The Wolf* já presente = **21 MP3s**; banco resetado a pedido (arquivos antigos apagados pelo Mestre) e re-ingerido (**21 schemas** no SQLite + `.jsonl`)
+- [x] 6.8.3 Dez músicas do Dimitri (`presets/dimitri_theme.manifest.json`, temas Wolf/Jungle/Jaguar/Animal/Feral/Dark Gemini/Blood Moon/Moon Light × situações exploração/ação/calma; electro-pop/midtempo 115–125 BPM; DSP+FluidSynth hybrid) renderizadas **10/10** em `output/dimitri_theme/` (loudness ≈−16 LUFS, loops seamless nos itens de loop) + auditoria acústica **10/10** com `audio_manifest.json`
+- [x] 6.8.4 RAG/compose revalidados sobre o acervo novo (busca "wolf jaguar jungle dark" → Jaws of the Jaguar 123 BPM/E minor; compose Ollama com fontes Rising Sun/Jungle/She Wolf)
+
+### Sprint 6.9 — Correção pós-escuta: trilhas 100% instrumentais + voz humana grave/anasalada do Dimitri (2026-12-15)
+- [x] 6.9.1 Manifesto do Dimitri refeito como **soundtrack instrumental** (10 itens `type: music`, sem `character_id`/`lyrics` — nada de música cantada) com timbres fixados por cena (`lead_timbre`/`bass_style`/`drum_style`/`melody_density` no manifesto têm prioridade sobre o blueprint)
+- [x] 6.9.2 Humanização anti-"MIDI anos 80": jitter determinístico de ganho/timing (±8–15 ms) em baixo/lead/bateria do DSP, acentos de baixo, glue `tanh` na mixagem; MIDI do FluidSynth com velocidades/durações/timings humanizados por voz
+- [x] 6.9.3 Re-render das 10 trilhas (`output/dimitri_theme/`, hybrid nas atmosféricas e DSP electro nas de ação; retry isolado da `dimitri_jaguar_acao` após `EXPORT_FAILED` por arquivo em uso) + auditoria acústica **10/10** com `audio_manifest.json` integral
+- [x] 6.9.4 Voz humana do Dimitri refeita: novo efeito `deep_nasal` (ressonância 850/2500 Hz, **sem** pitch-drop de monstro e sem eco), base Piper faber, perfil `masc_grossa`, fala baixa/lenta; `dimitri_besta` mantém o `werewolf` p/ a forma transformada; lote `presets/dimitri_voice_human_test.manifest.json` 5/5 em `output/dimitri_voice_human/`
+- [x] 6.9.5 Pitch pós-síntese (6.7.1) confirmado nas vozes humanas: deslocamentos totais de −22 a −38 Hz por emoção registrados no log do TTS, sem troca de voz (`pin_voice`)

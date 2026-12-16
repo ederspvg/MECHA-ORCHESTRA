@@ -1,0 +1,534 @@
+{
+  "contract_version": 1,
+  "mecha_version": "3.2.1-gender-fix",
+  "manifest_path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\presets\\uuh_tapera.manifest.json",
+  "out_root": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera",
+  "started_at": "2026-12-15T21:12:54-03:00",
+  "finished_at": "2026-12-15T21:14:41-03:00",
+  "total": 5,
+  "ok": 5,
+  "skipped": 0,
+  "failed": 0,
+  "items": [
+    {
+      "id": "fala_narrador_abertura",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\voice\\fala_narrador_abertura.ogg",
+      "duration_s": 6.1,
+      "loudness_lufs": -16.84,
+      "peak_db": -4.32,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "53aece7d530f14be304a25a42383ac541b9d581250eeb934be6edf42c2b6338b",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "O caminho termina onde a mata fecha. Depois disso, só quem conhece a serra volta.",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "narrador",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "narrador",
+        "emotion": "neutral"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "57114129205c4cf3b035ddb2d4a3dc17679c281a5522431f38bb0cfcfa01caef",
+      "started_at": "2026-12-15T21:12:54-03:00",
+      "finished_at": "2026-12-15T21:12:57-03:00",
+      "elapsed_s": 3.85,
+      "timings": [
+        {
+          "text": "O caminho termina onde a mata fecha. Depois disso, só quem conhece a serra volta.",
+          "start_s": 0.0,
+          "end_s": 6.049
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "O",
+          "start_s": 0.0,
+          "end_s": 0.216
+        },
+        {
+          "word": "caminho",
+          "start_s": 0.216,
+          "end_s": 0.864
+        },
+        {
+          "word": "termina",
+          "start_s": 0.864,
+          "end_s": 1.512
+        },
+        {
+          "word": "onde",
+          "start_s": 1.512,
+          "end_s": 1.944
+        },
+        {
+          "word": "a",
+          "start_s": 1.944,
+          "end_s": 2.16
+        },
+        {
+          "word": "mata",
+          "start_s": 2.16,
+          "end_s": 2.592
+        },
+        {
+          "word": "fecha.",
+          "start_s": 2.592,
+          "end_s": 3.024
+        },
+        {
+          "word": "Depois",
+          "start_s": 3.024,
+          "end_s": 3.456
+        },
+        {
+          "word": "disso,",
+          "start_s": 3.456,
+          "end_s": 3.889
+        },
+        {
+          "word": "só",
+          "start_s": 3.889,
+          "end_s": 4.105
+        },
+        {
+          "word": "quem",
+          "start_s": 4.105,
+          "end_s": 4.321
+        },
+        {
+          "word": "conhece",
+          "start_s": 4.321,
+          "end_s": 4.969
+        },
+        {
+          "word": "a",
+          "start_s": 4.969,
+          "end_s": 5.185
+        },
+        {
+          "word": "serra",
+          "start_s": 5.185,
+          "end_s": 5.617
+        },
+        {
+          "word": "volta.",
+          "start_s": 5.617,
+          "end_s": 6.049
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "fala_clara_serra",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\voice\\fala_clara_serra.ogg",
+      "duration_s": 3.1,
+      "loudness_lufs": -16.58,
+      "peak_db": -4.37,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "6a59cb76169c87b8be29f645edda78d6e3a5ff44cfcb89965e8b396b8b322aba",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Tem alguém aí? Eu ouvi um barulho estranho atrás da serra.",
+            "engine": "kokoro",
+            "actual_voice": "pf_dora",
+            "profile": "fem_jovem",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "clara",
+        "emotion": "assustada"
+      },
+      "model_name": "pf_dora",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "5173296a2e7f520b7f9b394010af2506c4266e31f76d089553c4d4a84aaebfe1",
+      "started_at": "2026-12-15T21:12:57-03:00",
+      "finished_at": "2026-12-15T21:13:03-03:00",
+      "elapsed_s": 5.56,
+      "timings": [
+        {
+          "text": "Tem alguém aí? Eu ouvi um barulho estranho atrás da serra.",
+          "start_s": 0.0,
+          "end_s": 3.077
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Tem",
+          "start_s": 0.0,
+          "end_s": 0.154
+        },
+        {
+          "word": "alguém",
+          "start_s": 0.154,
+          "end_s": 0.462
+        },
+        {
+          "word": "aí?",
+          "start_s": 0.462,
+          "end_s": 0.615
+        },
+        {
+          "word": "Eu",
+          "start_s": 0.615,
+          "end_s": 0.769
+        },
+        {
+          "word": "ouvi",
+          "start_s": 0.769,
+          "end_s": 1.077
+        },
+        {
+          "word": "um",
+          "start_s": 1.077,
+          "end_s": 1.231
+        },
+        {
+          "word": "barulho",
+          "start_s": 1.231,
+          "end_s": 1.692
+        },
+        {
+          "word": "estranho",
+          "start_s": 1.692,
+          "end_s": 2.308
+        },
+        {
+          "word": "atrás",
+          "start_s": 2.308,
+          "end_s": 2.615
+        },
+        {
+          "word": "da",
+          "start_s": 2.615,
+          "end_s": 2.769
+        },
+        {
+          "word": "serra.",
+          "start_s": 2.769,
+          "end_s": 3.077
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "fala_capitao_radio",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\voice\\fala_capitao_radio.ogg",
+      "duration_s": 5.7,
+      "loudness_lufs": -16.94,
+      "peak_db": -3.74,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "6a98cc803d5ec4e67d24f2d20421631efd2654961f4ccb64274593c6d4f8352a",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Base, aqui é o Capitão. O sinal sumiu depois da porteira. Câmbio.",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "masc_normal",
+            "effect": "radio_static",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "capitao",
+        "emotion": "neutral"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "71cab203e28b47cf284ee0bd05ceb3cae828f745c99f1b57c224708541403a00",
+      "started_at": "2026-12-15T21:13:03-03:00",
+      "finished_at": "2026-12-15T21:13:07-03:00",
+      "elapsed_s": 3.81,
+      "timings": [
+        {
+          "text": "Base, aqui é o Capitão. O sinal sumiu depois da porteira. Câmbio.",
+          "start_s": 0.0,
+          "end_s": 5.654
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Base,",
+          "start_s": 0.0,
+          "end_s": 0.492
+        },
+        {
+          "word": "aqui",
+          "start_s": 0.492,
+          "end_s": 0.983
+        },
+        {
+          "word": "é",
+          "start_s": 0.983,
+          "end_s": 1.229
+        },
+        {
+          "word": "o",
+          "start_s": 1.229,
+          "end_s": 1.475
+        },
+        {
+          "word": "Capitão.",
+          "start_s": 1.475,
+          "end_s": 2.212
+        },
+        {
+          "word": "O",
+          "start_s": 2.212,
+          "end_s": 2.458
+        },
+        {
+          "word": "sinal",
+          "start_s": 2.458,
+          "end_s": 2.95
+        },
+        {
+          "word": "sumiu",
+          "start_s": 2.95,
+          "end_s": 3.442
+        },
+        {
+          "word": "depois",
+          "start_s": 3.442,
+          "end_s": 3.933
+        },
+        {
+          "word": "da",
+          "start_s": 3.933,
+          "end_s": 4.179
+        },
+        {
+          "word": "porteira.",
+          "start_s": 4.179,
+          "end_s": 5.162
+        },
+        {
+          "word": "Câmbio.",
+          "start_s": 5.162,
+          "end_s": 5.654
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "fala_monstro_ameaca",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\voice\\fala_monstro_ameaca.ogg",
+      "duration_s": 2.421655,
+      "loudness_lufs": -19.82,
+      "peak_db": -5.0,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "f2e4ca49961d61b720c72ddac1b5fc4c5b01ecba4bb675fb2815fac769e3f018",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Corre... a mata já conhece o teu nome.",
+            "engine": "piper",
+            "actual_voice": "pt_BR-cadu-medium",
+            "profile": "monstro",
+            "effect": "monster",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "monstro",
+        "emotion": "scared"
+      },
+      "model_name": "pt_BR-cadu-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "a67baaffa6e6669a48f48b3e939beb1f049ed4af3a6d9530491d38abdfd90c0a",
+      "started_at": "2026-12-15T21:13:07-03:00",
+      "finished_at": "2026-12-15T21:13:09-03:00",
+      "elapsed_s": 1.94,
+      "timings": [
+        {
+          "text": "Corre... a mata já conhece o teu nome.",
+          "start_s": 0.0,
+          "end_s": 2.422
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Corre...",
+          "start_s": 0.0,
+          "end_s": 0.373
+        },
+        {
+          "word": "a",
+          "start_s": 0.373,
+          "end_s": 0.559
+        },
+        {
+          "word": "mata",
+          "start_s": 0.559,
+          "end_s": 0.931
+        },
+        {
+          "word": "já",
+          "start_s": 0.931,
+          "end_s": 1.118
+        },
+        {
+          "word": "conhece",
+          "start_s": 1.118,
+          "end_s": 1.677
+        },
+        {
+          "word": "o",
+          "start_s": 1.677,
+          "end_s": 1.863
+        },
+        {
+          "word": "teu",
+          "start_s": 1.863,
+          "end_s": 2.049
+        },
+        {
+          "word": "nome.",
+          "start_s": 2.049,
+          "end_s": 2.422
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "tema_tapera_cantado",
+      "type": "song",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\music\\tema_tapera_cantado.ogg",
+      "duration_s": 24.0,
+      "loudness_lufs": -16.08,
+      "peak_db": -1.45,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "5ceb021046a2b58c7069ec88adb640175348246b65729bb14a23d859b8a01391",
+      "blueprint": {
+        "music": {
+          "category": "music",
+          "genre": "folk",
+          "bpm": 85,
+          "root_note": "C",
+          "scale": "pentatonic_major",
+          "chord_progression": [
+            0,
+            3,
+            4,
+            7
+          ],
+          "lead_timbre": "pluck_harp",
+          "bass_style": "walking",
+          "drum_style": "folk_perc",
+          "melody_density": 0.75,
+          "brightness_hz": 1500,
+          "reverb_mix": 0.25,
+          "delay_mix": 0.1,
+          "seed": 808,
+          "source": "ollama",
+          "mood_summary": "tense and melancholic",
+          "model_used": "qwen2.5-coder:7b-instruct-q4_K_M"
+        },
+        "lyric_structure": {
+          "source": "bracket-sections",
+          "loop_from_index": 1,
+          "sections": [
+            {
+              "type": "verse",
+              "text": "Correndo na noite sem parar\nO motor ronca sem parar",
+              "repeat": 1
+            },
+            {
+              "type": "chorus",
+              "text": "Neon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim",
+              "repeat": 1
+            }
+          ],
+          "segments": [
+            {
+              "index": 0,
+              "start": 2.5,
+              "end": 5.401,
+              "duration": 2.901,
+              "type": "verse",
+              "text": "Correndo na noite sem parar\nO motor ronca sem parar"
+            },
+            {
+              "index": 1,
+              "start": 5.901,
+              "end": 9.578,
+              "duration": 3.677,
+              "type": "chorus",
+              "text": "Neon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim"
+            },
+            {
+              "index": 1,
+              "start": 10.078,
+              "end": 13.755,
+              "duration": 3.677,
+              "type": "chorus",
+              "text": "Neon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim"
+            },
+            {
+              "index": 1,
+              "start": 14.255,
+              "end": 17.931,
+              "duration": 3.677,
+              "type": "chorus",
+              "text": "Neon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim"
+            },
+            {
+              "index": 1,
+              "start": 18.431,
+              "end": 22.108,
+              "duration": 3.677,
+              "type": "chorus",
+              "text": "Neon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim"
+            },
+            {
+              "index": 1,
+              "start": 22.608,
+              "end": 24.0,
+              "duration": 1.392,
+              "type": "chorus",
+              "text": "Neon na cidade, corrida sem fim\nNeon na cidade, corrida sem fim"
+            }
+          ],
+          "intro_sec": 2.5
+        },
+        "character_id": "clara"
+      },
+      "model_name": "qwen2.5-coder:7b-instruct-q4_K_M",
+      "model_version": "3.2.1-gender-fix",
+      "seed": 808,
+      "seed_used": 808,
+      "params_hash": "66713fa0a605e906f266cc87787524579d6ff92ae5ac5b735c736068b819dae5",
+      "started_at": "2026-12-15T21:13:09-03:00",
+      "finished_at": "2026-12-15T21:14:41-03:00",
+      "elapsed_s": 92.24
+    }
+  ]
+}

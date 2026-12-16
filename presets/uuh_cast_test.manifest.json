@@ -1,0 +1,430 @@
+{
+  "contract_version": 1,
+  "defaults": {
+    "voice": {
+      "loudness_lufs": -16
+    },
+    "sfx": {
+      "loudness_lufs": -18
+    }
+  },
+  "items": [
+    {
+      "id": "cast_clara_lopez_01",
+      "type": "voice",
+      "out": "voice/clara_lopez_01.ogg",
+      "character_id": "clara_lopez",
+      "text": "O que foi isso?!",
+      "emotion": "scared",
+      "tts_engine": "kokoro",
+      "voice_model": "pf_dora"
+    },
+    {
+      "id": "cast_clara_lopez_02",
+      "type": "voice",
+      "out": "voice/clara_lopez_02.ogg",
+      "character_id": "clara_lopez",
+      "text": "Acho que essa porta não vai abrir...",
+      "emotion": "sad",
+      "tts_engine": "kokoro",
+      "voice_model": "pf_dora"
+    },
+    {
+      "id": "cast_clara_lopez_03",
+      "type": "voice",
+      "out": "voice/clara_lopez_03.ogg",
+      "character_id": "clara_lopez",
+      "text": "Corre, corre!",
+      "emotion": "scared",
+      "tts_engine": "kokoro",
+      "voice_model": "pf_dora"
+    },
+    {
+      "id": "cast_clara_lopez_04",
+      "type": "voice",
+      "out": "voice/clara_lopez_04.ogg",
+      "character_id": "clara_lopez",
+      "text": "Ei, como vai?",
+      "emotion": "happy",
+      "tts_engine": "kokoro",
+      "voice_model": "pf_dora"
+    },
+    {
+      "id": "cast_clara_lopez_05",
+      "type": "voice",
+      "out": "voice/clara_lopez_05.ogg",
+      "character_id": "clara_lopez",
+      "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+      "emotion": "sonolento",
+      "tts_engine": "kokoro",
+      "voice_model": "pf_dora"
+    },
+    {
+      "id": "cast_dimitri_guerra_01",
+      "type": "voice",
+      "out": "voice/dimitri_guerra_01.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "O que foi isso?!",
+      "emotion": "scared",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-jeff-medium"
+    },
+    {
+      "id": "cast_dimitri_guerra_02",
+      "type": "voice",
+      "out": "voice/dimitri_guerra_02.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "Acho que essa porta não vai abrir...",
+      "emotion": "sad",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-jeff-medium"
+    },
+    {
+      "id": "cast_dimitri_guerra_03",
+      "type": "voice",
+      "out": "voice/dimitri_guerra_03.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "Corre, corre!",
+      "emotion": "scared",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-jeff-medium"
+    },
+    {
+      "id": "cast_dimitri_guerra_04",
+      "type": "voice",
+      "out": "voice/dimitri_guerra_04.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "Ei, como vai?",
+      "emotion": "happy",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-jeff-medium"
+    },
+    {
+      "id": "cast_dimitri_guerra_05",
+      "type": "voice",
+      "out": "voice/dimitri_guerra_05.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+      "emotion": "sonolento",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-jeff-medium"
+    },
+    {
+      "id": "cast_mamba_black_01",
+      "type": "voice",
+      "out": "voice/mamba_black_01.ogg",
+      "character_id": "mamba_black",
+      "text": "O que foi isso?!",
+      "emotion": "scared",
+      "tts_engine": "kokoro",
+      "voice_model": "pm_alex"
+    },
+    {
+      "id": "cast_mamba_black_02",
+      "type": "voice",
+      "out": "voice/mamba_black_02.ogg",
+      "character_id": "mamba_black",
+      "text": "Acho que essa porta não vai abrir...",
+      "emotion": "sad",
+      "tts_engine": "kokoro",
+      "voice_model": "pm_alex"
+    },
+    {
+      "id": "cast_mamba_black_03",
+      "type": "voice",
+      "out": "voice/mamba_black_03.ogg",
+      "character_id": "mamba_black",
+      "text": "Corre, corre!",
+      "emotion": "scared",
+      "tts_engine": "kokoro",
+      "voice_model": "pm_alex"
+    },
+    {
+      "id": "cast_mamba_black_04",
+      "type": "voice",
+      "out": "voice/mamba_black_04.ogg",
+      "character_id": "mamba_black",
+      "text": "Ei, como vai?",
+      "emotion": "happy",
+      "tts_engine": "kokoro",
+      "voice_model": "pm_alex"
+    },
+    {
+      "id": "cast_mamba_black_05",
+      "type": "voice",
+      "out": "voice/mamba_black_05.ogg",
+      "character_id": "mamba_black",
+      "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+      "emotion": "sonolento",
+      "tts_engine": "kokoro",
+      "voice_model": "pm_alex"
+    },
+    {
+      "id": "cast_luiz_nero_01",
+      "type": "voice",
+      "out": "voice/luiz_nero_01.ogg",
+      "character_id": "luiz_nero",
+      "text": "O que foi isso?!",
+      "emotion": "scared",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-faber-medium"
+    },
+    {
+      "id": "cast_luiz_nero_02",
+      "type": "voice",
+      "out": "voice/luiz_nero_02.ogg",
+      "character_id": "luiz_nero",
+      "text": "Acho que essa porta não vai abrir...",
+      "emotion": "sad",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-faber-medium"
+    },
+    {
+      "id": "cast_luiz_nero_03",
+      "type": "voice",
+      "out": "voice/luiz_nero_03.ogg",
+      "character_id": "luiz_nero",
+      "text": "Corre, corre!",
+      "emotion": "scared",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-faber-medium"
+    },
+    {
+      "id": "cast_luiz_nero_04",
+      "type": "voice",
+      "out": "voice/luiz_nero_04.ogg",
+      "character_id": "luiz_nero",
+      "text": "Ei, como vai?",
+      "emotion": "happy",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-faber-medium"
+    },
+    {
+      "id": "cast_luiz_nero_05",
+      "type": "voice",
+      "out": "voice/luiz_nero_05.ogg",
+      "character_id": "luiz_nero",
+      "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+      "emotion": "sonolento",
+      "tts_engine": "piper",
+      "voice_model": "pt_BR-faber-medium"
+    },
+    {
+      "id": "cast_lucrecia_vasquez_01",
+      "type": "voice",
+      "out": "voice/lucrecia_vasquez_01.ogg",
+      "character_id": "lucrecia_vasquez",
+      "text": "O que foi isso?!",
+      "emotion": "scared",
+      "tts_engine": "edge"
+    },
+    {
+      "id": "cast_lucrecia_vasquez_02",
+      "type": "voice",
+      "out": "voice/lucrecia_vasquez_02.ogg",
+      "character_id": "lucrecia_vasquez",
+      "text": "Acho que essa porta não vai abrir...",
+      "emotion": "sad",
+      "tts_engine": "edge"
+    },
+    {
+      "id": "cast_lucrecia_vasquez_03",
+      "type": "voice",
+      "out": "voice/lucrecia_vasquez_03.ogg",
+      "character_id": "lucrecia_vasquez",
+      "text": "Corre, corre!",
+      "emotion": "scared",
+      "tts_engine": "edge"
+    },
+    {
+      "id": "cast_lucrecia_vasquez_04",
+      "type": "voice",
+      "out": "voice/lucrecia_vasquez_04.ogg",
+      "character_id": "lucrecia_vasquez",
+      "text": "Ei, como vai?",
+      "emotion": "happy",
+      "tts_engine": "edge"
+    },
+    {
+      "id": "cast_lucrecia_vasquez_05",
+      "type": "voice",
+      "out": "voice/lucrecia_vasquez_05.ogg",
+      "character_id": "lucrecia_vasquez",
+      "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+      "emotion": "sonolento",
+      "tts_engine": "edge"
+    },
+    {
+      "id": "cast_sylvie_lenoir_01",
+      "type": "voice",
+      "out": "voice/sylvie_lenoir_01.ogg",
+      "character_id": "sylvie_lenoir",
+      "text": "O que foi isso?!",
+      "emotion": "scared",
+      "tts_engine": "kokoro",
+      "voice_model": "ff_siwis"
+    },
+    {
+      "id": "cast_sylvie_lenoir_02",
+      "type": "voice",
+      "out": "voice/sylvie_lenoir_02.ogg",
+      "character_id": "sylvie_lenoir",
+      "text": "Acho que essa porta não vai abrir...",
+      "emotion": "sad",
+      "tts_engine": "kokoro",
+      "voice_model": "ff_siwis"
+    },
+    {
+      "id": "cast_sylvie_lenoir_03",
+      "type": "voice",
+      "out": "voice/sylvie_lenoir_03.ogg",
+      "character_id": "sylvie_lenoir",
+      "text": "Corre, corre!",
+      "emotion": "scared",
+      "tts_engine": "kokoro",
+      "voice_model": "ff_siwis"
+    },
+    {
+      "id": "cast_sylvie_lenoir_04",
+      "type": "voice",
+      "out": "voice/sylvie_lenoir_04.ogg",
+      "character_id": "sylvie_lenoir",
+      "text": "Ei, como vai?",
+      "emotion": "happy",
+      "tts_engine": "kokoro",
+      "voice_model": "ff_siwis"
+    },
+    {
+      "id": "cast_sylvie_lenoir_05",
+      "type": "voice",
+      "out": "voice/sylvie_lenoir_05.ogg",
+      "character_id": "sylvie_lenoir",
+      "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+      "emotion": "sonolento",
+      "tts_engine": "kokoro",
+      "voice_model": "ff_siwis"
+    },
+    {
+      "id": "cast_samir_vasconcelos_01",
+      "type": "voice",
+      "out": "voice/samir_vasconcelos_01.ogg",
+      "character_id": "samir_vasconcelos",
+      "text": "O que foi isso?!",
+      "emotion": "scared",
+      "tts_engine": "edge"
+    },
+    {
+      "id": "cast_samir_vasconcelos_02",
+      "type": "voice",
+      "out": "voice/samir_vasconcelos_02.ogg",
+      "character_id": "samir_vasconcelos",
+      "text": "Acho que essa porta não vai abrir...",
+      "emotion": "sad",
+      "tts_engine": "edge"
+    },
+    {
+      "id": "cast_samir_vasconcelos_03",
+      "type": "voice",
+      "out": "voice/samir_vasconcelos_03.ogg",
+      "character_id": "samir_vasconcelos",
+      "text": "Corre, corre!",
+      "emotion": "scared",
+      "tts_engine": "edge"
+    },
+    {
+      "id": "cast_samir_vasconcelos_04",
+      "type": "voice",
+      "out": "voice/samir_vasconcelos_04.ogg",
+      "character_id": "samir_vasconcelos",
+      "text": "Ei, como vai?",
+      "emotion": "happy",
+      "tts_engine": "edge"
+    },
+    {
+      "id": "cast_samir_vasconcelos_05",
+      "type": "voice",
+      "out": "voice/samir_vasconcelos_05.ogg",
+      "character_id": "samir_vasconcelos",
+      "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+      "emotion": "sonolento",
+      "tts_engine": "edge"
+    },
+    {
+      "id": "cast_kitsune_999_01",
+      "type": "voice",
+      "out": "voice/kitsune_999_01.ogg",
+      "character_id": "kitsune_999",
+      "text": "O que foi isso?!",
+      "emotion": "scared",
+      "tts_engine": "kokoro",
+      "voice_model": "af_heart"
+    },
+    {
+      "id": "cast_kitsune_999_02",
+      "type": "voice",
+      "out": "voice/kitsune_999_02.ogg",
+      "character_id": "kitsune_999",
+      "text": "Acho que essa porta não vai abrir...",
+      "emotion": "sad",
+      "tts_engine": "kokoro",
+      "voice_model": "af_heart"
+    },
+    {
+      "id": "cast_kitsune_999_03",
+      "type": "voice",
+      "out": "voice/kitsune_999_03.ogg",
+      "character_id": "kitsune_999",
+      "text": "Corre, corre!",
+      "emotion": "scared",
+      "tts_engine": "kokoro",
+      "voice_model": "af_heart"
+    },
+    {
+      "id": "cast_kitsune_999_04",
+      "type": "voice",
+      "out": "voice/kitsune_999_04.ogg",
+      "character_id": "kitsune_999",
+      "text": "Ei, como vai?",
+      "emotion": "happy",
+      "tts_engine": "kokoro",
+      "voice_model": "af_heart"
+    },
+    {
+      "id": "cast_kitsune_999_05",
+      "type": "voice",
+      "out": "voice/kitsune_999_05.ogg",
+      "character_id": "kitsune_999",
+      "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+      "emotion": "sonolento",
+      "tts_engine": "kokoro",
+      "voice_model": "af_heart"
+    },
+    {
+      "id": "cast_raimundo_silva_cue01",
+      "type": "sfx",
+      "out": "sfx/raimundo_bloco_01.ogg",
+      "prompt": "Pencil scribbling quickly on a paper notebook, close-up office sound",
+      "duration_s": 2,
+      "loop": false,
+      "sfx_type": "paper_scribble"
+    },
+    {
+      "id": "cast_raimundo_silva_cue02",
+      "type": "sfx",
+      "out": "sfx/raimundo_passos_02.ogg",
+      "prompt": "Very soft quiet sneakers tiptoeing on dry leaves, stealthy steps",
+      "duration_s": 2,
+      "loop": false,
+      "sfx_type": "soft_steps"
+    },
+    {
+      "id": "cast_raimundo_silva_cue03",
+      "type": "sfx",
+      "out": "sfx/raimundo_toque_03.ogg",
+      "prompt": "Two gentle fingertip taps on wood, soft attention signal",
+      "duration_s": 2,
+      "loop": false,
+      "sfx_type": "gentle_taps"
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "report_path": "output\\uuh_tapera\\mecha_report_20261215_191209.json",
+  "audio_manifest_path": "output\\uuh_tapera\\audio_manifest.json",
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "items": [
+    {
+      "shape": [
+        1025325,
+        2
+      ],
+      "nan_count": 0,
+      "inf_count": 0,
+      "rms_dbfs": -17.95138311303012,
+      "peak_dbfs": -2.8991069998806114,
+      "loop_seam": 0.001800537109375,
+      "ok": true,
+      "errors": [],
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\music\\music_serra_neblina.ogg",
+      "sample_rate": 44100,
+      "duration_s": 23.25,
+      "id": "music_serra_neblina",
+      "status": "ok"
+    },
+    {
+      "shape": [
+        1025325,
+        2
+      ],
+      "nan_count": 0,
+      "inf_count": 0,
+      "rms_dbfs": -18.209497799327465,
+      "peak_dbfs": -4.9665031969913205,
+      "loop_seam": 0.0025634765625,
+      "ok": true,
+      "errors": [],
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\music\\music_tapera_interior.ogg",
+      "sample_rate": 44100,
+      "duration_s": 23.25,
+      "id": "music_tapera_interior",
+      "status": "ok"
+    },
+    {
+      "shape": [
+        848925,
+        2
+      ],
+      "nan_count": 0,
+      "inf_count": 0,
+      "rms_dbfs": -20.058140434965942,
+      "peak_dbfs": -1.084732589971654,
+      "loop_seam": 0.002105712890625,
+      "ok": true,
+      "errors": [],
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\ambience\\ambience_floresta_manha.ogg",
+      "sample_rate": 44100,
+      "duration_s": 19.25,
+      "id": "ambience_floresta_manha",
+      "status": "ok"
+    },
+    {
+      "shape": [
+        848925,
+        2
+      ],
+      "nan_count": 0,
+      "inf_count": 0,
+      "rms_dbfs": -20.473923235424607,
+      "peak_dbfs": -1.3711132497568927,
+      "loop_seam": 0.002716064453125,
+      "ok": true,
+      "errors": [],
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\ambience\\ambience_casa_abandonada.ogg",
+      "sample_rate": 44100,
+      "duration_s": 19.25,
+      "id": "ambience_casa_abandonada",
+      "status": "ok"
+    },
+    {
+      "shape": [
+        88200,
+        2
+      ],
+      "nan_count": 0,
+      "inf_count": 0,
+      "rms_dbfs": -22.298107912214004,
+      "peak_dbfs": -7.253450403249456,
+      "loop_seam": null,
+      "ok": true,
+      "errors": [],
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\sfx\\sfx_heartbeat.ogg",
+      "sample_rate": 44100,
+      "duration_s": 2.0,
+      "id": "sfx_heartbeat",
+      "status": "ok"
+    },
+    {
+      "shape": [
+        132300,
+        2
+      ],
+      "nan_count": 0,
+      "inf_count": 0,
+      "rms_dbfs": -20.110856345374273,
+      "peak_dbfs": -1.224300784229048,
+      "loop_seam": null,
+      "ok": true,
+      "errors": [],
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\sfx\\sfx_porta_rangendo.ogg",
+      "sample_rate": 44100,
+      "duration_s": 3.0,
+      "id": "sfx_porta_rangendo",
+      "status": "ok"
+    },
+    {
+      "shape": [
+        132300,
+        2
+      ],
+      "nan_count": 0,
+      "inf_count": 0,
+      "rms_dbfs": -20.03254240293979,
+      "peak_dbfs": -1.415302092864773,
+      "loop_seam": null,
+      "ok": true,
+      "errors": [],
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\sfx\\sfx_galho_quebrando.ogg",
+      "sample_rate": 44100,
+      "duration_s": 3.0,
+      "id": "sfx_galho_quebrando",
+      "status": "ok"
+    },
+    {
+      "shape": [
+        266752,
+        2
+      ],
+      "nan_count": 0,
+      "inf_count": 0,
+      "rms_dbfs": -20.25590418523751,
+      "peak_dbfs": -4.3507259830370355,
+      "loop_seam": null,
+      "ok": true,
+      "errors": [],
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\voice\\fala_narrador_abertura.ogg",
+      "sample_rate": 44100,
+      "duration_s": 6.049,
+      "id": "fala_narrador_abertura",
+      "status": "ok"
+    },
+    {
+      "shape": [
+        135681,
+        2
+      ],
+      "nan_count": 0,
+      "inf_count": 0,
+      "rms_dbfs": -19.227705533218376,
+      "peak_dbfs": -4.372186152393879,
+      "loop_seam": null,
+      "ok": true,
+      "errors": [],
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\voice\\fala_clara_serra.ogg",
+      "sample_rate": 44100,
+      "duration_s": 3.077,
+      "id": "fala_clara_serra",
+      "status": "ok"
+    },
+    {
+      "shape": [
+        249344,
+        2
+      ],
+      "nan_count": 0,
+      "inf_count": 0,
+      "rms_dbfs": -20.36268183458638,
+      "peak_dbfs": -3.7397756305766623,
+      "loop_seam": null,
+      "ok": true,
+      "errors": [],
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\voice\\fala_capitao_radio.ogg",
+      "sample_rate": 44100,
+      "duration_s": 5.654,
+      "id": "fala_capitao_radio",
+      "status": "ok"
+    },
+    {
+      "shape": [
+        106795,
+        2
+      ],
+      "nan_count": 0,
+      "inf_count": 0,
+      "rms_dbfs": -23.054774790975664,
+      "peak_dbfs": -5.008394744733185,
+      "loop_seam": null,
+      "ok": true,
+      "errors": [],
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\voice\\fala_monstro_ameaca.ogg",
+      "sample_rate": 44100,
+      "duration_s": 2.422,
+      "id": "fala_monstro_ameaca",
+      "status": "ok"
+    },
+    {
+      "shape": [
+        1058400,
+        2
+      ],
+      "nan_count": 0,
+      "inf_count": 0,
+      "rms_dbfs": -18.582611517618655,
+      "peak_dbfs": -1.452507515441591,
+      "loop_seam": null,
+      "ok": true,
+      "errors": [],
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_tapera\\music\\tema_tapera_cantado.ogg",
+      "sample_rate": 44100,
+      "duration_s": 24.0,
+      "id": "tema_tapera_cantado",
+      "status": "ok"
+    }
+  ]
+}

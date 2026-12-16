@@ -25,7 +25,12 @@ VOICE_CATALOG: dict[str, dict] = {
     "pt_BR-faber-medium": {
         "url": f"{_HF}/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx", "lang": "pt-BR",
         "size_bytes": 63221984, "license": "dataset CC0 + base hifi_tts_92 CC-BY-4.0",
-        "sha256": "",
+        "sha256": "75e913eb463db0b6ac7ddf68d3e4c9ac19ace36dc3b710a81039b448352b8ffc",
+    },
+    "pt_BR-jeff-medium": {
+        "url": f"{_HF}/pt/pt_BR/jeff/medium/pt_BR-jeff-medium.onnx", "lang": "pt-BR",
+        "size_bytes": 63221984, "license": "dataset CC0 + base rdh CC0",
+        "sha256": "82ddcdb01a0342f078bd89ce2815eda27185818d15e15f06fb9a72ac3bce94e1",
     },
     "en_US-joe-medium": {
         "url": f"{_HF}/en/en_US/joe/medium/en_US-joe-medium.onnx", "lang": "en-US",

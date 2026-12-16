@@ -1,0 +1,724 @@
+{
+  "contract_version": 1,
+  "mecha_version": "3.2.1-gender-fix",
+  "manifest_path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\presets\\uuh_cast_test.manifest.json",
+  "out_root": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test",
+  "started_at": "2026-12-15T21:03:50-03:00",
+  "finished_at": "2026-12-15T21:04:24-03:00",
+  "total": 10,
+  "ok": 10,
+  "skipped": 0,
+  "failed": 0,
+  "items": [
+    {
+      "id": "cast_lucrecia_vasquez_01",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\lucrecia_vasquez_01.ogg",
+      "duration_s": 1.872018,
+      "loudness_lufs": -15.95,
+      "peak_db": -4.85,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "21316992c57d84912eeb2f0fb78619e270b451d87ef634034a6d00bf096de2d8",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "O que foi isso?!",
+            "engine": "edge-tts",
+            "actual_voice": "pt-BR-FranciscaNeural",
+            "profile": "fem_normal",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "lucrecia_vasquez",
+        "emotion": "scared"
+      },
+      "model_name": "pt-BR-FranciscaNeural",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "de69523b8f8b99cd769d2322bd14dbaf84fc45c5bfb2d7aa2fc6643436b963b9",
+      "started_at": "2026-12-15T21:03:50-03:00",
+      "finished_at": "2026-12-15T21:03:53-03:00",
+      "elapsed_s": 3.42,
+      "timings": [
+        {
+          "text": "O que foi isso?!",
+          "start_s": 0.0,
+          "end_s": 1.872
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "O",
+          "start_s": 0.0,
+          "end_s": 0.374
+        },
+        {
+          "word": "que",
+          "start_s": 0.374,
+          "end_s": 0.749
+        },
+        {
+          "word": "foi",
+          "start_s": 0.749,
+          "end_s": 1.123
+        },
+        {
+          "word": "isso?!",
+          "start_s": 1.123,
+          "end_s": 1.872
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_lucrecia_vasquez_02",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\lucrecia_vasquez_02.ogg",
+      "duration_s": 3.2,
+      "loudness_lufs": -15.22,
+      "peak_db": -3.7,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "99254af0a8e38d847625e8fb02e08a83b08f639ee5d37470c3868961a59b45c6",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Acho que essa porta não vai abrir...",
+            "engine": "edge-tts",
+            "actual_voice": "pt-BR-FranciscaNeural",
+            "profile": "fem_normal",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "lucrecia_vasquez",
+        "emotion": "sad"
+      },
+      "model_name": "pt-BR-FranciscaNeural",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "5edcd2f984e07c4a7efd3e84df6af155632790f2cd17896dad70a5ac4ef1916f",
+      "started_at": "2026-12-15T21:03:53-03:00",
+      "finished_at": "2026-12-15T21:03:56-03:00",
+      "elapsed_s": 2.82,
+      "timings": [
+        {
+          "text": "Acho que essa porta não vai abrir...",
+          "start_s": 0.0,
+          "end_s": 3.168
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Acho",
+          "start_s": 0.0,
+          "end_s": 0.576
+        },
+        {
+          "word": "que",
+          "start_s": 0.576,
+          "end_s": 0.864
+        },
+        {
+          "word": "essa",
+          "start_s": 0.864,
+          "end_s": 1.44
+        },
+        {
+          "word": "porta",
+          "start_s": 1.44,
+          "end_s": 2.016
+        },
+        {
+          "word": "não",
+          "start_s": 2.016,
+          "end_s": 2.304
+        },
+        {
+          "word": "vai",
+          "start_s": 2.304,
+          "end_s": 2.592
+        },
+        {
+          "word": "abrir...",
+          "start_s": 2.592,
+          "end_s": 3.168
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_lucrecia_vasquez_03",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\lucrecia_vasquez_03.ogg",
+      "duration_s": 1.872018,
+      "loudness_lufs": -15.95,
+      "peak_db": -6.23,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "eae88fdad61bffe9c3790222b84dec9af7e03ad532de09366d5e3624e1e357d7",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Corre, corre!",
+            "engine": "edge-tts",
+            "actual_voice": "pt-BR-FranciscaNeural",
+            "profile": "fem_normal",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "lucrecia_vasquez",
+        "emotion": "scared"
+      },
+      "model_name": "pt-BR-FranciscaNeural",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "140bb49bca52d6f490da2c561d9eef45f1e55fafe0df2630224e80f57422b75c",
+      "started_at": "2026-12-15T21:03:56-03:00",
+      "finished_at": "2026-12-15T21:03:59-03:00",
+      "elapsed_s": 2.35,
+      "timings": [
+        {
+          "text": "Corre, corre!",
+          "start_s": 0.0,
+          "end_s": 1.872
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Corre,",
+          "start_s": 0.0,
+          "end_s": 0.936
+        },
+        {
+          "word": "corre!",
+          "start_s": 0.936,
+          "end_s": 1.872
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_lucrecia_vasquez_04",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\lucrecia_vasquez_04.ogg",
+      "duration_s": 1.992018,
+      "loudness_lufs": -16.05,
+      "peak_db": -5.47,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "86637168542f019532bd4c5b06f47925de0c5e94c788766029e9fc8fa32c8756",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Ei, como vai?",
+            "engine": "edge-tts",
+            "actual_voice": "pt-BR-FranciscaNeural",
+            "profile": "fem_normal",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "lucrecia_vasquez",
+        "emotion": "happy"
+      },
+      "model_name": "pt-BR-FranciscaNeural",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "a7f38d23f805c47d1239e72b8df0dbbf7d43353dcbba01beaa8cd7161eea2478",
+      "started_at": "2026-12-15T21:03:59-03:00",
+      "finished_at": "2026-12-15T21:04:01-03:00",
+      "elapsed_s": 2.96,
+      "timings": [
+        {
+          "text": "Ei, como vai?",
+          "start_s": 0.0,
+          "end_s": 1.992
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Ei,",
+          "start_s": 0.0,
+          "end_s": 0.498
+        },
+        {
+          "word": "como",
+          "start_s": 0.498,
+          "end_s": 1.494
+        },
+        {
+          "word": "vai?",
+          "start_s": 1.494,
+          "end_s": 1.992
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_lucrecia_vasquez_05",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\lucrecia_vasquez_05.ogg",
+      "duration_s": 5.5,
+      "loudness_lufs": -16.42,
+      "peak_db": -4.8,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "5a3cc99ee22802477e5b3e21c2193c778f738ce09ad9dd119d4adfd793662742",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+            "engine": "edge-tts",
+            "actual_voice": "pt-BR-FranciscaNeural",
+            "profile": "fem_normal",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "lucrecia_vasquez",
+        "emotion": "sonolento"
+      },
+      "model_name": "pt-BR-FranciscaNeural",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "3d28eec0ffdbdea02e5aeb4f90cbb9c84c79d73856b5f8ab15fb0e0b8f3dad26",
+      "started_at": "2026-12-15T21:04:02-03:00",
+      "finished_at": "2026-12-15T21:04:05-03:00",
+      "elapsed_s": 3.66,
+      "timings": [
+        {
+          "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+          "start_s": 0.0,
+          "end_s": 5.496
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Eu",
+          "start_s": 0.0,
+          "end_s": 0.275
+        },
+        {
+          "word": "tive",
+          "start_s": 0.275,
+          "end_s": 0.824
+        },
+        {
+          "word": "uma",
+          "start_s": 0.824,
+          "end_s": 1.374
+        },
+        {
+          "word": "noite",
+          "start_s": 1.374,
+          "end_s": 1.924
+        },
+        {
+          "word": "bem",
+          "start_s": 1.924,
+          "end_s": 2.198
+        },
+        {
+          "word": "longa",
+          "start_s": 2.198,
+          "end_s": 2.748
+        },
+        {
+          "word": "e",
+          "start_s": 2.748,
+          "end_s": 3.023
+        },
+        {
+          "word": "preciso",
+          "start_s": 3.023,
+          "end_s": 3.847
+        },
+        {
+          "word": "descansar...",
+          "start_s": 3.847,
+          "end_s": 4.946
+        },
+        {
+          "word": "Bom",
+          "start_s": 4.946,
+          "end_s": 5.221
+        },
+        {
+          "word": "dia.",
+          "start_s": 5.221,
+          "end_s": 5.496
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_sylvie_lenoir_01",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\sylvie_lenoir_01.ogg",
+      "duration_s": 1.872018,
+      "loudness_lufs": -16.07,
+      "peak_db": -5.45,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "d40f4cbbc718233ac5a19f54b65642ec32fbc58b07a0a7fc67ad3b3ab21c92f2",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "O que foi isso?!",
+            "engine": "edge-tts",
+            "actual_voice": "pt-BR-ThalitaMultilingualNeural",
+            "profile": "fem_fina",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "sylvie_lenoir",
+        "emotion": "scared"
+      },
+      "model_name": "pt-BR-ThalitaMultilingualNeural",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "1d7b43aa0bd74cf57e2c58fe6f96f1608aeea1e0da904ae9d0b7a2d13a80c92c",
+      "started_at": "2026-12-15T21:04:05-03:00",
+      "finished_at": "2026-12-15T21:04:11-03:00",
+      "elapsed_s": 6.19,
+      "timings": [
+        {
+          "text": "O que foi isso?!",
+          "start_s": 0.0,
+          "end_s": 1.872
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "O",
+          "start_s": 0.0,
+          "end_s": 0.374
+        },
+        {
+          "word": "que",
+          "start_s": 0.374,
+          "end_s": 0.749
+        },
+        {
+          "word": "foi",
+          "start_s": 0.749,
+          "end_s": 1.123
+        },
+        {
+          "word": "isso?!",
+          "start_s": 1.123,
+          "end_s": 1.872
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_sylvie_lenoir_02",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\sylvie_lenoir_02.ogg",
+      "duration_s": 2.136009,
+      "loudness_lufs": -19.94,
+      "peak_db": -5.25,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "d29f1c59777a19b2f366f4f4b7de1a77d01966a16add75c1325ac0c71679b8a6",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Acho que essa porta não vai abrir...",
+            "engine": "edge-tts",
+            "actual_voice": "pt-BR-ThalitaMultilingualNeural",
+            "profile": "fem_fina",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "sylvie_lenoir",
+        "emotion": "sad"
+      },
+      "model_name": "pt-BR-ThalitaMultilingualNeural",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "0d85566cb4f5ac54ea0144405a88e72da35c8b28b8be52a26bec7d9e0e5f4808",
+      "started_at": "2026-12-15T21:04:11-03:00",
+      "finished_at": "2026-12-15T21:04:15-03:00",
+      "elapsed_s": 3.27,
+      "timings": [
+        {
+          "text": "Acho que essa porta não vai abrir...",
+          "start_s": 0.0,
+          "end_s": 2.136
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Acho",
+          "start_s": 0.0,
+          "end_s": 0.388
+        },
+        {
+          "word": "que",
+          "start_s": 0.388,
+          "end_s": 0.583
+        },
+        {
+          "word": "essa",
+          "start_s": 0.583,
+          "end_s": 0.971
+        },
+        {
+          "word": "porta",
+          "start_s": 0.971,
+          "end_s": 1.359
+        },
+        {
+          "word": "não",
+          "start_s": 1.359,
+          "end_s": 1.553
+        },
+        {
+          "word": "vai",
+          "start_s": 1.553,
+          "end_s": 1.748
+        },
+        {
+          "word": "abrir...",
+          "start_s": 1.748,
+          "end_s": 2.136
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_sylvie_lenoir_03",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\sylvie_lenoir_03.ogg",
+      "duration_s": 1.872018,
+      "loudness_lufs": -16.83,
+      "peak_db": -4.48,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "7fccd75d46a7a7ba068f62a9bcbaf5e573bb74fc38dc44485e2fdba87eb37c52",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Corre, corre!",
+            "engine": "edge-tts",
+            "actual_voice": "pt-BR-ThalitaMultilingualNeural",
+            "profile": "fem_fina",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "sylvie_lenoir",
+        "emotion": "scared"
+      },
+      "model_name": "pt-BR-ThalitaMultilingualNeural",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "a2439940dd3d1755ba66c78f258f4e3425920df3abc68b50b70df9366c20c9a0",
+      "started_at": "2026-12-15T21:04:15-03:00",
+      "finished_at": "2026-12-15T21:04:18-03:00",
+      "elapsed_s": 3.41,
+      "timings": [
+        {
+          "text": "Corre, corre!",
+          "start_s": 0.0,
+          "end_s": 1.872
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Corre,",
+          "start_s": 0.0,
+          "end_s": 0.936
+        },
+        {
+          "word": "corre!",
+          "start_s": 0.936,
+          "end_s": 1.872
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_sylvie_lenoir_04",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\sylvie_lenoir_04.ogg",
+      "duration_s": 1.872018,
+      "loudness_lufs": -15.99,
+      "peak_db": -4.67,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "d08e9e18a133e3a7e335d3ba0a11a9565db97645f5af7f8adfe20e1174de103c",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Ei, como vai?",
+            "engine": "edge-tts",
+            "actual_voice": "pt-BR-ThalitaMultilingualNeural",
+            "profile": "fem_fina",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "sylvie_lenoir",
+        "emotion": "happy"
+      },
+      "model_name": "pt-BR-ThalitaMultilingualNeural",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "db4f9a544903b62265cda1fdb0fd4d42770c2a76271259a7a09b82a397b000f7",
+      "started_at": "2026-12-15T21:04:18-03:00",
+      "finished_at": "2026-12-15T21:04:20-03:00",
+      "elapsed_s": 2.28,
+      "timings": [
+        {
+          "text": "Ei, como vai?",
+          "start_s": 0.0,
+          "end_s": 1.872
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Ei,",
+          "start_s": 0.0,
+          "end_s": 0.468
+        },
+        {
+          "word": "como",
+          "start_s": 0.468,
+          "end_s": 1.404
+        },
+        {
+          "word": "vai?",
+          "start_s": 1.404,
+          "end_s": 1.872
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "cast_sylvie_lenoir_05",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\uuh_cast_test\\voice\\sylvie_lenoir_05.ogg",
+      "duration_s": 4.2,
+      "loudness_lufs": -16.32,
+      "peak_db": -4.95,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "a911a2db964d6185448b7b6e43ace4c8bc386ab416e4cd2935d30f8d30d0dbd4",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+            "engine": "edge-tts",
+            "actual_voice": "pt-BR-ThalitaMultilingualNeural",
+            "profile": "fem_fina",
+            "effect": "clean",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "sylvie_lenoir",
+        "emotion": "sonolento"
+      },
+      "model_name": "pt-BR-ThalitaMultilingualNeural",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "ac221135c4b05383c3777fecc7bbe3a83d3643bfaaa3bd7c07659b6c78d1ed08",
+      "started_at": "2026-12-15T21:04:20-03:00",
+      "finished_at": "2026-12-15T21:04:24-03:00",
+      "elapsed_s": 4.01,
+      "timings": [
+        {
+          "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+          "start_s": 0.0,
+          "end_s": 4.104
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Eu",
+          "start_s": 0.0,
+          "end_s": 0.205
+        },
+        {
+          "word": "tive",
+          "start_s": 0.205,
+          "end_s": 0.616
+        },
+        {
+          "word": "uma",
+          "start_s": 0.616,
+          "end_s": 1.026
+        },
+        {
+          "word": "noite",
+          "start_s": 1.026,
+          "end_s": 1.436
+        },
+        {
+          "word": "bem",
+          "start_s": 1.436,
+          "end_s": 1.642
+        },
+        {
+          "word": "longa",
+          "start_s": 1.642,
+          "end_s": 2.052
+        },
+        {
+          "word": "e",
+          "start_s": 2.052,
+          "end_s": 2.257
+        },
+        {
+          "word": "preciso",
+          "start_s": 2.257,
+          "end_s": 2.873
+        },
+        {
+          "word": "descansar...",
+          "start_s": 2.873,
+          "end_s": 3.694
+        },
+        {
+          "word": "Bom",
+          "start_s": 3.694,
+          "end_s": 3.899
+        },
+        {
+          "word": "dia.",
+          "start_s": 3.899,
+          "end_s": 4.104
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    }
+  ]
+}

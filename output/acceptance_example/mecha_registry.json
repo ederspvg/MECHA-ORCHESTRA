@@ -1,0 +1,52 @@
+{
+  "music_serra_mist": {
+    "params_hash": "81579e3b53e667923d61ce8d084f65217c03b3fcab97f2aafb3427a1bf5a9495",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\acceptance_example\\music\\music_serra_mist.ogg",
+    "sha256": "492c7b8604fac1f0312d465563266d644771f1c18de05d2393b761c8ab9c12d5",
+    "duration_s": 19.3,
+    "loudness_lufs": -15.52,
+    "peak_db": -3.36,
+    "loop_seamless": false,
+    "updated_at": "2026-12-13T22:57:22-03:00"
+  },
+  "sfx_heartbeat": {
+    "params_hash": "1d5cc36362e166016e9ecf2fbca2df18cd4ef6aa3b2294abff9f57ce850891f9",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\acceptance_example\\sfx\\sfx_heartbeat.ogg",
+    "sha256": "e856390cf8d23e8d3aeb2e1bec9c8bcd3a0f32815d8049d0a3de32029c2f123f",
+    "duration_s": 1.5,
+    "loudness_lufs": -18.21,
+    "peak_db": -6.66,
+    "loop_seamless": false,
+    "updated_at": "2026-12-13T22:59:42-03:00"
+  },
+  "ambience_floresta": {
+    "params_hash": "bbd2b5d77f9b443226b7ab7fa989616a8d0fa95519569948a021e854cbabbc85",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\acceptance_example\\ambience\\ambience_floresta.ogg",
+    "sha256": "38c9089dae98558042226ff11236d92092a4741a47a42195c87266c31897a425",
+    "duration_s": 14.3,
+    "loudness_lufs": -16.1,
+    "peak_db": -1.41,
+    "loop_seamless": false,
+    "updated_at": "2026-12-13T22:58:03-03:00"
+  },
+  "fala_clara_01": {
+    "params_hash": "f0dd617c6b8c6b7d1e7d914cca7df3c88d263152d25a379485fabd4bbe216aef",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\acceptance_example\\voice\\fala_clara_01.ogg",
+    "sha256": "9357ae78d7b53718255ffee91cc406715557b00a907138cfc01f1c70ed67bd65",
+    "duration_s": 3.3,
+    "loudness_lufs": -15.89,
+    "peak_db": -5.06,
+    "loop_seamless": false,
+    "updated_at": "2026-12-13T22:58:09-03:00"
+  },
+  "tema_cantado": {
+    "params_hash": "0fe3039c3def7f2203f3cd10ef3499ef6057ae1f767a2c5be797034061ea3c3a",
+    "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\acceptance_example\\music\\tema_cantado.ogg",
+    "sha256": "fa80be728f6338c6b2e3fdcd9f5a0ae474a41f0dbf246fc3cfc082d3278542e7",
+    "duration_s": 20.0,
+    "loudness_lufs": -15.83,
+    "peak_db": -1.32,
+    "loop_seamless": false,
+    "updated_at": "2026-12-13T22:59:04-03:00"
+  }
+}

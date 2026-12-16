@@ -1,0 +1,369 @@
+{
+  "contract_version": 1,
+  "mecha_version": "3.2.1-gender-fix",
+  "manifest_path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\presets\\dimitri_voice_human_test.manifest.json",
+  "out_root": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_voice_human",
+  "started_at": "2026-12-15T22:35:19-03:00",
+  "finished_at": "2026-12-15T22:35:27-03:00",
+  "total": 5,
+  "ok": 5,
+  "skipped": 0,
+  "failed": 0,
+  "items": [
+    {
+      "id": "dimitri_humano_01",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_voice_human\\voice\\dimitri_humano_01.ogg",
+      "duration_s": 1.383719,
+      "loudness_lufs": -17.96,
+      "peak_db": -4.47,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "e777ee47151984ae000d4c76ee9ea73fcbfdc9faa64f9075d8db1ab5a3f95c13",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "O que foi isso?!",
+            "engine": "piper",
+            "actual_voice": "pt_BR-faber-medium",
+            "profile": "masc_grossa",
+            "effect": "deep_nasal",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "dimitri_guerra",
+        "emotion": "scared"
+      },
+      "model_name": "pt_BR-faber-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "af332e5233d3894a7ada7f9600076c9b1d74726e89120767e9f8084e60e37ad8",
+      "started_at": "2026-12-15T22:35:19-03:00",
+      "finished_at": "2026-12-15T22:35:22-03:00",
+      "elapsed_s": 2.74,
+      "timings": [
+        {
+          "text": "O que foi isso?!",
+          "start_s": 0.0,
+          "end_s": 1.384
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "O",
+          "start_s": 0.0,
+          "end_s": 0.277
+        },
+        {
+          "word": "que",
+          "start_s": 0.277,
+          "end_s": 0.553
+        },
+        {
+          "word": "foi",
+          "start_s": 0.553,
+          "end_s": 0.83
+        },
+        {
+          "word": "isso?!",
+          "start_s": 0.83,
+          "end_s": 1.384
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "dimitri_humano_02",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_voice_human\\voice\\dimitri_humano_02.ogg",
+      "duration_s": 3.1,
+      "loudness_lufs": -16.71,
+      "peak_db": -4.14,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "cb4c9123a7d82e1e0696854f2a474c96f792a2547de50f5323e085b87765e322",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Acho que essa porta não vai abrir...",
+            "engine": "piper",
+            "actual_voice": "pt_BR-faber-medium",
+            "profile": "masc_grossa",
+            "effect": "deep_nasal",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "dimitri_guerra",
+        "emotion": "sad"
+      },
+      "model_name": "pt_BR-faber-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "3b2e455a5e62173ce0fa94be56f233b34b360688f785e38219f07a27504ebc0c",
+      "started_at": "2026-12-15T22:35:22-03:00",
+      "finished_at": "2026-12-15T22:35:23-03:00",
+      "elapsed_s": 1.38,
+      "timings": [
+        {
+          "text": "Acho que essa porta não vai abrir...",
+          "start_s": 0.0,
+          "end_s": 3.039
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Acho",
+          "start_s": 0.0,
+          "end_s": 0.553
+        },
+        {
+          "word": "que",
+          "start_s": 0.553,
+          "end_s": 0.829
+        },
+        {
+          "word": "essa",
+          "start_s": 0.829,
+          "end_s": 1.382
+        },
+        {
+          "word": "porta",
+          "start_s": 1.382,
+          "end_s": 1.934
+        },
+        {
+          "word": "não",
+          "start_s": 1.934,
+          "end_s": 2.21
+        },
+        {
+          "word": "vai",
+          "start_s": 2.21,
+          "end_s": 2.487
+        },
+        {
+          "word": "abrir...",
+          "start_s": 2.487,
+          "end_s": 3.039
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "dimitri_humano_03",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_voice_human\\voice\\dimitri_humano_03.ogg",
+      "duration_s": 1.448073,
+      "loudness_lufs": -16.02,
+      "peak_db": -5.22,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "0e0a16ae74c3439e016cb01f56016fd227665301ed77fb9ab4372acac9d6e048",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Corre, corre!",
+            "engine": "piper",
+            "actual_voice": "pt_BR-faber-medium",
+            "profile": "masc_grossa",
+            "effect": "deep_nasal",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "dimitri_guerra",
+        "emotion": "scared"
+      },
+      "model_name": "pt_BR-faber-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "46bfe9ee847f97cc02c5fa1e9b0da26f42380248f348ce7a16d9c87f7cd4eb27",
+      "started_at": "2026-12-15T22:35:23-03:00",
+      "finished_at": "2026-12-15T22:35:24-03:00",
+      "elapsed_s": 0.83,
+      "timings": [
+        {
+          "text": "Corre, corre!",
+          "start_s": 0.0,
+          "end_s": 1.448
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Corre,",
+          "start_s": 0.0,
+          "end_s": 0.724
+        },
+        {
+          "word": "corre!",
+          "start_s": 0.724,
+          "end_s": 1.448
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "dimitri_humano_04",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_voice_human\\voice\\dimitri_humano_04.ogg",
+      "duration_s": 1.691043,
+      "loudness_lufs": -18.46,
+      "peak_db": -4.38,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "17b95a8378984aa4486fd804ff64f8ab687eb779e1b58f12b7d053a91ece33cf",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Ei, como vai?",
+            "engine": "piper",
+            "actual_voice": "pt_BR-faber-medium",
+            "profile": "masc_grossa",
+            "effect": "deep_nasal",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "dimitri_guerra",
+        "emotion": "happy"
+      },
+      "model_name": "pt_BR-faber-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "6c46961e5575f28fd9b8758b3bbe3c2a3ae0eed55c03c0ab3bd6d946ea388a89",
+      "started_at": "2026-12-15T22:35:24-03:00",
+      "finished_at": "2026-12-15T22:35:25-03:00",
+      "elapsed_s": 1.2,
+      "timings": [
+        {
+          "text": "Ei, como vai?",
+          "start_s": 0.0,
+          "end_s": 1.691
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Ei,",
+          "start_s": 0.0,
+          "end_s": 0.423
+        },
+        {
+          "word": "como",
+          "start_s": 0.423,
+          "end_s": 1.268
+        },
+        {
+          "word": "vai?",
+          "start_s": 1.268,
+          "end_s": 1.691
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    },
+    {
+      "id": "dimitri_humano_05",
+      "type": "voice",
+      "status": "ok",
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\dimitri_voice_human\\voice\\dimitri_humano_05.ogg",
+      "duration_s": 5.2,
+      "loudness_lufs": -16.87,
+      "peak_db": -3.68,
+      "loop_seamless": false,
+      "loop_metrics": null,
+      "sha256": "ed756822660ba292d561b2434d5aa2759502fd63c579129b9f055fb3a4c9cf6a",
+      "blueprint": {
+        "voice_chunks": [
+          {
+            "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+            "engine": "piper",
+            "actual_voice": "pt_BR-faber-medium",
+            "profile": "masc_grossa",
+            "effect": "deep_nasal",
+            "fallback_warning": null
+          }
+        ],
+        "character_id": "dimitri_guerra",
+        "emotion": "sonolento"
+      },
+      "model_name": "pt_BR-faber-medium",
+      "model_version": "3.2.1-gender-fix",
+      "seed": null,
+      "seed_used": null,
+      "params_hash": "f96221b2bfd3f4cdfb0615f77f21a842c9f85f98c5a94ada199830da52cf488e",
+      "started_at": "2026-12-15T22:35:25-03:00",
+      "finished_at": "2026-12-15T22:35:27-03:00",
+      "elapsed_s": 1.39,
+      "timings": [
+        {
+          "text": "Eu tive uma noite bem longa e preciso descansar... Bom dia.",
+          "start_s": 0.0,
+          "end_s": 5.151
+        }
+      ],
+      "word_timings": [
+        {
+          "word": "Eu",
+          "start_s": 0.0,
+          "end_s": 0.258
+        },
+        {
+          "word": "tive",
+          "start_s": 0.258,
+          "end_s": 0.773
+        },
+        {
+          "word": "uma",
+          "start_s": 0.773,
+          "end_s": 1.288
+        },
+        {
+          "word": "noite",
+          "start_s": 1.288,
+          "end_s": 1.803
+        },
+        {
+          "word": "bem",
+          "start_s": 1.803,
+          "end_s": 2.06
+        },
+        {
+          "word": "longa",
+          "start_s": 2.06,
+          "end_s": 2.575
+        },
+        {
+          "word": "e",
+          "start_s": 2.575,
+          "end_s": 2.833
+        },
+        {
+          "word": "preciso",
+          "start_s": 2.833,
+          "end_s": 3.606
+        },
+        {
+          "word": "descansar...",
+          "start_s": 3.606,
+          "end_s": 4.636
+        },
+        {
+          "word": "Bom",
+          "start_s": 4.636,
+          "end_s": 4.893
+        },
+        {
+          "word": "dia.",
+          "start_s": 4.893,
+          "end_s": 5.151
+        }
+      ],
+      "timings_kind": "estimated_proportional"
+    }
+  ]
+}
