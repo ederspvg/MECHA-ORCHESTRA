@@ -1,0 +1,42 @@
+{
+  "contract_version": 1,
+  "generated_from": "mecha_report_20261216_083421.json",
+  "items": [
+    {
+      "id": "clara_fantasma_exploracao",
+      "type": "music",
+      "path": "clara_fantasma_exploracao.ogg",
+      "duration_s": 44.3,
+      "loudness_lufs": -15.9,
+      "peak_db": -1.35,
+      "loop": true,
+      "loop_seamless": true,
+      "seed_used": 2101,
+      "sha256": "346abc67fd41423473fcfa477d646083aa83afd7ea5016abcc165c355d231640"
+    },
+    {
+      "id": "clara_blood_rave_fuga",
+      "type": "music",
+      "path": "clara_blood_rave_fuga.ogg",
+      "duration_s": 35.0,
+      "loudness_lufs": -15.93,
+      "peak_db": -1.95,
+      "loop": false,
+      "loop_seamless": false,
+      "seed_used": 2102,
+      "sha256": "4e1f89f7afda7c90ceb7fa40d4948af210f5b1e754818f7f96e9843990ccf955"
+    },
+    {
+      "id": "clara_blood_code_acao",
+      "type": "music",
+      "path": "clara_blood_code_acao.ogg",
+      "duration_s": 35.0,
+      "loudness_lufs": -15.94,
+      "peak_db": -1.5,
+      "loop": false,
+      "loop_seamless": false,
+      "seed_used": 2103,
+      "sha256": "362861f9a3034b27ddd76e3df01a56d04e1f73905e86d22a96241ae60a7620a4"
+    }
+  ]
+}

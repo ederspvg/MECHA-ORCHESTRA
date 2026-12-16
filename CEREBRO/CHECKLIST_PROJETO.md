@@ -144,3 +144,8 @@
 - [x] 6.9.3 Re-render das 10 trilhas (`output/dimitri_theme/`, hybrid nas atmosféricas e DSP electro nas de ação; retry isolado da `dimitri_jaguar_acao` após `EXPORT_FAILED` por arquivo em uso) + auditoria acústica **10/10** com `audio_manifest.json` integral
 - [x] 6.9.4 Voz humana do Dimitri refeita: novo efeito `deep_nasal` (ressonância 850/2500 Hz, **sem** pitch-drop de monstro e sem eco), base Piper faber, perfil `masc_grossa`, fala baixa/lenta; `dimitri_besta` mantém o `werewolf` p/ a forma transformada; lote `presets/dimitri_voice_human_test.manifest.json` 5/5 em `output/dimitri_voice_human/`
 - [x] 6.9.5 Pitch pós-síntese (6.7.1) confirmado nas vozes humanas: deslocamentos totais de −22 a −38 Hz por emoção registrados no log do TTS, sem troca de voz (`pin_voice`)
+
+### Sprint 6.12 — Trilha da Clara a partir de referências do YouTube (2026-12-16)
+- [x] 6.12.1 Bases baixadas do YouTube p/ `REFERÊNCIAS/musicas/` (MP3, gitignored): *The Phantom of the Opera* (mix RD42JqdlTIbt4 — playlist de rádio com 618 itens; baixada a faixa-âncora), *BLOOD RAVE* (jcC-1xMgPTw, retry após 403) e *Blood Code* (qQEoevHhhbU) + ingestão MIR incremental (catálogo com 24 schemas)
+- [x] 6.12.2 Schemas MIR das bases usados no manifesto: Phantom 117 BPM/D minor (tenso), Blood Rave 136 BPM (energico), Blood Code 117 BPM/D# minor (sombrio)
+- [x] 6.12.3 Trilha da Clara `presets/clara_theme.manifest.json` — 3 faixas **100% instrumentais orquestrais** (exploração da câmara/fuga/ação, bpm/key do MIR de cada base, stems reais na faixa principal) renderizadas 3/3 em `output/clara_theme/` + auditoria acústica **3/3** com `audio_manifest.json`

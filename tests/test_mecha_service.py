@@ -181,6 +181,14 @@ class MechaServiceTests(unittest.TestCase):
             self.assertNotIn("character_id", item)
             self.assertNotIn("lyrics", item)
 
+    def test_clara_theme_manifest_all_orchestra(self):
+        manifest = json.loads((PROJECT_ROOT / "presets" / "clara_theme.manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(manifest["items"]), 3)
+        for item in manifest["items"]:
+            self.assertEqual(item["type"], "music", item["id"])
+            self.assertEqual(item.get("render_engine"), "orchestra", item["id"])
+            self.assertNotIn("lyrics", item)
+
     def test_orchestra_score_deterministic_and_valid(self):
         from orchestra import compose_score
 

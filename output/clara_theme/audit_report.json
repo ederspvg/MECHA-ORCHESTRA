@@ -1,0 +1,63 @@
+{
+  "report_path": "output\\clara_theme\\mecha_report_20261216_083421.json",
+  "audio_manifest_path": "output\\clara_theme\\audio_manifest.json",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "items": [
+    {
+      "shape": [
+        1951425,
+        2
+      ],
+      "nan_count": 0,
+      "inf_count": 0,
+      "rms_dbfs": -18.536980813407094,
+      "peak_dbfs": -1.4006513038759996,
+      "loop_seam": 6.103515625e-05,
+      "ok": true,
+      "errors": [],
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\clara_theme\\music\\clara_fantasma_exploracao.ogg",
+      "sample_rate": 44100,
+      "duration_s": 44.25,
+      "id": "clara_fantasma_exploracao",
+      "status": "ok"
+    },
+    {
+      "shape": [
+        1543500,
+        2
+      ],
+      "nan_count": 0,
+      "inf_count": 0,
+      "rms_dbfs": -18.571395536760484,
+      "peak_dbfs": -1.9615580021479293,
+      "loop_seam": null,
+      "ok": true,
+      "errors": [],
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\clara_theme\\music\\clara_blood_rave_fuga.ogg",
+      "sample_rate": 44100,
+      "duration_s": 35.0,
+      "id": "clara_blood_rave_fuga",
+      "status": "ok"
+    },
+    {
+      "shape": [
+        1543500,
+        2
+      ],
+      "nan_count": 0,
+      "inf_count": 0,
+      "rms_dbfs": -18.40784114730017,
+      "peak_dbfs": -1.506251363859217,
+      "loop_seam": null,
+      "ok": true,
+      "errors": [],
+      "path": "C:\\DEV\\GITHUB\\MECHA-ORCHESTRA\\output\\clara_theme\\music\\clara_blood_code_acao.ogg",
+      "sample_rate": 44100,
+      "duration_s": 35.0,
+      "id": "clara_blood_code_acao",
+      "status": "ok"
+    }
+  ]
+}

@@ -12,20 +12,26 @@
   anasalada** (`deep_nasal`), e **orquestra virtual** (`orchestra.py`: partitura por
   naipe renderizada via sfizz + Sonatina Symphonic Orchestra) com as 10 trilhas do
   Dimitri refeitas **100% instrumentais** (nada de música cantada/MIDI genérico).
-  Testes: `uv run pytest` **66/66** · `uv run ruff check` **verde**.
+  **Sprint 6.12 (2026-12-16):** bases do YouTube p/ a Clara baixadas/ingeridas
+  (Phantom 117/D minor, Blood Rave 136, Blood Code 117/D# minor; catálogo com 24
+  schemas) e trilha-orquestra dela renderizada+auditada 3/3 em `output/clara_theme/`.
+  Testes: `uv run pytest` **67/67** · `uv run ruff check` **verde**.
 - **Áudios de teste versionados neste commit (para escuta sem re-renderizar):**
   `output/uuh_tapera/**` (preset seco), `output/uuh_cast_test/**` (elenco v2),
   `output/dimitri_theme/**` (10 trilhas orquestrais + stems pad/pulse/motif),
+  `output/clara_theme/**` (3 trilhas da Clara + stems da principal),
   `output/dimitri_voice_human/**`, `output/dimitri_voice_test/**` (forma bestial),
   `output/acceptance_example/**`, `output/audacity_macros/*.ny`.
-  ⚠️ Os MP3s de **referência** (`REFERÊNCIAS/`, 21 faixas comerciais) **não** vão no
+  ⚠️ Os MP3s de **referência** (`REFERÊNCIAS/`, 24 faixas comerciais) **não** vão no
   Git de propósito: ficam locais/gitignored; só os schemas matemáticos abstratos
-  (`reference_library/schemas_catalog.jsonl`, 21 registros) estão versionados.
+  (`reference_library/schemas_catalog.jsonl`, 24 registros) estão versionados.
 - **Pendente do Mestre (teste final — ele não teve tempo em 2026-12-15):** escutar
   (1) as 10 trilhas orquestrais do Dimitri em `output/dimitri_theme/music/`
-  (conferir se ainda soam "MIDI anos 80"), (2) a voz humana grave/anasalada do
-  Dimitri em `output/dimitri_voice_human/voice/`, (3) o elenco v2 em
-  `output/uuh_cast_test/voice/` (timbre/idade por personagem), (4) as macros `.ny`
+  (conferir se ainda soam "MIDI anos 80"), (2) a trilha da Clara em
+  `output/clara_theme/music/` (baseada em Phantom of the Opera/Blood Rave/Blood
+  Code), (3) a voz humana grave/anasalada do
+  Dimitri em `output/dimitri_voice_human/voice/`, (4) o elenco v2 em
+  `output/uuh_cast_test/voice/` (timbre/idade por personagem), (5) as macros `.ny`
   no Audacity (se instalar). Decidir também a ciência do **GPL-3 do `piper-tts`**
   antes de distribuir qualquer binário.
 
@@ -72,7 +78,7 @@ Notas de máquina:
 
 ## Próximo passo exato ao retomar
 
-1. Rodar o setup acima; confirmar `uv run pytest` 66/66 + ruff verde.
+1. Rodar o setup acima; confirmar `uv run pytest` 67/67 + ruff verde.
 2. **Teste final do Mestre:** escutar `output/dimitri_theme/music/**` (trilhas
    orquestrais), `output/dimitri_voice_human/voice/**`, `output/uuh_cast_test/**`
    e abrir as macros `.ny` no Audacity; anotar ajustes por personagem/faixa.

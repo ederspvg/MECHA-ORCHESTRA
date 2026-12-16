@@ -1,0 +1,33 @@
+{
+  "contract_version": 1,
+  "defaults": {
+    "music": { "loop": true, "loudness_lufs": -16 }
+  },
+  "items": [
+    {
+      "id": "clara_fantasma_exploracao",
+      "type": "music",
+      "out": "music/clara_fantasma_exploracao.ogg",
+      "prompt": "Soundtrack orquestral sombria e cinematografica para exploracao em ruinas: tema principal da Clara Lopez investigando a camara lendaria de Tapera e a cripta colonial. Referencia de estilo (schema matematico, sem copiar melodia): The Phantom of the Opera — andamento 117 BPM, tonalidade D minor, clima tenso, textura harmonica e densa. Cordas sustentadas, harpa e madeiras em contratema, metais contidos; construcao lenta de tensao ate o drop orquestral. Instrumental, sem vocais.",
+      "duration_s": 45, "loop": true, "seed": 2101, "bpm": 117, "musical_key": "D", "mood": "tenso",
+      "render_engine": "orchestra",
+      "stems": ["pad", "pulse", "motif"]
+    },
+    {
+      "id": "clara_blood_rave_fuga",
+      "type": "music",
+      "out": "music/clara_blood_rave_fuga.ogg",
+      "prompt": "Soundtrack orquestral energica de acao e fuga: Clara foge filmando entre ruinas a noite, vampire techno orquestral a 136 BPM (schema da referencia BLOOD RAVE), pulso pulsante e metais em staccato, percussao orquestral marcante, tensao crescente ate o climax. Composicao original a partir do schema matematico, sem copiar a referencia. Instrumental, sem vocais.",
+      "duration_s": 35, "loop": false, "seed": 2102, "bpm": 136, "musical_key": "F", "mood": "tenso",
+      "render_engine": "orchestra"
+    },
+    {
+      "id": "clara_blood_code_acao",
+      "type": "music",
+      "out": "music/clara_blood_code_acao.ogg",
+      "prompt": "Soundtrack orquestral dark-electro de acao e confrontacao: Clara encurralada nas catacumbas de Tapera decide avancar para a camara em vez de fugir. Base de estilo (schema, sem copiar melodia): Le Castle Vania Blood Code — 117 BPM, D# minor, clima sombrio, pulso eletronico denso traduzido para orquestra (ostinato pizzicato grave, metais marcato, timpanos). Instrumental, sem vocais.",
+      "duration_s": 35, "loop": false, "seed": 2103, "bpm": 117, "musical_key": "D#", "mood": "tenso",
+      "render_engine": "orchestra"
+    }
+  ]
+}
