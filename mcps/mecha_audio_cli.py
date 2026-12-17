@@ -48,6 +48,8 @@ def main(argv=None) -> int:
     parser.add_argument("--manifest", dest="manifest", default="", help="Caminho do manifest JSON")
     parser.add_argument("--out-root", dest="out_root", default="", help="Raiz de saída (deve estar nas allowed_roots)")
     parser.add_argument("--only", dest="only", default="", help="IDs separados por vírgula (regenera só estes)")
+    parser.add_argument("--count", dest="count", type=int, default=0,
+                        help="Variantes por item neste lote (1-8; sobrescreve o count do manifesto)")
     parser.add_argument("--force", action="store_true", help="Regenera mesmo com hash igual")
     parser.add_argument("--health", action="store_true", help="Mostra health e sai")
     parser.add_argument("--selftest", action="store_true", help="Roda smoke test ponta a ponta")
@@ -234,6 +236,7 @@ def main(argv=None) -> int:
             force=bool(args.force),
             work_root=WORK_ROOT / job_tag,
             progress_cb=_cb,
+            count_override=args.count or None,
         )
         final = {
             "status": "ok" if result.get("failed", 0) == 0 else ("partial" if result.get("ok", 0) + result.get("skipped", 0) > 0 else "error"),

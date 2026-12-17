@@ -378,12 +378,15 @@ def _make_loopable(src_wav: str, out_wav: str, fade_sec: float = 0.75) -> str:
         shutil.copy2(src_wav, out_p)
         return str(out_p)
     y = x[:-fade].copy()
-    w = np.linspace(0.0, 1.0, fade)
+    # Equal-power (Épico 7.8.2): sen²+cos²=1 mantém a potência no meio do
+    # crossfade (a rampa linear afunda ~3 dB no centro).
+    theta = np.linspace(0.0, np.pi / 2, fade)
+    w_in = np.sin(theta)
+    w_out = np.cos(theta)
     if y.ndim > 1:
-        wcol = w[:, None]
-    else:
-        wcol = w
-    y[-fade:] = x[-fade:] * (1.0 - wcol) + x[:fade] * wcol
+        w_in = w_in[:, None]
+        w_out = w_out[:, None]
+    y[-fade:] = x[-fade:] * w_out + x[:fade] * w_in
     # Micro-fade de borda (100 ms): o loudnorm/OGG posterior quebraria a
     # continuidade exata fim->início; zerar as bordas garante seam ~0 no loop.
     boundary = min(int(0.10 * sr), len(y) // 8)
@@ -398,6 +401,27 @@ def _make_loopable(src_wav: str, out_wav: str, fade_sec: float = 0.75) -> str:
             y[-boundary:] *= ramp_out
     _scipy_wav.write(str(out_p), sr, (np.clip(y, -1.0, 1.0) * 32767).astype(np.int16))
     return str(out_p)
+
+
+def _trim_trailing_silence(wav_path: str, threshold_db: float = -50.0) -> float:
+    """Corta o silêncio final após o último pico audível (+50 ms) — fim real do SFX (7.8.1)."""
+    path = Path(wav_path)
+    sr, x = _read_wav_float(path)
+    mono = np.max(np.abs(x), axis=1) if x.ndim > 1 else np.abs(x)
+    peak = float(mono.max()) if mono.size else 0.0
+    if peak <= 0:
+        return 0.0
+    frame = max(1, int(0.01 * sr))
+    thresh = peak * (10 ** (float(threshold_db) / 20.0))
+    last = 0
+    for start in range(0, len(mono), frame):
+        if float(mono[start:start + frame].max(initial=0.0)) > thresh:
+            last = start + frame
+    keep = min(len(x), last + int(0.05 * sr))
+    if keep < len(x):
+        kept = x[:keep]
+        _scipy_wav.write(str(path), sr, (np.clip(kept, -1.0, 1.0) * 32767).astype(np.int16))
+    return keep / float(sr)
 
 
 def _loop_metrics(ogg_path: str, work_dir: Path, tag: str) -> dict[str, Any]:
@@ -438,6 +462,7 @@ def _export_final(
     export_base: str,
     target_lufs: float,
     loop: bool,
+    channels: int = 2,
 ) -> dict[str, Any]:
     """Normaliza (loudnorm iterativo até a tolerância), converte p/ OGG q4 via
     optimize_and_export e copia p/ o destino via export_to_godot_folder."""
@@ -455,7 +480,7 @@ def _export_final(
     for _attempt in range(3):
         ff = optimize_and_export(
             src, str(work_dir), export_base, True, ["ogg"],
-            loudnorm_i=cur_i, loudnorm_tp=cur_tp, ogg_quality=4,
+            loudnorm_i=cur_i, loudnorm_tp=cur_tp, ogg_quality=4, channels=channels,
         )
         fpath = (ff.get("files") or {}).get("ogg")
         if not fpath or not Path(fpath).exists():
@@ -561,6 +586,31 @@ def _gen_music_like(item: dict[str, Any], work_dir: Path, progress: Callable, ca
             pass
     _check_cancel(cancel_check)
 
+    # Épico 7.7.3: Stable Audio via bridge (indisponível/licença => DSP com aviso).
+    if str(item.get("render_engine") or "").strip().lower() == "stable-audio":
+        try:
+            import neural_audio_bridge as nb
+
+            raw_stable = str(Path(work_dir) / "music_stable.wav")
+            progress(40, "gerando música via Stable Audio (bridge)")
+            result = nb.generate(
+                prompt, raw_stable, model_key="stable-audio-3-small-music",
+                duration_s=duration, seed=int(bp["seed"]) if str(bp.get("seed", "")).isdigit() else None,
+                commercial=bool(item.get("commercial", False)),
+                confirmed=bool(item.get("license_confirmed", False)))
+            bp["render_engine"] = "stable-audio"
+            bp["render_actual"] = "stable-audio"
+            bp["bridge"] = result
+            return {
+                "raw_wav": raw_stable,
+                "blueprint": bp,
+                "seed_used": bp.get("seed"),
+                "render_engine": "stable-audio",
+                "model_name": "stable-audio-3-small-music",
+            }
+        except Exception as e:
+            bp["render_warning"] = f"Stable Audio indisponível/bloqueado ({str(e)[:250]}); fallback DSP"
+
     # Sprint 6.10: orquestra virtual (partitura por naipe via sfizz+SSO).
     # Indisponível => fallback DSP/hybrid abaixo com render_warning (nunca finge).
     render_engine_req = str(item.get("render_engine") or "dsp").strip().lower()
@@ -628,7 +678,45 @@ def _gen_music_like(item: dict[str, Any], work_dir: Path, progress: Callable, ca
 def _gen_sfx_like(item: dict[str, Any], work_dir: Path, progress: Callable, cancel_check) -> dict[str, Any]:
     prompt = str(item.get("prompt") or "")
     duration = float(item.get("duration_s") or 2.0)
+    # Épico 7.7.3: SFX via Stable Audio no bridge (indisponível => DSP abaixo com aviso no bp)
+    _stable_warning = None
+    # Épico 7.8.1: Dasheng/MiDasheng via bridge + auto-stop (corte do silêncio final).
+    if str(item.get("render_engine") or "").strip().lower() == "dasheng":
+        try:
+            import neural_audio_bridge as nb
+
+            raw_dash = str(Path(work_dir) / "sfx_dasheng.wav")
+            progress(35, "gerando SFX via Dasheng (bridge)")
+            nb.generate(prompt, raw_dash, model_key="midashenglm-gen",
+                        duration_s=min(duration, 120.0),
+                        commercial=bool(item.get("commercial", False)),
+                        confirmed=bool(item.get("license_confirmed", False)),
+                        allow_noncommercial_test=bool(item.get("allow_noncommercial_test", False)))
+            kept_s = _trim_trailing_silence(raw_dash)
+            return {"raw_wav": raw_dash,
+                    "blueprint": {"render_engine": "dasheng", "render_actual": "dasheng",
+                                  "trimmed_to_s": round(kept_s, 3)},
+                    "seed_used": None, "model_name": "midashenglm-gen"}
+        except Exception as e:
+            _stable_warning = f"Dasheng indisponível/bloqueado ({str(e)[:250]}); fallback DSP"
+    if str(item.get("render_engine") or "").strip().lower() == "stable-audio":
+        try:
+            import neural_audio_bridge as nb
+
+            raw_stable = str(Path(work_dir) / "sfx_stable.wav")
+            progress(35, "gerando SFX via Stable Audio (bridge)")
+            nb.generate(prompt, raw_stable, model_key="stable-audio-3-sfx",
+                        duration_s=min(duration, 120.0),
+                        commercial=bool(item.get("commercial", False)),
+                        confirmed=bool(item.get("license_confirmed", False)))
+            return {"raw_wav": raw_stable,
+                    "blueprint": {"render_engine": "stable-audio", "render_actual": "stable-audio"},
+                    "seed_used": None, "model_name": "stable-audio-3-sfx"}
+        except Exception as e:
+            _stable_warning = f"Stable Audio indisponível/bloqueado ({str(e)[:250]}); fallback DSP"
     bp = generate_audio_blueprint(prompt=prompt, category="sfx", duration=duration, model=str(item.get("model") or ""))
+    if _stable_warning:
+        bp["render_warning"] = _stable_warning
     if item.get("sfx_type"):
         bp["sfx_type"] = str(item["sfx_type"]).lower()
     try:
@@ -972,7 +1060,8 @@ def _execute_item(resolved: dict[str, Any], work_dir: Path, progress: Callable, 
     _check_cancel(cancel_check)
 
     progress(75, "exportando ogg normalizado")
-    exp = _export_final(gen["raw_wav"], dest, work_dir, "main", float(resolved["loudness_lufs"]), bool(resolved.get("loop")))
+    exp = _export_final(gen["raw_wav"], dest, work_dir, "main", float(resolved["loudness_lufs"]),
+                        bool(resolved.get("loop")), channels=int(resolved.get("channels", 2)))
 
     stems_report = []
     for stem in (resolved.get("stems") or []):
@@ -987,7 +1076,8 @@ def _execute_item(resolved: dict[str, Any], work_dir: Path, progress: Callable, 
             stem_kind = "simulated_filter"
         stem_dest = dest.with_name(f"{dest.stem}_{stem}.ogg")
         validate_allowed(stem_dest)
-        sexp = _export_final(stem_raw, stem_dest, work_dir, f"stem_{stem}", float(resolved["loudness_lufs"]), bool(resolved.get("loop")))
+        sexp = _export_final(stem_raw, stem_dest, work_dir, f"stem_{stem}", float(resolved["loudness_lufs"]),
+                             bool(resolved.get("loop")), channels=int(resolved.get("channels", 2)))
         stems_report.append({
             "stem": stem,
             "kind": stem_kind,
@@ -1038,7 +1128,7 @@ def _execute_item(resolved: dict[str, Any], work_dir: Path, progress: Callable, 
 
 def _defaults_for(defaults: dict[str, Any], typ: str) -> dict[str, Any]:
     merged: dict[str, Any] = {}
-    for k in ("duration_s", "loop", "seed", "loudness_lufs", "keep_work", "mode"):
+    for k in ("duration_s", "loop", "seed", "loudness_lufs", "keep_work", "mode", "count", "channels"):
         if k in defaults:
             merged[k] = defaults[k]
     if "duration" in defaults and "duration_s" not in merged:
@@ -1121,8 +1211,10 @@ def _resolve_item(raw: dict[str, Any], defaults: dict[str, Any], out_root: Path)
             raise _err("INVALID_ITEM", f"Item {item_id}: stems inválidos (use apenas {list(STEM_FILTERS)}).")
 
     render_engine = str(raw.get("render_engine") or dm.get("render_engine") or "dsp").strip().lower()
-    if typ == "music" and render_engine not in ("dsp", "fluidsynth", "hybrid", "orchestra"):
-        raise _err("INVALID_ITEM", f"Item {item_id}: render_engine inválido '{render_engine}' (use dsp|fluidsynth|hybrid|orchestra).")
+    if typ == "music" and render_engine not in ("dsp", "fluidsynth", "hybrid", "orchestra", "stable-audio"):
+        raise _err("INVALID_ITEM", f"Item {item_id}: render_engine inválido '{render_engine}' (use dsp|fluidsynth|hybrid|orchestra|stable-audio).")
+    if typ in ("sfx", "ambience") and render_engine not in ("dsp", "stable-audio", "dasheng"):
+        raise _err("INVALID_ITEM", f"Item {item_id}: render_engine inválido '{render_engine}' p/ {typ} (use dsp|stable-audio|dasheng).")
     tts_engine = str(raw.get("tts_engine") or dm.get("tts_engine") or "edge").strip().lower()
     if typ in ("voice", "song") and tts_engine not in (
             "edge", "piper", "kokoro", "gemini", "google-cloud", "google_gemini_tts", "google_cloud_tts", "bridge"):
@@ -1134,6 +1226,18 @@ def _resolve_item(raw: dict[str, Any], defaults: dict[str, Any], out_root: Path)
     song_engine = str(raw.get("song_engine") or dm.get("song_engine") or "").strip().lower()
     if song_engine and (typ != "song" or song_engine != "ace-step"):
         raise _err("INVALID_ITEM", f"Item {item_id}: song_engine inválido '{song_engine}' (use ace-step em itens song).")
+    # count (variantes 7.8.2): inteiro 1..8 (expansão acontece no run_manifest)
+    _count_raw = raw.get("count", dm.get("count", 1))
+    if isinstance(_count_raw, bool) or not str(_count_raw).strip().lstrip("-").isdigit():
+        raise _err("INVALID_ITEM", f"Item {item_id}: count deve ser inteiro entre 1 e 8.")
+    count_val = int(_count_raw)
+    if not 1 <= count_val <= 8:
+        raise _err("INVALID_ITEM", f"Item {item_id}: count deve ser inteiro entre 1 e 8.")
+    # channels (mono 3D ou estéreo)
+    _ch_raw = str(raw.get("channels", dm.get("channels", "stereo"))).strip().lower()
+    channels_val = {"mono": 1, "1": 1, "stereo": 2, "2": 2}.get(_ch_raw)
+    if channels_val is None:
+        raise _err("INVALID_ITEM", f"Item {item_id}: channels inválido '{_ch_raw}' (use mono|stereo).")
     try:
         exec_mode, exec_source = resolve_mode(raw.get("mode") or dm.get("mode"))
     except ValueError as e:
@@ -1190,6 +1294,8 @@ def _resolve_item(raw: dict[str, Any], defaults: dict[str, Any], out_root: Path)
         "tts_engine": tts_engine,
         "voice_model": raw.get("voice_model", ""),
         "song_engine": song_engine,
+        "count": count_val,
+        "channels": channels_val,
         "choir": bool(raw.get("choir", dm.get("choir", False))),
         "mode": exec_mode,
         "mode_source": exec_source,
@@ -1288,6 +1394,36 @@ def _append_provenance(entry: dict[str, Any]) -> None:
         pass
 
 
+def _expand_count_variants(raw_items: list[Any], defaults: dict[str, Any],
+                           count_override: int | None = None) -> list[Any]:
+    """Expande `count` (Épico 7.8.2) em variantes determinísticas (_v2, _v3…) com seed+k."""
+    expanded: list[Any] = []
+    for raw in raw_items:
+        if not isinstance(raw, dict):
+            expanded.append(raw)
+            continue
+        typ = str(raw.get("type") or "")
+        dm = _defaults_for(defaults or {}, typ)
+        raw_count = count_override if count_override is not None else raw.get("count", dm.get("count", 1))
+        if isinstance(raw_count, bool) or not str(raw_count).strip().lstrip("-").isdigit():
+            raise _err("INVALID_MANIFEST", f"Item {raw.get('id')}: count deve ser inteiro entre 1 e 8.")
+        count = int(raw_count)
+        if not 1 <= count <= 8:
+            raise _err("INVALID_MANIFEST", f"Item {raw.get('id')}: count deve ser inteiro entre 1 e 8.")
+        for n in range(count):
+            variant = dict(raw)
+            variant.pop("count", None)
+            if n > 0:
+                variant["id"] = f"{raw.get('id')}_v{n + 1}"
+                out_path = Path(str(raw.get("out") or raw.get("out_path") or raw.get("out_name") or "out.ogg"))
+                variant["out"] = str(out_path.with_name(f"{out_path.stem}_v{n + 1}{out_path.suffix}"))
+                if isinstance(variant.get("seed"), int):
+                    variant["seed"] = int(variant["seed"]) + n
+                variant["variant_index"] = n + 1
+            expanded.append(variant)
+    return expanded
+
+
 def run_manifest(
     manifest_path: str,
     out_root: str | None = None,
@@ -1296,6 +1432,7 @@ def run_manifest(
     work_root: Path | None = None,
     progress_cb: Callable[[dict[str, Any]], None] | None = None,
     cancel_check: Callable[[], None] | None = None,
+    count_override: int | None = None,
 ) -> dict[str, Any]:
     def emit(kind: str, payload: dict[str, Any]) -> None:
         if progress_cb:
@@ -1321,6 +1458,8 @@ def run_manifest(
         if unknown:
             raise _err("INVALID_MANIFEST", f"IDs pedidos não existem no manifest: {unknown}")
         raw_items = [it for it in raw_items if str(it.get("id")) in set(only)]
+
+    raw_items = _expand_count_variants(raw_items, defaults, count_override=count_override)
 
     root = Path(out_root).resolve() if out_root else default_out_root()
     validate_allowed(root)

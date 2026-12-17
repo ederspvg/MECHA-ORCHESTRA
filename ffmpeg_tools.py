@@ -60,11 +60,13 @@ def optimize_and_export(
     loudnorm_i: float = -16.0,
     loudnorm_tp: float = -1.5,
     ogg_quality: int = 6,
+    channels: int = 2,
 ) -> dict[str, Any]:
     """
     Uses FFMPEG to normalize audio (EBU R128 / loudnorm ou gentle limiter) e converter
     para WAV (Godot SFX), OGG Vorbis (Godot Music/Loop) e MP3 (YouTube).
     loudnorm_i / loudnorm_tp / ogg_quality são configuráveis (defaults = comportamento histórico).
+    `channels` 1 = mono (SFX p/ áudio espacial 3D), 2 = estéreo (default histórico).
     """
     src = Path(input_wav).resolve()
     out_dir = Path(output_dir).resolve()
@@ -96,12 +98,13 @@ def optimize_and_export(
         if af_chain:
             cmd.extend(["-af", af_chain])
 
+        n_channels = 1 if int(channels) == 1 else 2
         if fmt_clean == "wav":
-            cmd.extend(["-ar", "44100", "-ac", "2", "-c:a", "pcm_s16le", str(temp_target)])
+            cmd.extend(["-ar", "44100", "-ac", str(n_channels), "-c:a", "pcm_s16le", str(temp_target)])
         elif fmt_clean == "ogg":
-            cmd.extend(["-ar", "44100", "-ac", "2", "-c:a", "libvorbis", "-q:a", str(int(ogg_quality)), str(temp_target)])
+            cmd.extend(["-ar", "44100", "-ac", str(n_channels), "-c:a", "libvorbis", "-q:a", str(int(ogg_quality)), str(temp_target)])
         elif fmt_clean == "mp3":
-            cmd.extend(["-ar", "44100", "-ac", "2", "-c:a", "libmp3lame", "-b:a", "192k", str(temp_target)])
+            cmd.extend(["-ar", "44100", "-ac", str(n_channels), "-c:a", "libmp3lame", "-b:a", "192k", str(temp_target)])
         else:
             continue
 

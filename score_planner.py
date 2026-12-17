@@ -279,6 +279,45 @@ def fallback_abc(title: str = "Composed Fallback") -> str:
     return _FALLBACK_ABC.replace("Composed Fallback", title)
 
 
+def render_abc_wav(abc_text: str, out_wav: str | Path, *, engine: str = "fluidsynth",
+                   bpm: float | None = None, soundfont: str | None = None,
+                   voice_to_naipe: dict[str, str] | None = None) -> dict:
+    """ABC -> eventos validados -> MIDI -> WAV (FluidSynth) ou mix orquestral (sfizz+SSO)."""
+    parsed = parse_abc(abc_text)
+    if not parsed["valid"]:
+        raise ValueError(f"ABC inválido: {parsed['errors'][:3]}")
+    out = Path(out_wav)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    use_bpm = float(bpm or 90.0)
+    max_beat = 0.0
+    for events in parsed["events_by_voice"].values():
+        for ev in events:
+            max_beat = max(max_beat, float(ev["start"]) + float(ev["dur"]))
+    duration_s = max_beat * 60.0 / use_bpm if use_bpm else 0.0
+    eng = (engine or "fluidsynth").strip().lower()
+    if eng == "fluidsynth":
+        from fluidsynth_bridge import render_midi_wav
+
+        midi_path = out.with_suffix(".mid")
+        events_to_midi(parsed["events_by_voice"], use_bpm, midi_path)
+        info = render_midi_wav(midi_path, out, duration_s, soundfont=soundfont)
+        return {"path": str(out), "engine": "fluidsynth", "bpm": use_bpm,
+                "duration_s": duration_s, "validation": score_abc(abc_text), "render": info}
+    if eng == "orchestra":
+        from orchestra import render_events_by_naipe
+
+        result = render_events_by_naipe(
+            parsed["events_by_voice"], use_bpm, duration_s, out.parent,
+            voice_to_naipe=voice_to_naipe)
+        import shutil
+
+        shutil.copy2(result["raw_wav"], out)
+        return {"path": str(out), "engine": "orchestra", "bpm": use_bpm,
+                "duration_s": duration_s, "validation": score_abc(abc_text),
+                "render": result.get("info")}
+    raise ValueError(f"engine ABC desconhecido: {engine!r} (use fluidsynth|orchestra)")
+
+
 def ollama_abc(prompt: str, bars: int = 8, model: str = "") -> dict:
     """Ollama escreve ABC (subset validado) com 1 reparo; fallback determinístico se falhar."""
     import ollama as _ollama_mod

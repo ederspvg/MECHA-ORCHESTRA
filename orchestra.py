@@ -353,3 +353,101 @@ def compose_and_render(blueprint: dict[str, Any], duration_s: float, work_dir: s
             "warnings": warnings,
         },
     }
+
+
+_VOICE_TO_NAIPE_DEFAULT = [
+    "strings_high_sustain", "strings_mid_sustain", "woodwinds_sustain",
+    "basses_sustain", "brass_sustain", "harp",
+]
+
+
+def render_events_by_naipe(events_by_voice: dict[str, list[dict[str, Any]]], bpm: float,
+                           duration_s: float, work_dir: str | Path,
+                           voice_to_naipe: dict[str, str] | None = None) -> dict[str, Any]:
+    """Renderiza eventos externos (ex.: do score_planner ABC) por naipe via sfizz+SSO.
+
+    Vozes sem mapeamento explícito caem na ordem padrão de naipes por índice da
+    voz ordenada. Eventos no formato do score_planner: {midi, start, dur}.
+    Levanta OrchestraUnavailable sem sfizz/SSO (nunca finge render orquestral).
+    """
+    exe = find_sfizz_render()
+    if exe is None:
+        raise OrchestraUnavailable(
+            "sfizz_render não encontrado (rode fetch_orchestra_assets.py p/ instalar o sfizz 1.2.3)")
+    if not SSO_ROOT.exists():
+        raise OrchestraUnavailable(
+            "Biblioteca SSO não encontrada em models/orchestra-sso (rode fetch_orchestra_assets.py)")
+    work = Path(work_dir)
+    orch_dir = work / "orchestra_events"
+    orch_dir.mkdir(parents=True, exist_ok=True)
+    mapping = dict(voice_to_naipe or {})
+    for idx, voice_id in enumerate(sorted(events_by_voice)):
+        mapping.setdefault(str(voice_id), _VOICE_TO_NAIPE_DEFAULT[idx % len(_VOICE_TO_NAIPE_DEFAULT)])
+    by_naipe: dict[str, list[dict[str, Any]]] = {}
+    for voice_id, events in events_by_voice.items():
+        naipe = mapping.get(str(voice_id))
+        if naipe not in NAIPE_PATCHES:
+            continue
+        for ev in events:
+            if ev.get("midi") is None:
+                continue
+            by_naipe.setdefault(naipe, []).append({
+                "midi": int(ev["midi"]), "start_beat": float(ev["start"]),
+                "dur_beats": float(ev["dur"]), "velocity": 85,
+            })
+    n_samples = int(float(duration_s) * SR)
+    group_wavs: dict[str, str] = {}
+    gains: dict[str, tuple[float, float]] = {}
+    warnings: list[str] = []
+    rendered: dict[str, Any] = {}
+    for naipe, evs in sorted(by_naipe.items()):
+        if not evs:
+            continue
+        rel_patch, gl, gr = NAIPE_PATCHES[naipe]
+        sfz_path = SSO_ROOT / rel_patch
+        if not sfz_path.exists():
+            warnings.append(f"patch ausente p/ {naipe}: {rel_patch}")
+            continue
+        midi_path = orch_dir / f"{naipe}.mid"
+        wav_path = orch_dir / f"{naipe}.wav"
+        _write_group_midi(evs, float(bpm), midi_path)
+        try:
+            _render_group(exe, sfz_path, midi_path, wav_path, float(duration_s))
+        except OrchestraUnavailable as e:
+            warnings.append(f"{naipe}: {e}")
+            continue
+        group_wavs[naipe] = str(wav_path)
+        gains[naipe] = (gl, gr)
+        rendered[naipe] = {"patch": rel_patch, "events": len(evs), "voice_source": str(mapping)}
+    if not group_wavs:
+        raise OrchestraUnavailable("Nenhum naipe pôde ser renderizado a partir dos eventos.")
+    mix = _mix_groups(group_wavs, gains, n_samples)
+    mix = _apply_delay_reverb(mix, delay_sec=60.0 / float(bpm) * 0.75, delay_mix=0.15, reverb_mix=0.25)
+    mix = np.tanh(mix * 1.15) * 0.85
+    fade = min(int(0.8 * SR), n_samples // 6)
+    if fade > 0:
+        mix[:fade] *= np.linspace(0.0, 1.0, fade)[:, None]
+        mix[-fade:] *= np.linspace(1.0, 0.0, fade)[:, None]
+    raw_wav = str(work / "orchestra_events_mix.wav")
+    save_stereo_wav(raw_wav, mix)
+    stem_wavs: dict[str, str] = {}
+    for stem_name, naipe_list in STEM_GROUPS.items():
+        sub = {n: p for n, p in group_wavs.items() if n in naipe_list}
+        if not sub:
+            continue
+        stem_mix = np.tanh(_mix_groups(sub, gains, n_samples) * 1.1) * 0.85
+        sp = str(orch_dir / f"stem_{stem_name}.wav")
+        save_stereo_wav(sp, stem_mix)
+        stem_wavs[stem_name] = sp
+    return {
+        "raw_wav": raw_wav,
+        "stem_wavs": stem_wavs,
+        "info": {
+            "engine": "orchestra-events-sfizz",
+            "sfizz_render": str(exe),
+            "bpm": float(bpm),
+            "naipes": rendered,
+            "warnings": warnings,
+            "voice_to_naipe": mapping,
+        },
+    }

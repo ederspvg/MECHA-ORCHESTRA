@@ -15,7 +15,12 @@
   **Sprint 6.12 (2026-12-16):** bases do YouTube p/ a Clara baixadas/ingeridas
   (Phantom 117/D minor, Blood Rave 136, Blood Code 117/D# minor; catálogo com 24
   schemas) e trilha-orquestra dela renderizada+auditada 3/3 em `output/clara_theme/`.
-  Testes: `uv run pytest` **67/67** · `uv run ruff check` **verde**.
+  **Épico 7 (2026-12-17, commits locais a partir de `b6ae88b`, push aguarda o Mestre):**
+  seletor de modo diurno/noturno/GPU, fila persistente c/ subprocesso, bridge Mirli/audio.cpp
+  c/ trava de licenças, YouTube autônomo/manual+upload, Google TTS c/ quota/cache (chave no
+  `.env` local), ACE-Step via bridge, coral SATB + pyworld, partituras Ollama→orquestra,
+  Stable Audio/Dasheng via bridge, loop equal-power, `--count`/mono.
+  Testes: `uv run pytest` **123/123** · `uv run ruff check` **verde**.
 - **Áudios de teste versionados neste commit (para escuta sem re-renderizar):**
   `output/uuh_tapera/**` (preset seco), `output/uuh_cast_test/**` (elenco v2),
   `output/dimitri_theme/**` (10 trilhas orquestrais + stems pad/pulse/motif),
@@ -51,6 +56,9 @@ uv run python fetch_piper_voices.py pt_BR-cadu-medium
 uv run python fetch_piper_voices.py pt_BR-jeff-medium
 uv run python fetch_piper_voices.py pt_BR-faber-medium
 uv run python fetch_kokoro_assets.py                # Kokoro v1.0 (~354 MB, opcional p/ vozes Kokoro)
+uv run python fetch_neural_assets.py --audiocpp     # runtime audio.cpp CPU (~41 MB) p/ ~/.local/bin
+# opcional: instalar o Mirli (instalador baixado em %LOCALAPPDATA%\Programs\Mirli\downloads)
+# e gerar chaves Google no .env local (ver .env.example) p/ validar os provedores 7.5B
 uv run pytest; uv run ruff check
 ```
 

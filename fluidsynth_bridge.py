@@ -84,6 +84,40 @@ def resolve_soundfont(name_or_path: str | None = None,
     raise FluidSynthUnavailable("Nenhum .sf2 em soundfonts/ (rode fetch_fluidsynth_assets.py --soundfont)")
 
 
+# Catálogo por perfil estilístico (Épico 7.7.2): só arquivos com licença
+# verificada entram como disponíveis; perfil sem arquivo verificado resolve
+# com erro explícito (nunca baixa/cai em silêncio para outro perfil).
+SOUNDFONT_PROFILES: dict[str, dict] = {
+    "orchestra": {
+        "description": "Orquestra sinfônica (GM completo p/ cordas/metais/madeiras)",
+        "files": [{"name": DEFAULT_SOUNDFONT, "license": "MIT", "class": "verde"}],
+    },
+    "band": {
+        "description": "Banda (bateria acústica, baixo elétrico, guitarras, piano/órgão)",
+        "files": [],  # spike de licença/download pendente (7.7.2) — nenhum chute de URL
+    },
+    "electronic": {
+        "description": "Eletrônica (synths, basses, drum machines)",
+        "files": [],
+    },
+}
+
+
+def resolve_soundfont_for_profile(profile: str,
+                                  soundfonts_dir: Path = SOUNDFONTS_DIR) -> Path:
+    entry = SOUNDFONT_PROFILES.get(profile)
+    if entry is None:
+        raise FluidSynthUnavailable(f"perfil SoundFont desconhecido: {profile!r} "
+                                    f"(use {sorted(SOUNDFONT_PROFILES)})")
+    for spec in entry["files"]:
+        candidate = soundfonts_dir / spec["name"]
+        if candidate.exists():
+            return candidate
+    raise FluidSynthUnavailable(
+        f"perfil {profile!r} sem .sf2 verificado em {soundfonts_dir} "
+        f"(catálogo atual: {[f['name'] for f in entry['files']] or 'vazio — spike pendente'})")
+
+
 def _scale_midi(root_offset: int, intervals: list[int], degree: int, octave: int) -> int:
     idx = degree % len(intervals)
     return 12 * (octave + 1 + degree // len(intervals)) + root_offset + intervals[idx]
@@ -144,21 +178,20 @@ def build_midi(blueprint: dict, duration_s: float, out_mid: str | Path) -> dict:
     return {"bpm": bpm, "bars": bars, "notes": note_count, "path": str(out_mid)}
 
 
-def render_fluidsynth_wav(
-    blueprint: dict,
+def render_midi_wav(
+    midi_path: str | Path,
     out_wav: str | Path,
     duration_s: float,
     soundfont: str | None = None,
     timeout_s: float = 180.0,
 ) -> dict:
+    """Renderiza um MIDI existente (ex.: do score_planner) via FluidSynth CLI."""
     exe = find_fluidsynth()
     if not exe:
         raise FluidSynthUnavailable("fluidsynth não está no PATH (rode fetch_fluidsynth_assets.py --fluidsynth)")
     sf_path = resolve_soundfont(soundfont)
     out_wav = Path(out_wav)
     out_wav.parent.mkdir(parents=True, exist_ok=True)
-    midi_path = out_wav.with_suffix(".mid")
-    info = build_midi(blueprint, duration_s, midi_path)
     cmd = [exe, "-ni", "-r", "44100", "-F", str(out_wav), str(sf_path), str(midi_path)]
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
@@ -170,7 +203,23 @@ def render_fluidsynth_wav(
         raise FluidSynthUnavailable(f"fluidsynth falhou (rc={proc.returncode}): {tail}")
     _trim_wav(out_wav, float(duration_s))
     return {"path": str(out_wav), "midi_path": str(midi_path), "soundfont": sf_path.name,
-            "engine": "fluidsynth", **info}
+            "engine": "fluidsynth"}
+
+
+def render_fluidsynth_wav(
+    blueprint: dict,
+    out_wav: str | Path,
+    duration_s: float,
+    soundfont: str | None = None,
+    timeout_s: float = 180.0,
+) -> dict:
+    out_wav = Path(out_wav)
+    out_wav.parent.mkdir(parents=True, exist_ok=True)
+    midi_path = out_wav.with_suffix(".mid")
+    info = build_midi(blueprint, duration_s, midi_path)
+    rendered = render_midi_wav(midi_path, out_wav, duration_s, soundfont=soundfont,
+                               timeout_s=timeout_s)
+    return {**rendered, **info}
 
 
 def _trim_wav(path: Path, duration_s: float) -> None:

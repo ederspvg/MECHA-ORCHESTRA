@@ -189,10 +189,10 @@
 - [~] 7.6.3 DiffSinger/SoulX: **no-go PT por ora** — nenhuma voz acústica DiffSinger em português verificada (modelos/datasets zh/en; dataset próprio é projeto separado) e o SoulX do catálogo audio.cpp é zh/en/yue + SVC. Ficam como candidatos GPU se surgirem vozes PT; canto PT segue com ACE-Step (bridge), híbrido TTS+pyworld e coral SATB
 
 ### Sprint 7.7 — Partituras com IA + SoundFonts por estilo
-- [ ] 7.7.1 Planejador ABC via Ollama (modelo vencedor de 7.0.2) + conversor ABC→MIDI validado → alimenta `orchestra.py`/`fluidsynth_bridge.py`
-- [ ] 7.7.2 Catálogo SF2 por perfil (orquestra/banda/eletrônica) com licença checada por arquivo; stems verticais adaptativos por intensidade
-- [ ] 7.7.3 Stable Audio 3 via bridge respeitando a licença Community (tabela 7.0.1)
+- [x] 7.7.1 Planejador ABC (few-shot da 7.0.2) + `render_abc_wav`: ABC validado → MIDI → **FluidSynth real** e **orquestra sfizz+SSO real** (mapeamento voz→naipe em `orchestra.render_events_by_naipe`, stems reais por grupo)
+- [~] 7.7.2 Catálogo `SOUNDFONT_PROFILES` em `fluidsynth_bridge.py` (orquestra = MuseScore_General MIT verificado; banda/eletrônica **vazios de propósito** até spike de licença/download por arquivo — perfil sem arquivo verificado falha explícito, nunca chute de URL); stems verticais já existem por naipe na orquestra e por filtro no DSP
+- [x] 7.7.3 Stable Audio 3 via bridge: `render_engine: stable-audio` em música (small-music) e SFX (small-sfx) com trava Community (amarelo: `commercial`+`license_confirmed`), fallback DSP c/ warning quando indisponível/bloqueado
 
 ### Sprint 7.8 — SFX/ambientes naturais
-- [ ] 7.8.1 Dasheng/MiDasheng via bridge c/ corte de silêncio final (fim real do som, sem silêncio morto)
-- [ ] 7.8.2 Loop equal-power no `_make_loopable` (substituir rampa linear), `--count N` variantes determinísticas de SFX, exportação mono p/ áudio 3D (teto de volume atual mantido)
+- [x] 7.8.1 Dasheng/MiDasheng via bridge (`render_engine: dasheng` em SFX, licença vermelha ⇒ só teste não-comercial opt-in) com `_trim_trailing_silence` (corta após o último pico audível +50 ms) — testado c/ WAV real de 1 s + 1 s de silêncio
+- [x] 7.8.2 Loop **equal-power** (sen/cos) no `_make_loopable` mantendo o micro-fade de borda; **`count` 1–8** no manifesto + `--count` na CLI (variantes determinísticas `_v2…` c/ seed+k via expansão no `run_manifest`); exportação **mono** (`"channels": "mono"`) p/ áudio 3D via `optimize_and_export(channels=)`; teto de volume atual (TP −1,5) mantido por decisão D5
