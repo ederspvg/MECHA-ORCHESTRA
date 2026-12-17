@@ -538,7 +538,8 @@ def generate_neural_speech(
             engine_used, actual_voice, produced_direct_wav = provider, voice_model or provider, True
             _normalize_peak_wav(out_path)
             _convert_wav_44100(out_path)
-            _apply_pitch_shift(out_path, int(resolved.get("pitch_hz", 0) or 0), gender)
+            # Sem pitch-shift aqui: o estilo do Gemini já controla o tom; aplicar
+            # o pitch do perfil por cima engrossava a voz artificialmente (ogro).
         except Exception as e:
             if pin_voice:
                 # Timbre travado: nunca troca a voz em silêncio (nem p/ Edge).
@@ -561,7 +562,8 @@ def generate_neural_speech(
             engine_used, actual_voice, produced_direct_wav = "bridge", result.get("sound_id"), True
             _normalize_peak_wav(out_path)
             _convert_wav_44100(out_path)
-            _apply_pitch_shift(out_path, int(resolved.get("pitch_hz", 0) or 0), gender)
+            if not style:  # com estilo definido, o tom vem do modelo — sem pitch duplicado
+                _apply_pitch_shift(out_path, int(resolved.get("pitch_hz", 0) or 0), gender)
         except Exception as e:
             if pin_voice:
                 return {

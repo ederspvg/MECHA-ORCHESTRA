@@ -1,0 +1,20 @@
+{
+  "contract_version": 1,
+  "defaults": {
+    "voice": { "loudness_lufs": -16 }
+  },
+  "items": [
+    {
+      "id": "fala_dimitri_escuridao_v2",
+      "type": "voice",
+      "out": "voice/fala_dimitri_escuridao_v2.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "Sei que está aí, eu posso te ver mesmo na escuridão...",
+      "emotion": "neutral",
+      "tts_engine": "gemini",
+      "voice_model": "Orus",
+      "voice_style": "Adult Brazilian male voice in his natural pitch, warm resonant chest voice, clear diction, mature and seasoned storyteller timber, calm, quiet, brooding and subtly menacing, slow measured pace, intimate close-mic presence. Natural human voice, not gravelly, not a monster, do not force the pitch down.",
+      "mode": "noturno_qualidade"
+    }
+  ]
+}

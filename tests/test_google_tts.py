@@ -132,6 +132,21 @@ class GoogleTtsTests(unittest.TestCase):
         self.assertNotIn("<gasp>", cleaned)
         self.assertIn("...", cleaned)  # pausa vira reticências, não some o ritmo
 
+    def test_gemini_does_not_double_pitch_shift(self):
+        # Perfil 'monstro' tem pitch -28 Hz; no Gemini o estilo já dá o tom e o
+        # pitch-shift pós-síntese engrossava a voz artificialmente (v1 do Dimitri).
+        def fake_synth(text, out_wav, **kw):
+            wavfile.write(str(out_wav), 24000, np.zeros(2400, dtype=np.int16))
+            return out_wav
+
+        out = self.tmp / "g.wav"
+        with patch.object(gt, "synthesize_google", side_effect=fake_synth), \
+             patch.object(te, "_apply_pitch_shift") as mock_shift:
+            res = te.generate_neural_speech("olá", str(out), voice="monstro",
+                                             engine="gemini", effect="clean")
+        mock_shift.assert_not_called()
+        self.assertEqual(res["engine"], "gemini")
+
     def test_pin_voice_never_falls_back_when_google_fails(self):
         def boom(*a, **k):
             raise gt.GoogleQuotaError("cota diária", kind="daily")
