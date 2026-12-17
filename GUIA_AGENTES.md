@@ -78,6 +78,13 @@ Padrão de toda geração: a tool enfileira no worker serial; com `wait=true` ag
 `mecha_neural_generate(prompt="dark orchestral drone, strings", out_name="music/drone.ogg", model_key="stable-audio-3-small-music", duration_s=30, commercial=false)`
 — licença Community (amarela): para uso comercial exige `license_confirmed=true` consciente.
 
+**f) Exemplo completo reproduzível — teste noturno (trilha + fala do Dimitri, validado em 2026-12-17):**
+1. `mecha_neural_health` (Mirli no ar) e `mecha_google_quota` (teto do dia). Se o modelo de música não estiver `installed` em `mecha_neural_models`: `mecha_neural_download(model_key="stable-audio-3-small-music", wait=true)`.
+2. Manifesto já versionado em `presets/dimitri_night_test.manifest.json` (trilha `render_engine:"stable-audio"`, 18 s, loop) + `presets/dimitri_voice_v2_test.manifest.json` (fala Gemini `voice_model:"Orus"` com `voice_style` de narrador brasileiro calmo/sombrio em pitch natural — sem forçar grave).
+3. `mecha_queue_enqueue(manifest_path="presets/dimitri_night_test.manifest.json", mode="noturno_qualidade")` → `mecha_queue_run()` → acompanhar com `mecha_queue_list` até `done` (equivalente CLI: `--queue-add-manifest … --queue-mode noturno_qualidade` + `--queue-run`).
+4. Auditar: localize o `output/mecha_report_*.json` mais recente e rode `uv run python audit_batch.py <report> --manifest presets/dimitri_night_test.manifest.json` (esperado: 2/2 aprovados; saídas em `output/music/trilha_tuneis_darktechno.ogg` e `output/voice/fala_dimitri_escuridao.ogg`).
+   Atalho por tool única (sem fila): `mecha_generate_music(prompt=…, render_engine="stable-audio", mode="noturno_qualidade", duration_s=18, loop=true)` + `mecha_generate_voice(text="Sei que está aí, eu posso te ver mesmo na escuridão...", character_id="dimitri_guerra", tts_engine="gemini", voice_model="Orus", voice_style="…", mode="noturno_qualidade")`.
+
 ## 5. REST (web, porta 8080) e CLI equivalentes
 
 - Web: `GET /api/health` · `GET /api/execution-mode` + `PUT` · `GET /api/neural/health|models` · `GET /api/queue` · `POST /api/queue/enqueue|run|pause|resume` (run é job 202, polling em `GET /api/references/jobs/{id}`) · `GET /api/google/quota` · `POST /api/audacity/macros` · `POST /api/scores/render` (202 + job) · refs/YouTube/upload/compose já existentes · geração normal em `POST /api/generate` (aceita `tts_engine`, `voice_model`, `voice_style`, `render_engine`, `choir`, `channels`, `song_engine`, `commercial`, `license_confirmed`).

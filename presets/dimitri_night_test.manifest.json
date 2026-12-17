@@ -1,0 +1,32 @@
+{
+  "contract_version": 1,
+  "defaults": {
+    "music": { "loop": true, "loudness_lufs": -16 },
+    "voice": { "loudness_lufs": -16 }
+  },
+  "items": [
+    {
+      "id": "trilha_tuneis_darktechno",
+      "type": "music",
+      "out": "music/trilha_tuneis_darktechno.ogg",
+      "prompt": "Dark horror mystery game soundtrack for exploring enclosed subterranean tunnels, flooded sewers, and damp basements at night. Slow hypnotic dark techno pulse with sub-bass and industrial metallic resonance, layered with somber orchestral strings, low brass, and eerie nocturnal instruments like resonant cello, muted bass clarinet, glassy synth pads, and distant echoing percussion. Claustrophobic, suspenseful, brooding, atmospheric, no vocals, seamless loop.",
+      "duration_s": 18,
+      "loop": true,
+      "seed": 777,
+      "render_engine": "stable-audio",
+      "mode": "noturno_qualidade"
+    },
+    {
+      "id": "fala_dimitri_escuridao",
+      "type": "voice",
+      "out": "voice/fala_dimitri_escuridao.ogg",
+      "character_id": "dimitri_guerra",
+      "text": "Sei que está aí, eu posso te ver mesmo na escuridão...",
+      "emotion": "neutral",
+      "tts_engine": "gemini",
+      "voice_model": "Charon",
+      "voice_style": "Low, deep baritone Brazilian male voice, smooth, grounded, slightly raspy, calm, quiet, brooding and menacingly composed, slow measured pace, intimate close-mic presence, dark nocturnal atmosphere, subtle low-end resonance, no background music",
+      "mode": "noturno_qualidade"
+    }
+  ]
+}
