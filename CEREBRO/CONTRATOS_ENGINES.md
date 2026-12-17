@@ -39,3 +39,34 @@ Campos aditivos do Épico 6 (opcionais, default = comportamento atual): item `vo
 - `ffmpeg_tools.export_to_godot_folder` + rota `POST /api/export-godot` copiam o `.ogg` final para a pasta do jogo; o lote gera relatório com paths prontos para o `AudioDirector.gd` montar sua tabela de clips.
 - Contrato futuro (Épicos 4–5): `presets/uuh_tapera.manifest.json` → `.ogg` + `audio_manifest.json` (id, path, loop, loudness, peak, seed). Até lá, inventar esse arquivo **não** é permitido como se existisse.
 - MCP externo Godot no `opencode.json` permanece **desativado** (`enabled: false` na forma compatível V1↔V2 vigente; ver `UPDATE.MD` [UPD-002]) — testes ao vivo só quando ele autorizar habilitar.
+
+## 7. Tabela de licenças por modelo/provedor (Épico 7.0.1 — verificada em fontes primárias em 2026-12-17)
+
+Classes p/ assets finais de projeto: **VERDE** = livre p/ uso comercial (com atribuição quando a licença pede) · **AMAREDO** = condicional (exige confirmação registrada: receita, atribuição, termos de serviço ou obrigação de engine) · **VERMELHO** = bloqueado em presets `commercial:true` (NC, pesquisa-somente, licença desconhecida/morta). A trava é consultada pelo bridge/quota_manager antes de renderizar (7.3/7.5); licença desconhecida = vermelho por padrão.
+
+| Modelo / provedor | Licença (pesos/serviço) | Classe | Evidência / status |
+|---|---|---|---|
+| DSP próprio (`audio_engine.py`), FluidSynth CLI | próprio / LGPL-2.1 (binário, uso via subprocesso) | VERDE (uso interno/subprocesso) | repo local; MuseScore_General.sf2 **MIT** (licença em `soundfonts/`) |
+| SSO (Sonatina Symphonic Orchestra, sfizz) | CC Sampling Plus 1.0 | AMARELO (ler `LICENSE` local; sem redistribuir samples isolados) | `models/orchestra-sso/LICENSE` |
+| Kokoro-82M (+kokoro-onnx) | Apache-2.0 (pesos) / MIT (pacote) | VERDE | spike 6.3.1 (HF `hexgrad/Kokoro-82M`) |
+| Piper — vozes `cadu`/`jeff` | CC0 (dataset+base) | VERDE (pesos) | HF `rhasspy/piper-voices` (MODEL_CARD/voices.json) |
+| Piper — vozes `faber`/`kathleen`/`siwis` | CC0/CC-BY (cadeia) | VERDE c/ atribuição | idem (atribuição Hi-Fi TTS/SIWIS quando aplicável) |
+| Piper — engine `piper-tts` ≥1.9 | **GPL-3.0-or-later** (pacote, não MIT) | AMARELO (embarcar/redistribuir o engine) | PyPI + `piper1-gpl` (spike 6.3.1) |
+| Piper — `lessac`/`ryan`/`amy`/`tom` | research-only / BY-NC-SA / sem licença / AGPL | VERMELHO | idem — **não usar** |
+| Edge TTS (serviço Microsoft) | Termos do serviço (não é licença de modelo) | AMARELO (revisar ToS p/ shipping) | uso atual interno; spike de termos na 7.0 |
+| ACE-Step 1.5 (Turbo/Base/XL) | **MIT** | VERDE | GitHub `ACE-Music/ACE-Step-1.5` + tabela Mirli (verificado 2026-12-17) |
+| Qwen3-TTS 0.6B/1.7B | **Apache-2.0** | VERDE | GitHub `QwenLM/Qwen3-TTS` (verificado; PT listado) |
+| Stable Audio 3 (small/medium) | Stability AI Community License (código MIT ≠ pesos) | AMARELO (grátis <US$1M receita; confirmar antes de shipping) | README oficial + tabela Mirli (verificado) |
+| MiniMax Music 3 | Community (condicional) | AMARELO | tabela Mirli (verificado) |
+| Mirli/Soundbox (app) | MIT (app; **pesos de terceiros seguem as licenças acima**) | VERDE (app) | GitHub `mirli-ai/soundbox` (verificado) |
+| audio.cpp (runtime) | própria do repo (modelos seguem licenças individuais; docs/model_licenses por família) | AMARELO por modelo | GitHub `0xShug0/audio.cpp` (verificado) |
+| Chatterbox / Orpheus / OmniVoice | alegadas MIT/Apache por modelo (variam) | AMARELO até o spike 7.0.3 confirmar modelo/voz exatos | catálogo Mirli/audio.cpp; pacotes individuais **não** verificados nesta rodada |
+| Seed-VC | código/pesos separados por variante | AMARELO (só `gpu_studio`; confirmar pesos) | catálogo audio.cpp (`seed_vc`) |
+| HTDemucs / separação | MIT (código Demucs; pesos por variante) | AMARELO até spike confirmar variante | catálogo audio.cpp (`htdemucs`) |
+| Google Gemini TTS (AI Studio) | Termos do serviço Gemini (tier gratuito pode usar dados p/ melhoria; direitos do áudio gerado a confirmar no spike) | AMARELO (opt-in, chave do Mestre) | docs oficiais `ai.google.dev/gemini-api/docs/speech-generation` (verificado 2026-12-17: modelos 3.8, v1beta, quotas dinâmicas/projeto) |
+| Google Cloud TTS (Chirp 3 HD/Neural2/Studio/WaveNet) | Termos GCP; franquia mensal grátis, billing obrigatório | AMARELO (teto local 90% da franquia; custo pré-lote) | página oficial de pricing (verificado: 1M/1M/1M/4M chars) |
+| NotaGen | MIT (código); pesos por escala | FORA do caminho principal (plano B pós-benchmark Ollama) | GitHub verificado (setup antigo torch/CUDA) |
+| Dasheng-AudioGen (URL do pedido) | — | VERMELHO (link morto 404; via verificada = MiDashengLM-Gen no audio.cpp, licença do modelo a confirmar) | 404 em 2026-12-17 |
+| DiffSinger + datasets de vozes | Apache-2.0 (código); datasets/vozes frequentemente NC/restritos | AMARELO/VERMELHO por voz (spike PT na 7.6) | não verificado nesta rodada |
+
+> Nota: `README_API.md` §Épico 6 está desatualizado quanto a `render_engine` (falta `orchestra`, Sprint 6.10) — corrigir na documentação da 7.1.

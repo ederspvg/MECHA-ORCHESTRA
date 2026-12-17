@@ -149,3 +149,50 @@
 - [x] 6.12.1 Bases baixadas do YouTube p/ `REFERÊNCIAS/musicas/` (MP3, gitignored): *The Phantom of the Opera* (mix RD42JqdlTIbt4 — playlist de rádio com 618 itens; baixada a faixa-âncora), *BLOOD RAVE* (jcC-1xMgPTw, retry após 403) e *Blood Code* (qQEoevHhhbU) + ingestão MIR incremental (catálogo com 24 schemas)
 - [x] 6.12.2 Schemas MIR das bases usados no manifesto: Phantom 117 BPM/D minor (tenso), Blood Rave 136 BPM (energico), Blood Code 117 BPM/D# minor (sombrio)
 - [x] 6.12.3 Trilha da Clara `presets/clara_theme.manifest.json` — 3 faixas **100% instrumentais orquestrais** (exploração da câmara/fuga/ação, bpm/key do MIR de cada base, stems reais na faixa principal) renderizadas 3/3 em `output/clara_theme/` + auditoria acústica **3/3** com `audio_manifest.json`
+
+---
+
+## Épico 7 — Estúdio Multi-Hardware (modos Diurno/Noturno/GPU + bridge neural + vozes Google) (aprovado 2026-12-17)
+> Decisões do Mestre: **D1** bridge-first (Mirli/audio.cpp como runtime neural único opcional); **D2** precedência item > estado local > config versionada (Noturno pontual por item sem trocar o modo global); **D3** bloquear o que não é livre p/ uso comercial (classes verde/amarelo/vermelho); **D4-rev** NotaGen fora do caminho principal (só plano B se a partitura via Ollama falhar; Ollama precisa escrever bem — benchmark na 7.0), DiffSinger testado **só p/ canto** (risco = repertório PT, não GPU); **D5** manter teto de volume atual (TP −1,5 no export = mais seguro); **D6** Noturno na CPU sem pressa (horas OK, fila persistente) e GPU emprestada só troca o executor — mesmos manifestos/personagens/partituras. Regras `AMBIENTE-BARDO-DEV.MD` integralmente mantidas (zero plágio, auditoria acústica, push só com aprovação).
+
+### Sprint 7.0 — Spikes, licenças e benchmarks (gate)
+- [x] 7.0.1 Tabela de licenças em `CONTRATOS_ENGINES.md` §7 (verde/amarelo/vermelho) com evidência primária: Mirli MIT + pesos por modelo, ACE-Step MIT, Qwen3-TTS Apache-2.0, Stable Audio 3 **Community** (não MIT nos pesos), Google Gemini/Cloud (docs oficiais conferidas — modelos 3.8/v1beta/franquias), Piper GPL-3 no pacote × CC0 por voz; Dasheng-AudioGen (URL) = 404 ⇒ via Mirli/audio.cpp; demais = spike, não premissa
+- [x] 7.0.2 Benchmark de partitura Ollama: validador/conversor ABC→MIDI em `score_planner.py` (subset estrito). Sem few-shot os 7B falharam (0 válidos, 91–147 s); **com exemplo válido no prompt + regras anti-símbolo-de-acorde, `qwen2.5:7b` (29 notas, 49,7 s) e `qwen2.5-coder:7b` (48 notas/3 vozes, 64,4 s) geraram ABC válido** → caminho Ollama adotado (qualidade musical = escuta do Mestre); modelo maior fica p/ decisão de download dele
+- [~] 7.0.3 Benchmark de vozes criado (`voice_benchmark.py`) e rodado com motores atuais: **9 WAVs** (edge/piper/kokoro × narrador/clara/monstro) em `output/voice_benchmark/` + manifesto; Google entrou como `skipped` honesto (sem chave) — candidatos bridge/Google completam na 7.5 p/ escolha final por personagem na escuta dele
+
+### Sprint 7.1 — Seletor de modo (diurno_rapido / noturno_qualidade / gpu_studio)
+- [ ] 7.1.1 `execution_profiles.py`: resolver `(tipo × modo) → executor` + limites de threads por modo (diurno `OMP_NUM_THREADS=4` em subprocesso); default versionado `diurno_rapido` em `mecha_config.json`, estado local ignorado, precedência item > local > config
+- [ ] 7.1.2 Exposição: `GET/PUT /api/execution-mode`, CLI `--mode`, seletor na `static/`, campo opcional `mode` por item do manifesto, health com modo/executores; testes de precedência/backcompat (manifesto sem `mode` = comportamento atual)
+
+### Sprint 7.2 — Fila persistente + subprocesso isolado + RAM
+- [ ] 7.2.1 `render_queue.py` + `output/render_queue.json` (atômico, single-runner, estados queued/running/done/failed/paused/waiting_quota_reset, retomada por `params_hash`)
+- [ ] 7.2.2 Worker em subprocesso por job pesado (`render_worker.py`), encerrando ao fim p/ devolver RAM; unload do Ollama (`keep_alive: 0`) antes de job neural; timeouts por modo
+
+### Sprint 7.3 — Bridge neural unificado (Mirli/audio.cpp)
+- [ ] 7.3.1 `neural_audio_bridge.py`: cliente HTTP local (Mirli, porta 17494) + fallback CLI `audiocpp`; health/modelos; nunca bloqueia motores atuais
+- [ ] 7.3.2 Trava de licenças consultando a tabela 7.0.1 (`commercial:true` bloqueia amarelo sem confirmação e vermelho sempre)
+- [ ] 7.3.3 `fetch_neural_assets.py` pinado (binário + modelos GGUF Q4/Q8 por tarefa, tamanhos/licenças registrados) + tarefas via bridge: SFX, ambiência, música sem letra, canção c/ letra, stems (HTDemucs), conversão de voz (Seed-VC só GPU)
+
+### Sprint 7.4 — YouTube autônomo + manual
+- [ ] 7.4.1 Autônomo: Ollama gera queries/filtros (duração máx., sem lives) → `youtube_refs` baixa → MIR imediato; lacuna no RAG (contagem por categoria) sugere buscas
+- [ ] 7.4.2 Manual: endpoint/API + CLI + UI p/ colar URLs (vídeo/playlist) **e upload de MP3/WAV** p/ `REFERÊNCIAS/*` com ingestão incremental por hash
+- [ ] 7.4.3 Limpeza/quarentena pós-ingestão configurável (manter default | quarentena | apagar só os baixados temporários)
+
+### Sprint 7.5 — Vozes naturais (locais via bridge + Google)
+- [ ] 7.5A Locais: Qwen3-TTS/Chatterbox/OmniVoice/Orpheus conforme shortlist 7.0.3 atrás da abstração do `tts_engine` (tags não-verbais normalizadas por backend; timbre travado por personagem sem troca silenciosa)
+- [ ] 7.5B Google: provedores REST `google_gemini_tts` (AI Studio, atuação/tags/multi-falante) e `google_cloud_tts` (Chirp 3 HD/Neural2, franquia mensal) **desligados por padrão**; chaves só via `.env` (`.env.example` versionado); campos `google_voice_id/style/provider` no `characters.json`
+- [ ] 7.5C `quota_manager.py` (SQLite em `data/`): contadores por provedor/projeto/dia-pacífico e por família mensal (Cloud), tetos soft/hard configuráveis, estimativa de custo pré-lote, cache SHA-256 (`data/tts_cache/`) antes de gastar cota, `429` → backoff (minuto) ou `waiting_quota_reset` na fila (dia), chunking Cloud < 4.500 bytes
+
+### Sprint 7.6 — Canto, canções completas e corais
+- [ ] 7.6.1 ACE-Step via bridge (canção completa PT c/ letra, `vocal-to-BGM`) + separação de stems p/ remix dinâmico
+- [ ] 7.6.2 Coral SATB caseiro (4 linhas MIDI + formante/pitch/panning/reverb) como base; canto diurno leve Kokoro/Piper + pyworld **se** o spike Windows passar
+- [ ] 7.6.3 DiffSinger/SoulX: spike com go/no-go de repertório PT (canto apenas); GPU-only quando aplicável
+
+### Sprint 7.7 — Partituras com IA + SoundFonts por estilo
+- [ ] 7.7.1 Planejador ABC via Ollama (modelo vencedor de 7.0.2) + conversor ABC→MIDI validado → alimenta `orchestra.py`/`fluidsynth_bridge.py`
+- [ ] 7.7.2 Catálogo SF2 por perfil (orquestra/banda/eletrônica) com licença checada por arquivo; stems verticais adaptativos por intensidade
+- [ ] 7.7.3 Stable Audio 3 via bridge respeitando a licença Community (tabela 7.0.1)
+
+### Sprint 7.8 — SFX/ambientes naturais
+- [ ] 7.8.1 Dasheng/MiDasheng via bridge c/ corte de silêncio final (fim real do som, sem silêncio morto)
+- [ ] 7.8.2 Loop equal-power no `_make_loopable` (substituir rampa linear), `--count N` variantes determinísticas de SFX, exportação mono p/ áudio 3D (teto de volume atual mantido)
