@@ -169,9 +169,9 @@
 - [x] 7.2.2 Worker em subprocesso por job (`render_worker.py`: kinds `manifest`/`ingest`, payload/result JSON, env de threads do modo), encerrando ao fim p/ devolver RAM; unload do Ollama (`keep_alive: 0` via `/api/generate`) só nos modos noturno/GPU antes de cada job; timeout por job no payload (default 7200 s)
 
 ### Sprint 7.3 — Bridge neural unificado (Mirli/audio.cpp)
-- [ ] 7.3.1 `neural_audio_bridge.py`: cliente HTTP local (Mirli, porta 17494) + fallback CLI `audiocpp`; health/modelos; nunca bloqueia motores atuais
-- [ ] 7.3.2 Trava de licenças consultando a tabela 7.0.1 (`commercial:true` bloqueia amarelo sem confirmação e vermelho sempre)
-- [ ] 7.3.3 `fetch_neural_assets.py` pinado (binário + modelos GGUF Q4/Q8 por tarefa, tamanhos/licenças registrados) + tarefas via bridge: SFX, ambiência, música sem letra, canção c/ letra, stems (HTDemucs), conversão de voz (Seed-VC só GPU)
+- [x] 7.3.1 `neural_audio_bridge.py`: cliente HTTP do Mirli (`/api/health`, `/api/models`, `/api/generate`+jobs+`/files/<id>.wav`, `/api/speak`, download de modelo) com `NeuralBridgeUnavailable` estruturado e **fallback total** p/ motores atuais; runtime `audiocpp_cli` CPU instalado e verificado (`--list-devices`)
+- [x] 7.3.2 Trava de licenças (`MODEL_LICENSES` + campo `commercial` do servidor): verde livre, amarelo exige `confirmed=True` em uso comercial, vermelho sempre bloqueado (teste não-comercial só c/ opt-in explícito); desconhecido = vermelho
+- [~] 7.3.3 `fetch_neural_assets.py` pinado: **audio.cpp v0.9.8-mr3-acemusic CPU instalado** (zip 41 MB, SHA-256 impresso, exe/DLLs em `~/.local/bin`, `audiocpp_cli --list-devices` OK); instalador **Mirli 0.10.0 baixado** (34,6 MB, SHA-256 `25e2f6d8…`) — instalação interativa/manual pendente do Mestre (silencioso `/S` não aplicou), e os pesos GGUF baixam pelo próprio Mirli quando ele subir. Tarefas via bridge (generate/speak) implementadas e testadas c/ mock; separação/conversão exigem `sound_id` da biblioteca Mirli (upload não mapeado — spike na retomada)
 
 ### Sprint 7.4 — YouTube autônomo + manual
 - [ ] 7.4.1 Autônomo: Ollama gera queries/filtros (duração máx., sem lives) → `youtube_refs` baixa → MIR imediato; lacuna no RAG (contagem por categoria) sugere buscas
