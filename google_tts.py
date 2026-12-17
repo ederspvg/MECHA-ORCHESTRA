@@ -272,6 +272,24 @@ def _concat_crossfade(segments: list[np.ndarray], sample_rate: int, fade_ms: int
     return np.clip(merged, -32768, 32767).astype(np.int16)
 
 
+def quota_status() -> dict:
+    """Estado de cotas/chaves p/ API/MCP/UI — nomes e contadores, nunca valores de chave."""
+    load_dotenv_local()
+    cloud = {}
+    for bucket, (env_name, default_cap) in qm.CLOUD_MONTHLY_CAPS.items():
+        cloud[bucket] = {**qm.counts("google_cloud_tts", bucket),
+                         "cap_chars_month": qm._cap_int(env_name, default_cap)}
+    return {
+        "has_gemini_key": bool(os.environ.get("GEMINI_API_KEY")),
+        "has_cloud_key": bool(os.environ.get("GOOGLE_CLOUD_TTS_API_KEY")),
+        "enabled": _enabled(),
+        "gemini": {**qm.counts("google_gemini_tts", DEFAULT_GEMINI_MODEL),
+                   "caps": {"max_rpd": qm._cap_int("GEMINI_TTS_MAX_RPD", 100),
+                            "max_rpm": qm._cap_int("GEMINI_TTS_MAX_RPM", 10)}},
+        "cloud": cloud,
+    }
+
+
 def synthesize_google(text: str, out_wav: str | Path, *, provider: str = "gemini",
                       voice: str = "", style: str = "", speaker: str | None = None,
                       model: str = "") -> Path:

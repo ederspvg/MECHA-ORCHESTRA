@@ -161,6 +161,10 @@ RAG/planejador (Sprints 6.1–6.2):
 - MCP: `mecha_ingest_references`, `mecha_reference_search`, `mecha_compose_from_references`, `mecha_download_youtube_reference` (baixa MP3 do YouTube p/ `REFERÊNCIAS/<musicas|falas|sfx>/` via yt-dlp e ingere no RAG; CLI `--youtube-reference "<url|busca>" --ref-category musicas --ref-max-items N [--no-ingest]`).
 - CLI: `--ingest-references`, `--references-search <texto>`, `--compose-from-references <prompt>`, `--validate-manifest <path>`, `--export-audacity-macros <dir>`.
 
+Guia completo p/ agentes autônomos (registro MCP, receitas, troubleshooting): **`GUIA_AGENTES.md`**.
+
+Tools MCP do Épico 7: `mecha_execution_mode` · `mecha_queue_enqueue/run/list` · `mecha_neural_health/models/download/generate/speak` · `mecha_score_render` · `mecha_google_quota` · `mecha_validate_manifest` · `mecha_youtube_autonomous` · `mecha_audacity_macros`. Web: `GET /api/neural/health|models`, `GET /api/google/quota`, `GET/POST /api/queue…`, `POST /api/audacity/macros`, `POST /api/scores/render` (202 + job). Manifesto aceita `mode`, `count` (1–8 variantes), `channels` (`mono`), `choir`, `song_engine: "ace-step"`, `commercial`/`license_confirmed` (trava de licenças do bridge).
+
 ## Épico 7 — modo de execução (diurno / noturno / GPU)
 
 `execution_mode` pode ser fixado por item do manifesto (`"mode"`), pela config versionada (`mcps/mecha_config.json`), pelo estado local da máquina (`output/execution_mode.json`, ignorado) ou pela env `MECHA_EXECUTION_MODE`. **Precedência: item > env > estado local > config > `diurno_rapido`.** O relatório de cada item grava `execution_mode` + `mode_source`.

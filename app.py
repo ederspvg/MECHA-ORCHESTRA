@@ -13,8 +13,15 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+import google_tts as gt
+import neural_audio_bridge as nb
 import references_service as refs_svc
-from audio_engine import synthesize_ambient, synthesize_music, synthesize_sfx
+from audio_engine import (
+    synthesize_ambient,
+    synthesize_choir,
+    synthesize_music,
+    synthesize_sfx,
+)
 from execution_profiles import mode_status, set_local_mode
 from ffmpeg_tools import (
     assemble_vocal_track,
@@ -25,6 +32,11 @@ from ffmpeg_tools import (
     mix_vocal_with_music,
     optimize_and_export,
 )
+from fluidsynth_bridge import (
+    FluidSynthUnavailable,
+    fluidsynth_health,
+    render_fluidsynth_wav,
+)
 from ollama_bridge import (
     check_ollama_health,
     compose_manifest_from_schemas,
@@ -32,7 +44,10 @@ from ollama_bridge import (
     generate_audio_blueprint,
     structure_lyrics,
 )
+from orchestra import OrchestraUnavailable, compose_and_render
 from references_service import ingest_references, schema_summary, search_references
+from render_queue import enqueue_job, load_queue, reset_failed, run_queue, set_paused
+from score_planner import ollama_abc, render_abc_wav
 from tts_engine import (
     format_hz,
     format_rate,
@@ -166,6 +181,12 @@ class GenerateRequest(BaseModel):
     tts_engine: str = "edge"           # edge | piper | kokoro | gemini | google-cloud | bridge (Épico 7.5)
     voice_model: str = ""              # voz do motor (ex.: pt_BR-cadu-medium, pf_dora, Kore, voz Cloud)
     voice_style: str = ""              # estilo Google (speech_metadata.style)
+    render_engine: str = "dsp"         # dsp|fluidsynth|hybrid|orchestra|stable-audio|dasheng (Épico 7)
+    choir: bool = False                # coral SATB caseiro na música
+    channels: str = "stereo"           # stereo|mono (mono p/ áudio 3D)
+    song_engine: str = ""              # ace-step (canção completa via bridge)
+    commercial: bool = False           # trava de licenças do bridge neural
+    license_confirmed: bool = False    # confirmação p/ modelos amarelos (ex.: Stable Audio)
     # Música cantada (vazio = somente instrumental)
     lyrics: str = ""
 
@@ -327,6 +348,27 @@ class YoutubeAutonomousRequest(BaseModel):
     cleanup: str = "keep"
 
 
+class QueueEnqueueRequest(BaseModel):
+    manifest_path: str
+    mode: str = ""
+    only: list[str] | None = None
+    force: bool = False
+
+
+class QueueRunRequest(BaseModel):
+    max_jobs: int = 0
+    retry_failed: bool = False
+
+
+class ScoreRenderRequest(BaseModel):
+    prompt: str = ""
+    abc_text: str = ""
+    engine: str = "fluidsynth"
+    bpm: float = 0
+    soundfont: str = ""
+    base_name: str = "score"
+
+
 class ComposeRequest(BaseModel):
     prompt: str
     top_k: int = 5
@@ -420,6 +462,103 @@ def api_references_upload(files: list[UploadFile] = File(...), category: str = F
     return JSONResponse(status_code=202 if created else 200,
                         content={"status": "ok", "saved": saved, "skipped": skipped,
                                  "already_running": not created, "job": job})
+
+
+@app.get("/api/neural/health")
+def api_neural_health():
+    return {"status": "ok", "neural": nb.health(), "fluidsynth": fluidsynth_health()}
+
+
+@app.get("/api/neural/models")
+def api_neural_models():
+    try:
+        models = [{
+            "id": m.get("id"), "name": m.get("name"), "status": m.get("status"),
+            "task": m.get("task"), "category": m.get("category"),
+            "commercial": (m.get("license") or {}).get("commercial"),
+            "license": (m.get("license") or {}).get("name"),
+        } for m in nb.list_models()]
+        return {"status": "ok", "count": len(models), "models": models}
+    except Exception as e:
+        return JSONResponse(status_code=503, content={"status": "error", "message": str(e)[:500]})
+
+
+@app.get("/api/google/quota")
+def api_google_quota():
+    return {"status": "ok", "quota": gt.quota_status()}
+
+
+@app.get("/api/queue")
+def api_queue_list():
+    queue = load_queue()
+    counts: dict[str, int] = {}
+    for job in queue.get("jobs") or []:
+        counts[job.get("status", "?")] = counts.get(job.get("status", "?"), 0) + 1
+    return {"status": "ok", "paused": queue.get("paused", False), "counts": counts,
+            "jobs": queue.get("jobs") or []}
+
+
+@app.post("/api/queue/enqueue")
+def api_queue_enqueue(req: QueueEnqueueRequest):
+    try:
+        job = enqueue_job("manifest",
+                          {"manifest_path": req.manifest_path, "only": req.only, "force": req.force},
+                          mode=req.mode or None)
+    except ValueError as e:
+        return JSONResponse(status_code=400, content={"status": "error", "message": str(e)})
+    return {"status": "ok", "job": job}
+
+
+@app.post("/api/queue/run")
+def api_queue_run(req: QueueRunRequest):
+    def _run():
+        if req.retry_failed:
+            reset_failed()
+        return run_queue(max_jobs=req.max_jobs or None)
+
+    job, created = _start_ref_job(_run)
+    return JSONResponse(status_code=202 if created else 200,
+                        content={"status": "ok", "already_running": not created, "job": job})
+
+
+@app.post("/api/queue/pause")
+def api_queue_pause():
+    queue = set_paused(True)
+    return {"status": "ok", "paused": queue.get("paused", True)}
+
+
+@app.post("/api/queue/resume")
+def api_queue_resume():
+    queue = set_paused(False)
+    return {"status": "ok", "paused": queue.get("paused", False)}
+
+
+@app.post("/api/audacity/macros")
+def api_audacity_macros():
+    from audacity_bridge import write_macros
+
+    written = [str(p) for p in write_macros(OUTPUT_DIR / "audacity_macros")]
+    return {"status": "ok", "files": written}
+
+
+@app.post("/api/scores/render")
+def api_scores_render(req: ScoreRenderRequest):
+    def _render():
+        if req.abc_text:
+            abc, use_bpm = req.abc_text, float(req.bpm or 90)
+        else:
+            planned = ollama_abc(req.prompt or "tema instrumental curto")
+            abc, use_bpm = str(planned.get("abc") or ""), float(req.bpm or planned.get("bpm") or 90)
+        safe_base = "".join(c if c.isalnum() or c in "-_" else "_" for c in (req.base_name or "score"))[:48] or "score"
+        out_wav = OUTPUT_DIR / f"{safe_base}.wav"
+        render_abc_wav(abc, out_wav, engine=req.engine, bpm=use_bpm,
+                       soundfont=req.soundfont or None)
+        return {"path": str(out_wav), "url": f"/output/{safe_base}.wav",
+                "engine": req.engine, "bpm": use_bpm}
+
+    job, created = _start_ref_job(_render)
+    return JSONResponse(status_code=202 if created else 200,
+                        content={"status": "ok", "already_running": not created, "job": job})
 
 
 @app.get("/api/execution-mode")
@@ -569,12 +708,76 @@ def api_generate(req: GenerateRequest):
         source_for_ffmpeg = raw_wav
 
         if category == "music":
-            mid_path = str(OUTPUT_DIR / f"{base_name}.mid")
-            synthesize_music(blueprint, effective_duration, raw_wav, out_mid=mid_path)
-            intermediates.append(raw_wav)
+            # Épico 7: motores alternativos (ACE-Step/orquestra/Stable/coral/FluidSynth)
+            _render_engine = str(getattr(req, "render_engine", "dsp") or "dsp").lower()
+            _ace_done = False
+            if getattr(req, "song_engine", "") == "ace-step" and req.lyrics and req.lyrics.strip():
+                try:
+                    nb.generate(req.style or req.prompt, raw_wav, model_key="ace-step-1.5-turbo",
+                                duration_s=effective_duration, lyrics=req.lyrics,
+                                commercial=bool(getattr(req, "commercial", False)),
+                                confirmed=bool(getattr(req, "license_confirmed", False)))
+                    blueprint["song_engine"] = "ace-step"
+                    _ace_done = True
+                    intermediates.append(raw_wav)
+                except Exception as e:
+                    blueprint["song_engine_warning"] = str(e)[:300]
+            if _ace_done:
+                pass
+            elif getattr(req, "choir", False):
+                synthesize_choir(blueprint, effective_duration, raw_wav)
+                intermediates.append(raw_wav)
+            elif _render_engine == "orchestra":
+                try:
+                    _orch = compose_and_render(blueprint, effective_duration, OUTPUT_DIR / f"{base_name}_orch")
+                    raw_wav = _orch["raw_wav"]
+                    source_for_ffmpeg = raw_wav
+                    blueprint["render_engine"] = "orchestra"
+                    intermediates.append(raw_wav)
+                except OrchestraUnavailable as e:
+                    blueprint["render_warning"] = f"orchestra indisponível ({e}); fallback DSP"
+                    mid_path = str(OUTPUT_DIR / f"{base_name}.mid")
+                    synthesize_music(blueprint, effective_duration, raw_wav, out_mid=mid_path)
+                    intermediates.append(raw_wav)
+            elif _render_engine == "stable-audio":
+                try:
+                    nb.generate(req.prompt, raw_wav, model_key="stable-audio-3-small-music",
+                                duration_s=effective_duration,
+                                commercial=bool(getattr(req, "commercial", False)),
+                                confirmed=bool(getattr(req, "license_confirmed", False)))
+                    blueprint["render_engine"] = "stable-audio"
+                    intermediates.append(raw_wav)
+                except Exception as e:
+                    blueprint["render_warning"] = f"Stable Audio indisponível/bloqueado ({str(e)[:250]}); fallback DSP"
+                    mid_path = str(OUTPUT_DIR / f"{base_name}.mid")
+                    synthesize_music(blueprint, effective_duration, raw_wav, out_mid=mid_path)
+                    intermediates.append(raw_wav)
+            else:
+                mid_path = str(OUTPUT_DIR / f"{base_name}.mid")
+                synthesize_music(blueprint, effective_duration, raw_wav, out_mid=mid_path)
+                intermediates.append(raw_wav)
+                if _render_engine in ("fluidsynth", "hybrid"):
+                    try:
+                        _fluid_wav = str(OUTPUT_DIR / f"{base_name}_fluid.wav")
+                        render_fluidsynth_wav(blueprint, _fluid_wav, effective_duration)
+                        intermediates.append(_fluid_wav)
+                        if _render_engine == "fluidsynth":
+                            source_for_ffmpeg = _fluid_wav
+                            blueprint["render_actual"] = "fluidsynth"
+                        else:
+                            _mixed = str(OUTPUT_DIR / f"{base_name}_hybrid.wav")
+                            _mixr = mix_audio_tracks(raw_wav, _fluid_wav, _mixed, vol_a=0.55, vol_b=0.9)
+                            if _mixr.get("ok") and os.path.exists(_mixed):
+                                intermediates.append(_mixed)
+                                source_for_ffmpeg = _mixed
+                                blueprint["render_actual"] = "hybrid"
+                            else:
+                                blueprint["render_warning"] = f"mix híbrido falhou ({_mixr.get('error')}); mantido DSP"
+                    except FluidSynthUnavailable as e:
+                        blueprint["render_warning"] = str(e)
 
             # ---- MÚSICA CANTADA: IA estrutura a letra -> TTS por seção -> assemble -> mix c/ ducking ----
-            if req.lyrics and req.lyrics.strip():
+            if req.lyrics and req.lyrics.strip() and not _ace_done:
                 blueprint["lyrics"] = req.lyrics
                 blueprint["voice_character"] = voice_cfg["character"] or None
                 try:
@@ -691,11 +894,40 @@ def api_generate(req: GenerateRequest):
                     blueprint["vocal_error"] = vocal_error
 
         elif category == "ambient":
-            synthesize_ambient(blueprint, effective_duration, raw_wav)
-            intermediates.append(raw_wav)
+            _amb_done = False
+            if str(getattr(req, "render_engine", "dsp") or "dsp").lower() == "stable-audio":
+                try:
+                    nb.generate(req.prompt, raw_wav, model_key="stable-audio-3-small-music",
+                                duration_s=effective_duration,
+                                commercial=bool(getattr(req, "commercial", False)),
+                                confirmed=bool(getattr(req, "license_confirmed", False)))
+                    blueprint["render_engine"] = "stable-audio"
+                    _amb_done = True
+                    intermediates.append(raw_wav)
+                except Exception as e:
+                    blueprint["render_warning"] = f"Stable Audio indisponível/bloqueado ({str(e)[:250]}); fallback DSP"
+            if not _amb_done:
+                synthesize_ambient(blueprint, effective_duration, raw_wav)
+                intermediates.append(raw_wav)
         else:
-            synthesize_sfx(blueprint, effective_duration, raw_wav)
-            intermediates.append(raw_wav)
+            _sfx_done = False
+            _reng = str(getattr(req, "render_engine", "dsp") or "dsp").lower()
+            if _reng in ("stable-audio", "dasheng"):
+                try:
+                    nb.generate(req.prompt, raw_wav,
+                                model_key="stable-audio-3-sfx" if _reng == "stable-audio" else "midashenglm-gen",
+                                duration_s=effective_duration,
+                                commercial=bool(getattr(req, "commercial", False)),
+                                confirmed=bool(getattr(req, "license_confirmed", False)),
+                                allow_noncommercial_test=bool(getattr(req, "license_confirmed", False)))
+                    blueprint["render_engine"] = _reng
+                    _sfx_done = True
+                    intermediates.append(raw_wav)
+                except Exception as e:
+                    blueprint["render_warning"] = f"{_reng} indisponível/bloqueado ({str(e)[:250]}); fallback DSP"
+            if not _sfx_done:
+                synthesize_sfx(blueprint, effective_duration, raw_wav)
+                intermediates.append(raw_wav)
 
     # ---- Camada ambiente opcional (por cima do que já foi mixado, incl. vocal) ----
     if req.ambient_overlay and req.ambient_overlay != "none" and category in ["music", "voice"]:
@@ -716,6 +948,7 @@ def api_generate(req: GenerateRequest):
         base_name=base_name,
         normalize=req.normalize,
         export_formats=["wav", "ogg", "mp3"],
+        channels=1 if str(getattr(req, "channels", "stereo")).lower() == "mono" else 2,
     )
 
     if not ff_res.get("files"):

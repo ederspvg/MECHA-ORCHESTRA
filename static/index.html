@@ -227,6 +227,29 @@ Capitão: Então preparem-se para lutar!</textarea>
                             <option value="radio_static">Rádio c/ estática</option>
                             <option value="entity_mod">Entidade espectral</option>
                         </select>
+                    </div>
+                    <div class="row-2" style="margin-top: 0.5rem;">
+                        <div>
+                            <label for="tts-engine">Motor de voz:</label>
+                            <select id="tts-engine">
+                                <option value="edge">Edge (online)</option>
+                                <option value="piper">Piper (offline)</option>
+                                <option value="kokoro">Kokoro (offline)</option>
+                                <option value="gemini">Google Gemini</option>
+                                <option value="google-cloud">Google Cloud</option>
+                                <option value="bridge">Bridge neural (Mirli)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="voice-model">Modelo/voz do motor:</label>
+                            <input type="text" id="voice-model" placeholder="Ex: pt_BR-cadu-medium, pf_dora, Kore">
+                        </div>
+                    </div>
+                    <div style="margin-top: 0.4rem;">
+                        <label for="voice-style">Estilo da fala (Google):</label>
+                        <input type="text" id="voice-style" placeholder="Ex: narrador calmo, sussurro tenso">
+                    </div>
+                    <div class="row-2" style="margin-top: 0.5rem;">
                         <button class="btn btn-sec" onclick="saveCharacter()">Salvar / Atualizar Personagem</button>
                     </div>
                 </div>
@@ -275,6 +298,33 @@ Capitão: Então preparem-se para lutar!</textarea>
             <div>
                 <label for="duration">Duração: <strong id="dur-val">30s</strong></label>
                 <input type="range" id="duration" min="5" max="300" step="5" value="30" oninput="updateDurationLabel(this.value)">
+            </div>
+
+            <div class="row-2">
+                <div>
+                    <label for="render-engine">Motor de render (música/SFX/ambiente):</label>
+                    <select id="render-engine">
+                        <option value="dsp">DSP (atual)</option>
+                        <option value="fluidsynth">FluidSynth (.sf2)</option>
+                        <option value="hybrid">Híbrido DSP+FluidSynth</option>
+                        <option value="orchestra">Orquestra sfizz+SSO</option>
+                        <option value="stable-audio">Stable Audio (bridge)</option>
+                        <option value="dasheng">Dasheng (bridge, SFX)</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="channels">Canais:</label>
+                    <select id="channels">
+                        <option value="stereo">Estéreo</option>
+                        <option value="mono">Mono (3D)</option>
+                    </select>
+                </div>
+            </div>
+            <div style="font-size: 0.85rem; margin-top: 0.3rem;">
+                <label><input type="checkbox" id="choir"> Coral SATB caseiro (música)</label>
+                &nbsp; <label><input type="checkbox" id="song-ace"> Canção completa via ACE-Step + letra (bridge)</label>
+                &nbsp; <label><input type="checkbox" id="commercial"> Uso comercial</label>
+                &nbsp; <label><input type="checkbox" id="license-confirmed"> Confirmo a licença (modelos condicionais)</label>
             </div>
 
             <button class="btn" id="gen-btn" onclick="generateAudio()">Gerar Áudio com IA</button>
@@ -360,6 +410,20 @@ Capitão: Então preparem-se para lutar!</textarea>
                     </div>
                 </div>
                 <div id="refs-status" style="font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem;"></div>
+            </div>
+
+            <div class="card">
+                <h2>5. Rede Neural + Fila Noturna</h2>
+                <p style="font-size: 0.85rem; color: var(--muted);">
+                    Bridge Mirli/audio.cpp e fila persistente (modo noturno/GPU).
+                    O bridge exige o Mirli aberto e o modelo baixado; sem ele, os motores atuais seguem pela UI principal.
+                </p>
+                <div class="row-2">
+                    <button class="btn btn-sec" onclick="neuralStatusUI()">Status neural + Google</button>
+                    <button class="btn btn-sec" onclick="queueRunUI()">Executar fila pendente</button>
+                </div>
+                <pre id="neural-status" class="blueprint" style="margin-top: 0.6rem;">{ "aguardando": "clique em Status neural" }</pre>
+                <div id="queue-status" style="font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem;"></div>
             </div>
         </div>
     </div>
@@ -726,6 +790,15 @@ Capitão: Então preparem-se para lutar!</textarea>
                 rate_offset: fmtSigned(document.getElementById("rate-offset").value, "%"),
                 radio_filter: false,
                 character: document.getElementById("voice-character").value,
+                tts_engine: document.getElementById("tts-engine").value,
+                voice_model: document.getElementById("voice-model").value,
+                voice_style: document.getElementById("voice-style").value,
+                render_engine: document.getElementById("render-engine").value,
+                choir: document.getElementById("choir").checked,
+                channels: document.getElementById("channels").value,
+                song_engine: document.getElementById("song-ace").checked ? "ace-step" : "",
+                commercial: document.getElementById("commercial").checked,
+                license_confirmed: document.getElementById("license-confirmed").checked,
                 lyrics: document.getElementById("lyrics").value
             };
 
@@ -862,6 +935,44 @@ Capitão: Então preparem-se para lutar!</textarea>
                 msg.innerText = `Salvos: ${(data.saved || []).length}; ignorados: ${(data.skipped || []).length}.`;
                 if (jobId) await pollRefJob(jobId, msg);
             } catch (e) { msg.innerText = "Erro de conexão no upload."; }
+        }
+
+        async function neuralStatusUI() {
+            const el = document.getElementById("neural-status");
+            try {
+                const [h, m, q] = await Promise.all([
+                    fetch("/api/neural/health").then(r => r.json()),
+                    fetch("/api/neural/models").then(r => r.json()).catch(() => ({ status: "error" })),
+                    fetch("/api/google/quota").then(r => r.json())
+                ]);
+                el.innerText = JSON.stringify({ neural: h.neural, fluidsynth: h.fluidsynth, models: m.models || m, google: q.quota }, null, 2);
+            } catch (e) {
+                el.innerText = "Erro de conexão ao consultar o bridge.";
+            }
+        }
+
+        async function queueRunUI() {
+            const msg = document.getElementById("queue-status");
+            try {
+                msg.innerText = "Executando fila em background (subprocesso por job)...";
+                const res = await fetch("/api/queue/run", {
+                    method: "POST", headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ max_jobs: 0, retry_failed: false })
+                });
+                const data = await res.json();
+                const jobId = data.job && data.job.job_id;
+                if (!jobId) { msg.innerText = "Erro ao iniciar a fila."; return; }
+                for (let i = 0; i < 1800; i++) {
+                    await new Promise(r => setTimeout(r, 2000));
+                    const jr = await fetch(`/api/references/jobs/${jobId}`);
+                    const jd = await jr.json();
+                    const job = jd.job || {};
+                    msg.innerText = `Fila: ${job.status}...`;
+                    if (job.status === "done") { msg.innerText = "Fila concluída: " + JSON.stringify(job.result || {}); return; }
+                    if (job.status === "error") { msg.innerText = "Erro na fila: " + (job.error || "desconhecido"); return; }
+                }
+                msg.innerText = "A fila continua em background no servidor.";
+            } catch (e) { msg.innerText = "Erro de conexão na fila."; }
         }
 
         async function loadExecutionMode() {

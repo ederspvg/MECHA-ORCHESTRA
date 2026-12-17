@@ -24,13 +24,14 @@ import numpy as np
 from mcp.server.mcpserver import MCPServer
 from scipy.io import wavfile as _scipy_wav
 
+from audacity_bridge import write_macros
 from audio_engine import (
     synthesize_ambient,
     synthesize_choir,
     synthesize_music,
     synthesize_sfx,
 )
-from execution_profiles import mode_status, resolve_mode
+from execution_profiles import mode_status, resolve_mode, set_local_mode
 from ffmpeg_tools import (
     assemble_vocal_track,
     check_ffmpeg_health,
@@ -60,6 +61,8 @@ from references_service import (
     schema_summary,
     search_references,
 )
+from render_queue import enqueue_job, load_queue, reset_failed, run_queue
+from score_planner import ollama_abc, render_abc_wav
 from tts_engine import (
     format_hz,
     format_rate,
@@ -68,6 +71,7 @@ from tts_engine import (
     parse_hz_offset,
     parse_rate_offset,
 )
+from youtube_refs import autonomous_download as _autonomous_download
 
 CONTRACT_VERSION = 1
 try:
@@ -733,7 +737,25 @@ def _gen_sfx_like(item: dict[str, Any], work_dir: Path, progress: Callable, canc
 def _gen_ambience_like(item: dict[str, Any], work_dir: Path, progress: Callable, cancel_check) -> dict[str, Any]:
     prompt = str(item.get("prompt") or "")
     duration = float(item.get("duration_s") or 60.0)
+    _stable_warning = None
+    if str(item.get("render_engine") or "").strip().lower() == "stable-audio":
+        try:
+            import neural_audio_bridge as nb
+
+            raw_stable = str(Path(work_dir) / "ambience_stable.wav")
+            progress(35, "gerando ambiência via Stable Audio (bridge)")
+            nb.generate(prompt, raw_stable, model_key="stable-audio-3-small-music",
+                        duration_s=duration,
+                        commercial=bool(item.get("commercial", False)),
+                        confirmed=bool(item.get("license_confirmed", False)))
+            return {"raw_wav": raw_stable,
+                    "blueprint": {"render_engine": "stable-audio", "render_actual": "stable-audio"},
+                    "seed_used": None, "model_name": "stable-audio-3-small-music"}
+        except Exception as e:
+            _stable_warning = f"Stable Audio indisponível/bloqueado ({str(e)[:250]}); fallback DSP"
     bp = generate_audio_blueprint(prompt=prompt, category="ambient", duration=duration, model=str(item.get("model") or ""))
+    if _stable_warning:
+        bp["render_warning"] = _stable_warning
     try:
         bp["reverb_mix"] = min(float(bp.get("reverb_mix", 0.3) or 0.0), 0.35)
     except Exception:
@@ -1977,11 +1999,13 @@ def mecha_generate_music(
     seed: int | None = None,
     render_engine: str = "dsp",
     soundfont: str = "",
+    mode: str = "",
+    choir: bool = False,
     wait: bool = True,
     timeout_s: float = 600,
     force: bool = False,
 ) -> dict[str, Any]:
-    """Gera música instrumental (.ogg) a partir de prompt, com loop/stems/seed/render_engine."""
+    """Gera música instrumental (.ogg) a partir de prompt, com loop/stems/seed/render_engine/mode."""
     out = out_path or out_name
     base = re.sub(r"\.ogg$", "", Path(out).name) if out else "music"
     item = {
@@ -1990,6 +2014,7 @@ def mecha_generate_music(
         "mood": mood, "bpm": bpm or None, "musical_key": musical_key,
         "loop": loop, "stems": stems or [], "seed": seed, "force": force,
         "render_engine": render_engine, "soundfont": soundfont,
+        "mode": mode, "choir": choir,
     }
     try:
         return _single_job("music", item, wait, timeout_s)
@@ -2005,17 +2030,20 @@ def mecha_generate_sfx(
     duration_s: float = 2,
     loop: bool = False,
     seed: int | None = None,
+    render_engine: str = "dsp",
+    mode: str = "",
     wait: bool = True,
     timeout_s: float = 600,
     force: bool = False,
 ) -> dict[str, Any]:
-    """Gera efeito sonoro (.ogg) a partir de prompt."""
+    """Gera efeito sonoro (.ogg) a partir de prompt (render_engine dsp|stable-audio|dasheng)."""
     out = out_path or out_name
     base = re.sub(r"\.ogg$", "", Path(out).name) if out else "sfx"
     item = {
         "id": _slugify(base) or f"sfx_{uuid.uuid4().hex[:6]}",
         "type": "sfx", "out": out, "prompt": prompt, "duration_s": duration_s,
         "loop": loop, "seed": seed, "force": force,
+        "render_engine": render_engine, "mode": mode,
     }
     try:
         return _single_job("sfx", item, wait, timeout_s)
@@ -2031,6 +2059,8 @@ def mecha_generate_ambience(
     duration_s: float = 60,
     loop: bool = True,
     seed: int | None = None,
+    render_engine: str = "dsp",
+    mode: str = "",
     wait: bool = True,
     timeout_s: float = 600,
     force: bool = False,
@@ -2042,6 +2072,7 @@ def mecha_generate_ambience(
         "id": _slugify(base) or f"ambience_{uuid.uuid4().hex[:6]}",
         "type": "ambience", "out": out, "prompt": prompt, "duration_s": duration_s,
         "loop": loop, "seed": seed, "force": force,
+        "render_engine": render_engine, "mode": mode,
     }
     try:
         return _single_job("ambience", item, wait, timeout_s)
@@ -2061,6 +2092,8 @@ def mecha_generate_voice(
     rate_offset: str = "+0%",
     tts_engine: str = "edge",
     voice_model: str = "",
+    voice_style: str = "",
+    mode: str = "",
     seed: int | None = None,
     wait: bool = True,
     timeout_s: float = 600,
@@ -2074,7 +2107,8 @@ def mecha_generate_voice(
         "type": "voice", "out": out, "text": text, "character_id": character_id,
         "emotion": emotion, "voice_effect": voice_effect,
         "pitch_offset": pitch_offset, "rate_offset": rate_offset,
-        "tts_engine": tts_engine, "voice_model": voice_model,
+        "tts_engine": tts_engine, "voice_model": voice_model, "voice_style": voice_style,
+        "mode": mode,
         "seed": seed, "force": force,
     }
     try:
@@ -2093,6 +2127,11 @@ def mecha_generate_song(
     bpm: int = 0,
     mood: str = "",
     duration_s: float | None = None,
+    song_engine: str = "",
+    tts_engine: str = "edge",
+    voice_model: str = "",
+    voice_style: str = "",
+    mode: str = "",
     seed: int | None = None,
     wait: bool = True,
     timeout_s: float = 600,
@@ -2106,6 +2145,8 @@ def mecha_generate_song(
         "type": "song", "out": out, "lyrics": lyrics, "style_prompt": style_prompt,
         "character_id": character_id, "bpm": bpm or None, "mood": mood,
         "duration_s": duration_s, "seed": seed, "force": force,
+        "song_engine": song_engine, "tts_engine": tts_engine,
+        "voice_model": voice_model, "voice_style": voice_style, "mode": mode,
     }
     try:
         return _single_job("song", item, wait, timeout_s)
@@ -2119,6 +2160,7 @@ def mecha_batch(
     out_root: str = "",
     only: list[str] | None = None,
     force: bool = False,
+    count: int = 0,
     wait: bool = True,
     timeout_s: float = 3600,
 ) -> dict[str, Any]:
@@ -2140,6 +2182,7 @@ def mecha_batch(
             work_root=WORK_ROOT / job_id,
             progress_cb=_cb,
             cancel_check=cancel_check,
+            count_override=count or None,
         )
 
     try:
@@ -2267,6 +2310,257 @@ def mecha_download_youtube_reference(
         return _submit_and_wait("youtube_ref", _fn, wait=wait, timeout_s=timeout_s)
     except MechaError as e:
         return {"status": "error", "error": e.to_dict()}
+
+
+@mcp.tool()
+def mecha_execution_mode(mode: str = "") -> dict[str, Any]:
+    """Lê (sem argumento) ou fixa o modo de execução local (diurno_rapido|noturno_qualidade|gpu_studio)."""
+    try:
+        if mode:
+            set_local_mode(mode)
+        return {"status": "ok", "execution_mode": mode_status()}
+    except ValueError as e:
+        return {"status": "error", "error": {"code": "INVALID_ITEM", "message": str(e)}}
+
+
+@mcp.tool()
+def mecha_queue_enqueue(manifest_path: str, mode: str = "", only: list[str] | None = None,
+                        force: bool = False) -> dict[str, Any]:
+    """Enfileira um manifesto na fila persistente (render noturno/GPU com retomada)."""
+    try:
+        job = enqueue_job("manifest",
+                          {"manifest_path": manifest_path, "only": only, "force": force},
+                          mode=mode or None)
+        return {"status": "ok", "job": job}
+    except ValueError as e:
+        return {"status": "error", "error": {"code": "INVALID_ITEM", "message": str(e)}}
+
+
+@mcp.tool()
+def mecha_queue_list() -> dict[str, Any]:
+    """Lista a fila persistente (resumo por status + jobs sem payload completo)."""
+    queue = load_queue()
+    counts: dict[str, int] = {}
+    jobs = []
+    for job in queue.get("jobs") or []:
+        counts[job.get("status", "?")] = counts.get(job.get("status", "?"), 0) + 1
+        jobs.append({
+            "job_id": job.get("job_id"), "kind": job.get("kind"), "status": job.get("status"),
+            "mode": job.get("mode"), "attempts": job.get("attempts"),
+            "manifest_path": (job.get("payload") or {}).get("manifest_path"),
+            "next_attempt_at": job.get("next_attempt_at"), "last_error": job.get("last_error"),
+        })
+    return {"status": "ok", "paused": queue.get("paused", False), "counts": counts, "jobs": jobs}
+
+
+@mcp.tool()
+def mecha_queue_run(max_jobs: int = 0, retry_failed: bool = False) -> dict[str, Any]:
+    """Executa a fila persistente (1 subprocesso por job; trava single-runner)."""
+    try:
+        if retry_failed:
+            reset_failed()
+        summary = run_queue(max_jobs=max_jobs or None)
+        return {"status": "ok", **summary}
+    except RuntimeError as e:
+        return {"status": "error", "error": {"code": "INVALID_ITEM", "message": str(e)}}
+
+
+@mcp.tool()
+def mecha_neural_health() -> dict[str, Any]:
+    """Saúde do bridge neural (Mirli/audio.cpp) e do FluidSynth nesta máquina."""
+    import neural_audio_bridge as nb
+
+    return {"status": "ok", "neural": nb.health(), "fluidsynth": fluidsynth_health()}
+
+
+@mcp.tool()
+def mecha_neural_models() -> dict[str, Any]:
+    """Catálogo de modelos do Mirli (id, status, licença comercial, tarefa)."""
+    import neural_audio_bridge as nb
+
+    try:
+        models = [{
+            "id": m.get("id"), "name": m.get("name"), "status": m.get("status"),
+            "task": m.get("task"), "category": m.get("category"),
+            "commercial": (m.get("license") or {}).get("commercial"),
+            "license": (m.get("license") or {}).get("name"),
+            "vram_estimate_mb": m.get("vram_estimate_mb"),
+        } for m in nb.list_models()]
+        return {"status": "ok", "count": len(models), "models": models}
+    except Exception as e:
+        return {"status": "error", "error": {"code": "MODEL_UNAVAILABLE", "message": str(e)[:500]}}
+
+
+@mcp.tool()
+def mecha_neural_download(model_key: str, wait: bool = True, timeout_s: float = 3600) -> dict[str, Any]:
+    """Baixa os pesos de um modelo no Mirli (job); a licença vem no catálogo."""
+    import neural_audio_bridge as nb
+
+    def _fn(job_id, progress, cancel_check):
+        progress(10, f"baixando modelo {model_key}")
+        result = nb.download_model(model_key, timeout_s=float(timeout_s), poll_interval_s=10.0)
+        progress(95, "modelo instalado")
+        return result
+
+    try:
+        return _submit_and_wait("neural_download", _fn, wait=wait, timeout_s=timeout_s + 60)
+    except MechaError as e:
+        return {"status": "error", "error": e.to_dict()}
+
+
+def _neural_export_job(kind: str, out: str, work_slug: str, generate_fn, loop: bool,
+                       wait: bool, timeout_s: float) -> dict[str, Any]:
+    def _fn(job_id, progress, cancel_check):
+        import neural_audio_bridge as nb
+
+        work_dir = WORK_ROOT / job_id
+        work_dir.mkdir(parents=True, exist_ok=True)
+        dest = resolve_destination(out, default_out_root())
+        raw = str(work_dir / "neural_raw.wav")
+        try:
+            result = generate_fn(raw)
+        except nb.LicenseBlockedError as e:
+            raise _err("LICENSE_BLOCKED", str(e)) from e
+        except nb.NeuralBridgeUnavailable as e:
+            raise _err("MODEL_UNAVAILABLE", str(e)) from e
+        progress(75, "exportando ogg normalizado")
+        exp = _export_final(raw, dest, work_dir, "main", -16.0, loop)
+        return {
+            "path": str(dest), "duration_s": exp.get("duration_s"),
+            "loudness_lufs": exp.get("loudness_lufs"), "peak_db": exp.get("peak_db"),
+            "sha256": exp.get("sha256"), "bridge": result,
+        }
+
+    try:
+        return _submit_and_wait(kind, _fn, wait=wait, timeout_s=timeout_s)
+    except MechaError as e:
+        return {"status": "error", "error": e.to_dict()}
+
+
+@mcp.tool()
+def mecha_neural_generate(
+    prompt: str, out_name: str = "", out_path: str = "",
+    model_key: str = "stable-audio-3-sfx", duration_s: float = 5, lyrics: str = "",
+    seed: int | None = None, commercial: bool = False, license_confirmed: bool = False,
+    loop: bool = False, wait: bool = True, timeout_s: float = 1800,
+) -> dict[str, Any]:
+    """Gera SFX/música/ambiência via bridge neural (Mirli/audio.cpp) e exporta OGG loudnorm."""
+    import neural_audio_bridge as nb
+
+    out = out_path or out_name or f"sfx/{_slugify(prompt) or 'neural'}.ogg"
+    return _neural_export_job(
+        "neural_generate", out, "neural",
+        lambda raw: nb.generate(prompt, raw, model_key=model_key, duration_s=duration_s,
+                                lyrics=lyrics or None, seed=seed, commercial=commercial,
+                                confirmed=license_confirmed, timeout_s=float(timeout_s)),
+        loop, wait, timeout_s)
+
+
+@mcp.tool()
+def mecha_neural_speak(
+    text: str, out_name: str = "", out_path: str = "",
+    model_key: str = "qwen3-tts", voice_id: str = "",
+    commercial: bool = False, license_confirmed: bool = False,
+    wait: bool = True, timeout_s: float = 1800,
+) -> dict[str, Any]:
+    """Fala via bridge neural (Mirli TTS) exportada em OGG loudnorm."""
+    import neural_audio_bridge as nb
+
+    out = out_path or out_name or "voice/neural_speak.ogg"
+    return _neural_export_job(
+        "neural_speak", out, "neural_voice",
+        lambda raw: nb.speak(text, raw, model_key=model_key,
+                             voice_id=voice_id or None, commercial=commercial,
+                             confirmed=license_confirmed, timeout_s=float(timeout_s)),
+        False, wait, timeout_s)
+
+
+@mcp.tool()
+def mecha_score_render(
+    prompt: str = "", abc_text: str = "", out_name: str = "", out_path: str = "",
+    engine: str = "fluidsynth", bpm: int = 0, soundfont: str = "",
+    wait: bool = True, timeout_s: float = 900,
+) -> dict[str, Any]:
+    """Partitura ABC (do Ollama ou fornecida) → MIDI validado → WAV → OGG (FluidSynth ou orquestra)."""
+    def _fn(job_id, progress, cancel_check):
+        work_dir = WORK_ROOT / job_id
+        work_dir.mkdir(parents=True, exist_ok=True)
+        if abc_text:
+            abc, use_bpm, source = abc_text, float(bpm or 90), "provided"
+            planned = None
+        else:
+            planned = ollama_abc(prompt or "tema instrumental curto", model="")
+            abc, use_bpm, source = str(planned.get("abc") or ""), float(bpm or planned.get("bpm") or 90), planned.get("source")
+        if engine.strip().lower() not in ("fluidsynth", "orchestra"):
+            raise _err("INVALID_ITEM", "engine deve ser fluidsynth|orchestra")
+        raw = str(work_dir / "score_raw.wav")
+        progress(30, f"renderizando partitura ({source})")
+        rendered = render_abc_wav(abc, raw, engine=engine.strip().lower(), bpm=use_bpm,
+                                  soundfont=soundfont or None)
+        out = out_path or out_name or "music/score.ogg"
+        dest = resolve_destination(out, default_out_root())
+        exp = _export_final(raw, dest, work_dir, "main", -16.0, False)
+        return {"path": str(dest), "duration_s": exp.get("duration_s"),
+                "loudness_lufs": exp.get("loudness_lufs"), "peak_db": exp.get("peak_db"),
+                "sha256": exp.get("sha256"), "source": source,
+                "validation": rendered.get("validation")}
+
+    try:
+        return _submit_and_wait("score_render", _fn, wait=wait, timeout_s=timeout_s)
+    except MechaError as e:
+        return {"status": "error", "error": e.to_dict()}
+
+
+@mcp.tool()
+def mecha_google_quota() -> dict[str, Any]:
+    """Cotas locais Google (contadores/tetos, presença de chaves — nunca os valores)."""
+    import google_tts as gt
+
+    return {"status": "ok", **gt.quota_status()}
+
+
+@mcp.tool()
+def mecha_validate_manifest(manifest_path: str) -> dict[str, Any]:
+    """Valida manifesto sem renderizar (schema + resolução + personagens)."""
+    try:
+        return {"status": "ok", **validate_manifest_file(manifest_path)}
+    except MechaError as e:
+        return {"status": "error", "error": e.to_dict()}
+
+
+@mcp.tool()
+def mecha_youtube_autonomous(
+    prompt: str, category: str = "musicas", max_items_per_query: int = 1,
+    max_duration_s: float = 0, queries_count: int = 3,
+    no_ingest: bool = False, cleanup: str = "keep",
+    wait: bool = True, timeout_s: float = 1800,
+) -> dict[str, Any]:
+    """Pedido criativo → queries do Ollama → download → MIR/RAG (com cleanup pós-ingestão)."""
+    def _fn(job_id, progress, cancel_check):
+        progress(15, "planejando queries e baixando referências")
+        return _autonomous_download(
+            prompt, category=category, queries_count=queries_count,
+            max_items_per_query=max_items_per_query,
+            max_duration_s=max_duration_s or None, no_ingest=no_ingest, cleanup=cleanup)
+
+    try:
+        return _submit_and_wait("youtube_autonomous", _fn, wait=wait, timeout_s=timeout_s)
+    except MechaError as e:
+        return {"status": "error", "error": e.to_dict()}
+
+
+@mcp.tool()
+def mecha_audacity_macros(out_dir: str = "output/audacity_macros") -> dict[str, Any]:
+    """Exporta as macros Nyquist (.ny) do Audacity p/ um diretório dentro das raízes permitidas."""
+    target = Path(out_dir)
+    if not target.is_absolute():
+        target = BASE_DIR / target
+    try:
+        validate_allowed(target / "_probe_")
+    except MechaError as e:
+        return {"status": "error", "error": e.to_dict()}
+    written = [str(p) for p in write_macros(target)]
+    return {"status": "ok", "files": written}
 
 
 @mcp.tool()

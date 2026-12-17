@@ -63,6 +63,7 @@ uv run pytest; uv run ruff check
 ```
 
 Notas de máquina:
+- **Agentes autônomos:** guia completo em `GUIA_AGENTES.md` (registro MCP `mecha-audio`, receitas por tool/API/CLI, troubleshooting). Serviço web: `uv run python app.py` (porta 8080; o `iniciar.bat` tem caminho fixo antigo).
 - **Mirli: já instalado** em `%LOCALAPPDATA%\Soundbox\soundbox-desktop.exe` (v0.10.0; o instalador
   silencioso grava como “Soundbox”, não `mirli.exe`). Servidor local na porta 17494, **sem chave**
   (token só opcional p/ acesso em rede). Validado em 2026-12-17: catálogo com 4 modelos
