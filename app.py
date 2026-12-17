@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from audio_engine import synthesize_ambient, synthesize_music, synthesize_sfx
+from execution_profiles import mode_status, set_local_mode
 from ffmpeg_tools import (
     assemble_vocal_track,
     check_ffmpeg_health,
@@ -263,6 +264,10 @@ def api_references_job(job_id: str):
         return {"status": "ok", "job": dict(job)}
 
 
+class ExecutionModeRequest(BaseModel):
+    mode: str
+
+
 class ComposeRequest(BaseModel):
     prompt: str
     top_k: int = 5
@@ -290,6 +295,20 @@ def api_references_search(q: str = "", top_k: int = 5, category: str = ""):
     hits = search_references(query=q, top_k=top_k, category=category or None)
     return {"status": "ok", "count": len(hits),
             "hits": [{"score": h["score"], **schema_summary(h["schema"])} for h in hits]}
+
+
+@app.get("/api/execution-mode")
+def api_execution_mode_get():
+    return {"status": "ok", "execution_mode": mode_status()}
+
+
+@app.put("/api/execution-mode")
+def api_execution_mode_set(req: ExecutionModeRequest):
+    try:
+        result = set_local_mode(req.mode)
+    except ValueError as e:
+        return JSONResponse(status_code=400, content={"status": "error", "message": str(e)})
+    return {"status": "ok", "mode": result["mode"], "execution_mode": mode_status()}
 
 
 @app.get("/api/voice-profiles")

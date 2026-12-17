@@ -16,6 +16,7 @@ except Exception:
     pass
 
 from audacity_bridge import detect_mod_script_pipe, write_macros
+from execution_profiles import mode_status, set_local_mode
 from mcps.mecha_audio import (
     WORK_ROOT,
     MechaError,
@@ -28,6 +29,13 @@ from mcps.mecha_audio import (
     run_manifest,
     run_selftest_sync,
     validate_manifest_file,
+)
+from render_queue import (
+    enqueue_job,
+    load_queue,
+    reset_failed,
+    run_queue,
+    set_paused,
 )
 
 
@@ -55,6 +63,23 @@ def main(argv=None) -> int:
                         help="Verifica (sem conectar) o mod-script-pipe do Audacity")
     parser.add_argument("--validate-manifest", dest="validate_manifest", default="",
                         help="Valida manifesto (schema+itens+personagens) sem renderizar")
+    parser.add_argument("--execution-mode", dest="execution_mode", default="",
+                        help="Fixa o modo local (diurno_rapido|noturno_qualidade|gpu_studio)")
+    parser.add_argument("--execution-mode-status", action="store_true",
+                        help="Mostra modo efetivo, fonte e executores por tarefa")
+    parser.add_argument("--queue-add-manifest", dest="queue_manifest", default="",
+                        help="Enfileira um manifesto p/ render noturno/GPU (persistente)")
+    parser.add_argument("--queue-only", dest="queue_only", default="",
+                        help="IDs do enqueue (separados por vírgula)")
+    parser.add_argument("--queue-force", action="store_true", help="Force no enqueue da fila")
+    parser.add_argument("--queue-mode", dest="queue_mode", default="", help="Modo do job enfileirado")
+    parser.add_argument("--queue-run", action="store_true", help="Executa a fila (subprocesso por job)")
+    parser.add_argument("--queue-max-jobs", dest="queue_max_jobs", type=int, default=0,
+                        help="Limite de jobs nesta execução da fila (0 = todos)")
+    parser.add_argument("--queue-retry-failed", action="store_true", help="Reenfileira jobs falhos antes de rodar")
+    parser.add_argument("--queue-list", action="store_true", help="Lista a fila persistente")
+    parser.add_argument("--queue-pause", action="store_true", help="Pausa a fila")
+    parser.add_argument("--queue-resume", action="store_true", help="Retoma a fila")
     parser.add_argument("--youtube-reference", dest="youtube_reference", default="",
                         help="Baixa referência do YouTube (URL de vídeo/playlist ou termo de busca) p/ REFERÊNCIAS/")
     parser.add_argument("--ref-category", dest="ref_category", default="musicas",
@@ -120,6 +145,49 @@ def main(argv=None) -> int:
             _ndjson({"kind": "youtube_reference", **result})
             print(json.dumps({"status": "ok", **result}, ensure_ascii=False), flush=True)
             return 0
+
+        if args.execution_mode:
+            result = {**set_local_mode(args.execution_mode), "status": mode_status()}
+            _ndjson({"kind": "execution_mode_set", **result})
+            print(json.dumps(result, ensure_ascii=False), flush=True)
+            return 0
+
+        if args.execution_mode_status:
+            result = mode_status()
+            _ndjson({"kind": "execution_mode", **result})
+            print(json.dumps(result, ensure_ascii=False), flush=True)
+            return 0
+
+        if args.queue_pause or args.queue_resume:
+            queue = set_paused(bool(args.queue_pause))
+            _ndjson({"kind": "queue_paused", "paused": queue["paused"]})
+            print(json.dumps({"status": "ok", "paused": queue["paused"]}, ensure_ascii=False), flush=True)
+            return 0
+
+        if args.queue_list:
+            queue = load_queue()
+            _ndjson({"kind": "queue_list", **queue})
+            print(json.dumps({"status": "ok", **queue}, ensure_ascii=False), flush=True)
+            return 0
+
+        if args.queue_manifest:
+            only = [s.strip() for s in args.queue_only.split(",") if s.strip()] or None
+            job = enqueue_job(
+                "manifest",
+                {"manifest_path": args.queue_manifest, "only": only, "force": bool(args.queue_force)},
+                mode=args.queue_mode or None,
+            )
+            _ndjson({"kind": "queue_enqueued", "job": job})
+            print(json.dumps({"status": "ok", "job": job}, ensure_ascii=False), flush=True)
+            return 0
+
+        if args.queue_run:
+            if args.queue_retry_failed:
+                reset_failed()
+            summary = run_queue(max_jobs=args.queue_max_jobs or None)
+            _ndjson({"kind": "queue_run", **summary})
+            print(json.dumps({"status": "ok", **summary}, ensure_ascii=False), flush=True)
+            return 0 if summary["failed"] == 0 else 2
 
         if args.selftest:
             def _prog(pct, stage):

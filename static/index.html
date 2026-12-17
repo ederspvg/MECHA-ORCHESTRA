@@ -278,6 +278,15 @@ Capitão: Então preparem-se para lutar!</textarea>
             </div>
 
             <button class="btn" id="gen-btn" onclick="generateAudio()">Gerar Áudio com IA</button>
+            <div style="margin-top: 0.6rem; font-size: 0.85rem;">
+                <label for="exec-mode">Modo de execução:</label>
+                <select id="exec-mode" onchange="setExecutionMode(this.value)">
+                    <option value="diurno_rapido">Diurno rápido (CPU leve)</option>
+                    <option value="noturno_qualidade">Noturno qualidade (sem pressa)</option>
+                    <option value="gpu_studio">GPU Studio (PC c/ GPU)</option>
+                </select>
+                <span id="exec-mode-source" style="color: var(--muted);"></span>
+            </div>
             <div class="loader" id="loader"></div>
         </div>
 
@@ -784,6 +793,29 @@ Capitão: Então preparem-se para lutar!</textarea>
             }
         }
 
+        async function loadExecutionMode() {
+            try {
+                const res = await fetch("/api/execution-mode");
+                const data = await res.json();
+                const em = data.execution_mode || {};
+                const sel = document.getElementById("exec-mode");
+                if (sel && em.effective_mode) sel.value = em.effective_mode;
+                const src = document.getElementById("exec-mode-source");
+                if (src) src.innerText = em.effective_mode ? `(${em.effective_mode} via ${em.source || "config"})` : "";
+            } catch (e) { /* seletor fica no default visual */ }
+        }
+
+        async function setExecutionMode(mode) {
+            try {
+                await fetch("/api/execution-mode", {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ mode })
+                });
+                await loadExecutionMode();
+            } catch (e) { await loadExecutionMode(); }
+        }
+
         async function exportToGodot() {
             const godot_dir = document.getElementById("godot-path").value.trim();
             const msg = document.getElementById("godot-msg");
@@ -810,6 +842,7 @@ Capitão: Então preparem-se para lutar!</textarea>
         }
 
         renderChips();
+        loadExecutionMode();
         loadHealth();
         loadTracks();
         loadVoiceProfiles();

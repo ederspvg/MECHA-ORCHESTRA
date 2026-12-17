@@ -16,5 +16,6 @@
     "sfx": -18,
     "song": -16
   },
-  "keep_work": false
+  "keep_work": false,
+  "execution_mode": "diurno_rapido"
 }

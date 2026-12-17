@@ -25,6 +25,7 @@ from mcp.server.mcpserver import MCPServer
 from scipy.io import wavfile as _scipy_wav
 
 from audio_engine import synthesize_ambient, synthesize_music, synthesize_sfx
+from execution_profiles import mode_status, resolve_mode
 from ffmpeg_tools import (
     assemble_vocal_track,
     check_ffmpeg_health,
@@ -975,6 +976,8 @@ def _execute_item(resolved: dict[str, Any], work_dir: Path, progress: Callable, 
         "model_version": MECHA_VERSION,
         "seed": resolved.get("seed"),
         "seed_used": gen.get("seed_used"),
+        "execution_mode": resolved.get("mode"),
+        "mode_source": resolved.get("mode_source"),
         "params_hash": resolved.get("params_hash"),
         "started_at": started,
         "finished_at": finished,
@@ -996,7 +999,7 @@ def _execute_item(resolved: dict[str, Any], work_dir: Path, progress: Callable, 
 
 def _defaults_for(defaults: dict[str, Any], typ: str) -> dict[str, Any]:
     merged: dict[str, Any] = {}
-    for k in ("duration_s", "loop", "seed", "loudness_lufs", "keep_work"):
+    for k in ("duration_s", "loop", "seed", "loudness_lufs", "keep_work", "mode"):
         if k in defaults:
             merged[k] = defaults[k]
     if "duration" in defaults and "duration_s" not in merged:
@@ -1084,6 +1087,10 @@ def _resolve_item(raw: dict[str, Any], defaults: dict[str, Any], out_root: Path)
     tts_engine = str(raw.get("tts_engine") or dm.get("tts_engine") or "edge").strip().lower()
     if typ in ("voice", "song") and tts_engine not in ("edge", "piper", "kokoro"):
         raise _err("INVALID_ITEM", f"Item {item_id}: tts_engine inválido '{tts_engine}' (use edge|piper|kokoro).")
+    try:
+        exec_mode, exec_source = resolve_mode(raw.get("mode") or dm.get("mode"))
+    except ValueError as e:
+        raise _err("INVALID_ITEM", f"Item {item_id}: {e}") from e
 
     loop_default = {"music": True, "ambience": True, "sfx": False, "voice": False, "song": False}[typ]
     loop_val = raw.get("loop", dm.get("loop", loop_default))
@@ -1135,6 +1142,8 @@ def _resolve_item(raw: dict[str, Any], defaults: dict[str, Any], out_root: Path)
         "soundfont": raw.get("soundfont", ""),
         "tts_engine": tts_engine,
         "voice_model": raw.get("voice_model", ""),
+        "mode": exec_mode,
+        "mode_source": exec_source,
         "duration_s": duration,
         "loop": bool(loop_val),
         "seed": seed_val,
@@ -1699,6 +1708,7 @@ def health_data() -> dict[str, Any]:
         "references_count": references_count(),
         "fluidsynth": fluidsynth_health(),
         "avg_seconds_by_type": JOB_MANAGER.averages(),
+        "execution_mode": mode_status(),
     }
 
 

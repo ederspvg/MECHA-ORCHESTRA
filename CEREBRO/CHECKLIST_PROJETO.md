@@ -161,12 +161,12 @@
 - [~] 7.0.3 Benchmark de vozes criado (`voice_benchmark.py`) e rodado com motores atuais: **9 WAVs** (edge/piper/kokoro × narrador/clara/monstro) em `output/voice_benchmark/` + manifesto; Google entrou como `skipped` honesto (sem chave) — candidatos bridge/Google completam na 7.5 p/ escolha final por personagem na escuta dele
 
 ### Sprint 7.1 — Seletor de modo (diurno_rapido / noturno_qualidade / gpu_studio)
-- [ ] 7.1.1 `execution_profiles.py`: resolver `(tipo × modo) → executor` + limites de threads por modo (diurno `OMP_NUM_THREADS=4` em subprocesso); default versionado `diurno_rapido` em `mecha_config.json`, estado local ignorado, precedência item > local > config
-- [ ] 7.1.2 Exposição: `GET/PUT /api/execution-mode`, CLI `--mode`, seletor na `static/`, campo opcional `mode` por item do manifesto, health com modo/executores; testes de precedência/backcompat (manifesto sem `mode` = comportamento atual)
+- [x] 7.1.1 `execution_profiles.py`: resolver `(tipo × modo) → executor` + limites de threads por modo (diurno `OMP_NUM_THREADS=4` aplicado em subprocesso); default versionado `diurno_rapido` em `mecha_config.json`, estado local ignorado (`output/execution_mode.json`), precedência **item > env > local > config > default**
+- [x] 7.1.2 Exposição: `GET/PUT /api/execution-mode`, CLI `--execution-mode/--execution-mode-status`, seletor na `static/`, campo opcional `"mode"` por item (validado e gravado no relatório como `execution_mode`/`mode_source`), health do MCP com o bloco completo; testes de precedência/backcompat verdes
 
 ### Sprint 7.2 — Fila persistente + subprocesso isolado + RAM
-- [ ] 7.2.1 `render_queue.py` + `output/render_queue.json` (atômico, single-runner, estados queued/running/done/failed/paused/waiting_quota_reset, retomada por `params_hash`)
-- [ ] 7.2.2 Worker em subprocesso por job pesado (`render_worker.py`), encerrando ao fim p/ devolver RAM; unload do Ollama (`keep_alive: 0`) antes de job neural; timeouts por modo
+- [x] 7.2.1 `render_queue.py` + `output/render_queue.json` (escrita atômica tmp+replace, lock single-runner com roubo após 6 h, estados queued/running/done/failed/paused/waiting_quota_reset; `attempts`, `next_attempt_at`) + CLI `--queue-add-manifest/--queue-run/--queue-list/--queue-pause/--queue-resume/--queue-retry-failed`
+- [x] 7.2.2 Worker em subprocesso por job (`render_worker.py`: kinds `manifest`/`ingest`, payload/result JSON, env de threads do modo), encerrando ao fim p/ devolver RAM; unload do Ollama (`keep_alive: 0` via `/api/generate`) só nos modos noturno/GPU antes de cada job; timeout por job no payload (default 7200 s)
 
 ### Sprint 7.3 — Bridge neural unificado (Mirli/audio.cpp)
 - [ ] 7.3.1 `neural_audio_bridge.py`: cliente HTTP local (Mirli, porta 17494) + fallback CLI `audiocpp`; health/modelos; nunca bloqueia motores atuais
