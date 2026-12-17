@@ -452,6 +452,29 @@ def references_count(db_path: Path = DEFAULT_DB_PATH,
         return 0
 
 
+def category_counts(db_path: Path = DEFAULT_DB_PATH,
+                    jsonl_path: Path = DEFAULT_JSONL_PATH) -> dict[str, int]:
+    """Contagem de schemas por categoria (music/voice/sfx) — lacunas p/ busca autônoma."""
+    schemas, _ = load_jsonl(jsonl_path)
+    if not schemas:
+        try:
+            ensure_store(db_path, jsonl_path)
+            conn = connect_db(db_path)
+            try:
+                rows = conn.execute(
+                    "SELECT categoria, count(*) FROM schemas GROUP BY categoria").fetchall()
+                return {str(r[0]): int(r[1]) for r in rows}
+            finally:
+                conn.close()
+        except Exception:
+            return {}
+    counts: dict[str, int] = {}
+    for schema in schemas:
+        cat = str(schema.get("categoria") or "music")
+        counts[cat] = counts.get(cat, 0) + 1
+    return counts
+
+
 # --------------------------------------------------------------------------- Ingestão
 
 def iter_reference_files(refs_dir: Path = DEFAULT_REFS_DIR):

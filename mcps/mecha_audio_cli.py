@@ -88,6 +88,13 @@ def main(argv=None) -> int:
                         help="Máx. itens (playlist/busca) a baixar")
     parser.add_argument("--no-ingest", action="store_true",
                         help="Não ingere no RAG após o download do YouTube")
+    parser.add_argument("--ref-max-duration", dest="ref_max_duration", type=float, default=0,
+                        help="Teto de duração (s) dos áudios do YouTube (0 = sem teto)")
+    parser.add_argument("--cleanup", dest="cleanup", default="keep",
+                        choices=["keep", "quarantine", "delete_after_ingest"],
+                        help="Limpeza dos MP3s baixados após ingerir (default keep)")
+    parser.add_argument("--youtube-autonomous", dest="youtube_autonomous", default="",
+                        help="Pedido criativo: Ollama gera queries → baixa → ingere no RAG")
     args = parser.parse_args(argv)
 
     try:
@@ -138,10 +145,23 @@ def main(argv=None) -> int:
             print(json.dumps(result, ensure_ascii=False), flush=True)
             return 0 if result.get("status") == "ok" else 1
 
+        if args.youtube_autonomous:
+            from youtube_refs import autonomous_download
+
+            result = autonomous_download(
+                args.youtube_autonomous, category=args.ref_category,
+                max_items_per_query=args.ref_max_items,
+                max_duration_s=args.ref_max_duration or None,
+                no_ingest=args.no_ingest, cleanup=args.cleanup)
+            _ndjson({"kind": "youtube_autonomous", **result})
+            print(json.dumps({"status": "ok", **result}, ensure_ascii=False), flush=True)
+            return 0
+
         if args.youtube_reference:
             result = download_youtube_reference(
                 args.youtube_reference, category=args.ref_category,
-                max_items=args.ref_max_items, ingest=not args.no_ingest)
+                max_items=args.ref_max_items, ingest=not args.no_ingest,
+                max_duration_s=args.ref_max_duration or None, cleanup=args.cleanup)
             _ndjson({"kind": "youtube_reference", **result})
             print(json.dumps({"status": "ok", **result}, ensure_ascii=False), flush=True)
             return 0

@@ -615,3 +615,52 @@ def compose_manifest_from_schemas(
             last_error = str(e)
             break
     return None
+
+
+def plan_youtube_queries(prompt: str, category: str = "musicas", count: int = 3) -> dict[str, Any]:
+    """Queries otimizadas p/ ytsearch a partir do pedido criativo (Épico 7.4.1).
+
+    Ollama em JSON com 1 reparo; fallback determinístico por templates quando
+    o Ollama está indisponível ou a resposta não valida.
+    """
+    count = max(1, min(6, int(count or 3)))
+    fallback_queries: list[str] = []
+    for template in ("{p}", "{p} reference", "{p} instrumental", "{p} loop"):
+        q = template.format(p=prompt.strip())
+        if q and q not in fallback_queries:
+            fallback_queries.append(q)
+    fallback_queries = fallback_queries[:count]
+    available = get_available_models()
+    if not available:
+        return {"queries": fallback_queries, "source": "fallback", "model": None}
+    chosen = resolve_ollama_model(available)
+    system = (
+        "Voce gera consultas de busca do YouTube para coletar REFERENCIAS de audio "
+        "(estilo/ambiente/efeito), nao obras para copiar. Responda SOMENTE JSON "
+        '{"queries": ["...", ...]} com exatamente ' + str(count) + " consultas curtas em ingles/portugues, "
+        "sem aspas extras, variando angulos (genero, instrumento, clima, uso em jogos)."
+    )
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": f"Categoria: {category}\nPedido: {prompt}"},
+    ]
+    client = ollama.Client()
+    for _attempt in range(2):
+        try:
+            res = client.chat(model=chosen, messages=messages, format="json",
+                              options={"temperature": 0.7})
+            parsed = _extract_json(res.get("message", {}).get("content", ""))
+            raw_queries = parsed.get("queries") if isinstance(parsed, dict) else None
+            if isinstance(raw_queries, list):
+                queries = []
+                for q in raw_queries:
+                    text = str(q).strip()
+                    if text and text not in queries:
+                        queries.append(text)
+                if queries:
+                    return {"queries": queries[:count], "source": "ollama", "model": chosen}
+            messages.append({"role": "user",
+                             "content": "Resposta invalida. Reenvie SOMENTE o JSON {\"queries\": [...]}."})
+        except Exception:
+            break
+    return {"queries": fallback_queries, "source": "fallback", "model": chosen}

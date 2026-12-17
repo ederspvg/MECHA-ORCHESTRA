@@ -63,7 +63,6 @@ from tts_engine import (
     parse_hz_offset,
     parse_rate_offset,
 )
-from youtube_refs import download_reference as _download_youtube_reference
 
 CONTRACT_VERSION = 1
 try:
@@ -2030,25 +2029,26 @@ def download_youtube_reference(
     category: str = "musicas",
     max_items: int = 1,
     ingest: bool = True,
+    max_duration_s: float | None = None,
+    cleanup: str = "keep",
 ) -> dict[str, Any]:
-    """Baixa referência(s) do YouTube p/ REFERÊNCIAS/<category>/ e (opcional) ingere no RAG."""
+    """Baixa referência(s) do YouTube p/ REFERÊNCIAS/<category>/ e (opcional) ingere no RAG.
+
+    Épico 7.4: `max_duration_s` filtra metadados (sem lives); `cleanup` =
+    keep|quarantine|delete_after_ingest aplicado após a ingestão.
+    """
+    from youtube_refs import download_and_ingest as _download_and_ingest
+
     try:
-        result = _download_youtube_reference(url_or_query, category=category, max_items=max_items)
+        return _download_and_ingest(
+            url_or_query, category=category, max_items=max_items,
+            max_duration_s=max_duration_s, no_ingest=not ingest, cleanup=cleanup)
     except ValueError as e:
-        raise _err("INVALID_ITEM", str(e))
+        raise _err("INVALID_ITEM", str(e)) from e
     except RuntimeError as e:
-        raise _err("MODEL_UNAVAILABLE", str(e))
+        raise _err("MODEL_UNAVAILABLE", str(e)) from e
     except Exception as e:
-        raise _err("GENERATION_FAILED", f"Download do YouTube falhou: {str(e)[:500]}")
-    if result.get("count", 0) == 0:
-        raise _err("GENERATION_FAILED", "Nenhum áudio foi baixado do YouTube.")
-    out: dict[str, Any] = {"downloaded": result}
-    if ingest:
-        try:
-            out["ingest"] = ingest_references()
-        except Exception as e:
-            out["ingest_error"] = str(e)[:500]
-    return out
+        raise _err("GENERATION_FAILED", f"Download do YouTube falhou: {str(e)[:500]}") from e
 
 
 @mcp.tool()
@@ -2057,6 +2057,8 @@ def mecha_download_youtube_reference(
     category: str = "musicas",
     max_items: int = 1,
     ingest: bool = True,
+    max_duration_s: float = 0,
+    cleanup: str = "keep",
     wait: bool = True,
     timeout_s: float = 900,
 ) -> dict[str, Any]:
@@ -2067,7 +2069,8 @@ def mecha_download_youtube_reference(
     """
     def _fn(job_id, progress, cancel_check):
         progress(20, "baixando referência do YouTube")
-        res = download_youtube_reference(url_or_query, category=category, max_items=max_items, ingest=ingest)
+        res = download_youtube_reference(url_or_query, category=category, max_items=max_items, ingest=ingest,
+                                         max_duration_s=max_duration_s or None, cleanup=cleanup)
         progress(90, "referência baixada/indexada")
         return res
 

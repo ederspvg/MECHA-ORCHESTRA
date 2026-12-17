@@ -174,9 +174,9 @@
 - [~] 7.3.3 `fetch_neural_assets.py` pinado: **audio.cpp v0.9.8-mr3-acemusic CPU instalado** (zip 41 MB, SHA-256 impresso, exe/DLLs em `~/.local/bin`, `audiocpp_cli --list-devices` OK); instalador **Mirli 0.10.0 baixado** (34,6 MB, SHA-256 `25e2f6d8…`) — instalação interativa/manual pendente do Mestre (silencioso `/S` não aplicou), e os pesos GGUF baixam pelo próprio Mirli quando ele subir. Tarefas via bridge (generate/speak) implementadas e testadas c/ mock; separação/conversão exigem `sound_id` da biblioteca Mirli (upload não mapeado — spike na retomada)
 
 ### Sprint 7.4 — YouTube autônomo + manual
-- [ ] 7.4.1 Autônomo: Ollama gera queries/filtros (duração máx., sem lives) → `youtube_refs` baixa → MIR imediato; lacuna no RAG (contagem por categoria) sugere buscas
-- [ ] 7.4.2 Manual: endpoint/API + CLI + UI p/ colar URLs (vídeo/playlist) **e upload de MP3/WAV** p/ `REFERÊNCIAS/*` com ingestão incremental por hash
-- [ ] 7.4.3 Limpeza/quarentena pós-ingestão configurável (manter default | quarentena | apagar só os baixados temporários)
+- [x] 7.4.1 Autônomo: `plan_youtube_queries` no Ollama (JSON c/ reparo + fallback determinístico) → `probe_search`/`filter_candidates` (teto de duração, sem lives) → download + MIR imediato; `category_counts` detecta lacuna (<3 schemas) e reforça a query; CLI `--youtube-autonomous`, API `POST /api/references/youtube/autonomous` (job)
+- [x] 7.4.2 Manual: `POST /api/references/youtube` (URL/playlist/busca, job em background), CLI `--youtube-reference --ref-max-duration --cleanup`, UI na `static/` (campo YouTube + categoria) e **upload MP3/WAV** (`POST /api/references/upload` multipart, nome sanitizado + dedupe por SHA-256 antes de salvar)
+- [x] 7.4.3 Limpeza pós-ingestão configurável (`keep` default | `quarantine` p/ `REFERÊNCIAS/_quarantine/<ts>/` | `delete_after_ingest` só dos arquivos baixados na chamada), aplicada só após ingestão concluída
 
 ### Sprint 7.5 — Vozes naturais (locais via bridge + Google)
 - [ ] 7.5A Locais: Qwen3-TTS/Chatterbox/OmniVoice/Orpheus conforme shortlist 7.0.3 atrás da abstração do `tts_engine` (tags não-verbais normalizadas por backend; timbre travado por personagem sem troca silenciosa)

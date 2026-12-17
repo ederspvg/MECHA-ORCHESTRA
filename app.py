@@ -8,11 +8,12 @@ from pathlib import Path
 from typing import Any
 
 import uvicorn
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, File, Form, Request, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
+import references_service as refs_svc
 from audio_engine import synthesize_ambient, synthesize_music, synthesize_sfx
 from execution_profiles import mode_status, set_local_mode
 from ffmpeg_tools import (
@@ -41,6 +42,7 @@ from tts_engine import (
     parse_hz_offset,
     parse_rate_offset,
 )
+from youtube_refs import REFERENCE_CATEGORIES, autonomous_download, download_and_ingest
 
 BASE_DIR = Path(__file__).resolve().parent
 OUTPUT_DIR = BASE_DIR / "output"
@@ -241,6 +243,34 @@ def _run_ref_ingest(job_id: str) -> None:
             _REF_JOBS[job_id]["finished_at"] = datetime.now().isoformat(timespec="seconds")
 
 
+def _run_ref_job(job_id: str, fn) -> None:
+    with _REF_LOCK:
+        _REF_JOBS[job_id].update(status="running", started_at=datetime.now().isoformat(timespec="seconds"))
+    try:
+        report = fn()
+        with _REF_LOCK:
+            _REF_JOBS[job_id].update(status="done", result=report)
+    except Exception as e:
+        with _REF_LOCK:
+            _REF_JOBS[job_id].update(status="error", error=str(e)[:800])
+    finally:
+        with _REF_LOCK:
+            _REF_JOBS[job_id]["finished_at"] = datetime.now().isoformat(timespec="seconds")
+
+
+def _start_ref_job(fn) -> tuple[dict[str, Any], bool]:
+    with _REF_LOCK:
+        for job in _REF_JOBS.values():
+            if job["status"] in ("queued", "running"):
+                return dict(job), False
+        job_id = uuid.uuid4().hex
+        _REF_JOBS[job_id] = {"job_id": job_id, "status": "queued", "started_at": None,
+                             "finished_at": None, "result": None, "error": None}
+        job = dict(_REF_JOBS[job_id])
+    threading.Thread(target=_run_ref_job, args=(job_id, fn), daemon=True).start()
+    return job, True
+
+
 @app.post("/api/references/ingest")
 def api_references_ingest():
     with _REF_LOCK:
@@ -266,6 +296,25 @@ def api_references_job(job_id: str):
 
 class ExecutionModeRequest(BaseModel):
     mode: str
+
+
+class YoutubeRefRequest(BaseModel):
+    url_or_query: str
+    category: str = "musicas"
+    max_items: int = 1
+    max_duration_s: float = 0
+    no_ingest: bool = False
+    cleanup: str = "keep"
+
+
+class YoutubeAutonomousRequest(BaseModel):
+    prompt: str
+    category: str = "musicas"
+    max_items_per_query: int = 1
+    queries_count: int = 3
+    max_duration_s: float = 0
+    no_ingest: bool = False
+    cleanup: str = "keep"
 
 
 class ComposeRequest(BaseModel):
@@ -295,6 +344,72 @@ def api_references_search(q: str = "", top_k: int = 5, category: str = ""):
     hits = search_references(query=q, top_k=top_k, category=category or None)
     return {"status": "ok", "count": len(hits),
             "hits": [{"score": h["score"], **schema_summary(h["schema"])} for h in hits]}
+
+
+@app.post("/api/references/youtube")
+def api_references_youtube(req: YoutubeRefRequest):
+    if req.category not in REFERENCE_CATEGORIES or req.cleanup not in ("keep", "quarantine", "delete_after_ingest"):
+        return JSONResponse(status_code=400, content={"status": "error",
+                                                      "message": "category/cleanup inválidos"})
+    job, created = _start_ref_job(lambda: download_and_ingest(
+        req.url_or_query, category=req.category, max_items=req.max_items,
+        max_duration_s=req.max_duration_s or None, no_ingest=req.no_ingest, cleanup=req.cleanup))
+    return JSONResponse(status_code=202 if created else 200,
+                        content={"status": "ok", "already_running": not created, "job": job})
+
+
+@app.post("/api/references/youtube/autonomous")
+def api_references_youtube_autonomous(req: YoutubeAutonomousRequest):
+    if req.category not in REFERENCE_CATEGORIES or req.cleanup not in ("keep", "quarantine", "delete_after_ingest"):
+        return JSONResponse(status_code=400, content={"status": "error",
+                                                      "message": "category/cleanup inválidos"})
+    job, created = _start_ref_job(lambda: autonomous_download(
+        req.prompt, category=req.category, queries_count=req.queries_count,
+        max_items_per_query=req.max_items_per_query,
+        max_duration_s=req.max_duration_s or None, no_ingest=req.no_ingest, cleanup=req.cleanup))
+    return JSONResponse(status_code=202 if created else 200,
+                        content={"status": "ok", "already_running": not created, "job": job})
+
+
+@app.post("/api/references/upload")
+def api_references_upload(files: list[UploadFile] = File(...), category: str = Form("musicas")):
+    if category not in REFERENCE_CATEGORIES:
+        return JSONResponse(status_code=400, content={"status": "error", "message": "category inválida"})
+    target_dir = refs_svc.DEFAULT_REFS_DIR / category
+    target_dir.mkdir(parents=True, exist_ok=True)
+    allowed_exts = {".mp3", ".wav", ".flac", ".ogg", ".m4a", ".aiff", ".aif"}
+    existing_hashes: dict[str, str] = {}
+    for existing in target_dir.iterdir():
+        if existing.is_file() and existing.suffix.lower() in allowed_exts:
+            try:
+                existing_hashes[refs_svc.sha256_file(existing)] = existing.name
+            except OSError:
+                continue
+    saved: list[dict[str, Any]] = []
+    skipped: list[dict[str, Any]] = []
+    for upload in files or []:
+        safe_name = Path(upload.filename or "").name
+        suffix = Path(safe_name).suffix.lower()
+        if not safe_name or suffix not in allowed_exts:
+            skipped.append({"name": upload.filename, "reason": "extensão não permitida"})
+            continue
+        dest = target_dir / safe_name
+        tmp = dest.with_suffix(dest.suffix + ".uploading")
+        with open(tmp, "wb") as fh:
+            while chunk := upload.file.read(1024 * 1024):
+                fh.write(chunk)
+        digest = refs_svc.sha256_file(tmp)
+        if digest in existing_hashes or dest.exists():
+            tmp.unlink(missing_ok=True)
+            skipped.append({"name": safe_name, "reason": "conteúdo já presente (hash)", "sha256": digest})
+            continue
+        tmp.replace(dest)
+        existing_hashes[digest] = safe_name
+        saved.append({"name": safe_name, "path": str(dest), "sha256": digest})
+    job, created = _start_ref_job(lambda: ingest_references())
+    return JSONResponse(status_code=202 if created else 200,
+                        content={"status": "ok", "saved": saved, "skipped": skipped,
+                                 "already_running": not created, "job": job})
 
 
 @app.get("/api/execution-mode")

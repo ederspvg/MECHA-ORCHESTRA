@@ -342,6 +342,23 @@ Capitão: Então preparem-se para lutar!</textarea>
                     matemáticos no SQLite — os originais nunca são copiados nem versionados.
                 </p>
                 <button class="btn btn-sec" id="refs-ingest-btn" onclick="ingestReferences()">Indexar REFERENCIAS</button>
+                <div style="border-top: 1px solid var(--border); margin-top: 0.9rem; padding-top: 0.7rem;">
+                    <label for="yt-source">YouTube (URL ou termo de busca):</label>
+                    <input type="text" id="yt-source" placeholder="https://youtube.com/watch?v=... ou synthwave sombrio">
+                    <div class="row-2" style="margin-top: 0.4rem;">
+                        <select id="yt-category">
+                            <option value="musicas">musicas</option>
+                            <option value="falas">falas</option>
+                            <option value="sfx">sfx</option>
+                        </select>
+                        <button class="btn btn-sec" onclick="youtubeReference()">Baixar + Indexar</button>
+                    </div>
+                    <div style="margin-top: 0.7rem;">
+                        <label for="refs-files">Arquivos MP3/WAV locais:</label>
+                        <input type="file" id="refs-files" accept="audio/*" multiple>
+                        <button class="btn btn-sec" onclick="uploadReferences()">Enviar + Indexar</button>
+                    </div>
+                </div>
                 <div id="refs-status" style="font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem;"></div>
             </div>
         </div>
@@ -791,6 +808,60 @@ Capitão: Então preparem-se para lutar!</textarea>
             } finally {
                 btn.disabled = false;
             }
+        }
+
+        async function pollRefJob(jobId, msg) {
+            for (let i = 0; i < 900; i++) {
+                await new Promise(r => setTimeout(r, 2000));
+                const jr = await fetch(`/api/references/jobs/${jobId}`);
+                const jd = await jr.json();
+                const job = jd.job || {};
+                msg.innerText = `Job de referências: ${job.status}...`;
+                if (job.status === "done") {
+                    const r = job.result || {};
+                    const ing = r.ingest || r;
+                    msg.innerText = `Concluído. Ingestão: ${ing.ingested ?? "?"} novos, ${ing.skipped ?? "?"} já estavam, ${ing.failed ?? "?"} falhas.`;
+                    return;
+                }
+                if (job.status === "error") { msg.innerText = "Erro: " + (job.error || "desconhecido"); return; }
+            }
+            msg.innerText = "Job continua em background; confira depois.";
+        }
+
+        async function youtubeReference() {
+            const msg = document.getElementById("refs-status");
+            const source = document.getElementById("yt-source").value.trim();
+            const category = document.getElementById("yt-category").value;
+            if (!source) { msg.innerText = "Cole uma URL ou termo de busca do YouTube."; return; }
+            try {
+                msg.innerText = "Baixando do YouTube + indexando (background)...";
+                const res = await fetch("/api/references/youtube", {
+                    method: "POST", headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ url_or_query: source, category, max_items: 1 })
+                });
+                const data = await res.json();
+                const jobId = data.job && data.job.job_id;
+                if (!jobId) { msg.innerText = "Erro ao iniciar download."; return; }
+                await pollRefJob(jobId, msg);
+            } catch (e) { msg.innerText = "Erro de conexão no download do YouTube."; }
+        }
+
+        async function uploadReferences() {
+            const msg = document.getElementById("refs-status");
+            const input = document.getElementById("refs-files");
+            const category = document.getElementById("yt-category").value;
+            if (!input.files || !input.files.length) { msg.innerText = "Selecione arquivos de áudio primeiro."; return; }
+            try {
+                msg.innerText = "Enviando arquivos + indexando...";
+                const form = new FormData();
+                for (const f of input.files) form.append("files", f);
+                form.append("category", category);
+                const res = await fetch("/api/references/upload", { method: "POST", body: form });
+                const data = await res.json();
+                const jobId = data.job && data.job.job_id;
+                msg.innerText = `Salvos: ${(data.saved || []).length}; ignorados: ${(data.skipped || []).length}.`;
+                if (jobId) await pollRefJob(jobId, msg);
+            } catch (e) { msg.innerText = "Erro de conexão no upload."; }
         }
 
         async function loadExecutionMode() {
