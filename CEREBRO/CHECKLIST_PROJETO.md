@@ -184,9 +184,9 @@
 - [x] 7.5C `quota_manager.py` (SQLite `data/quota_usage.sqlite`): contadores por provedor/bucket/dia-Pacífico (`ZoneInfo`, dep `tzdata`), mês e minuto; tetos locais Gemini RPD/RPM configuráveis (`GEMINI_TTS_MAX_*`) e Cloud mensais por família (90% da franquia, Instant Custom = 0); cache SHA-256 em `data/tts_cache/` **antes** da rede; `429` tipado (minuto c/ `RetryInfo` vs. diário → `next_quota_reset` meia-noite do Pacífico +5 min, integrável ao `waiting_quota_reset` da fila); chunking Cloud ≤ 4.500 bytes c/ crossfade de 10 ms
 
 ### Sprint 7.6 — Canto, canções completas e corais
-- [ ] 7.6.1 ACE-Step via bridge (canção completa PT c/ letra, `vocal-to-BGM`) + separação de stems p/ remix dinâmico
-- [ ] 7.6.2 Coral SATB caseiro (4 linhas MIDI + formante/pitch/panning/reverb) como base; canto diurno leve Kokoro/Piper + pyworld **se** o spike Windows passar
-- [ ] 7.6.3 DiffSinger/SoulX: spike com go/no-go de repertório PT (canto apenas); GPU-only quando aplicável
+- [~] 7.6.1 ACE-Step via bridge implementado: item `song` com `"song_engine": "ace-step"` gera canção completa (prompt+letra+seed, trava de licença) e **falha explícita** se o Mirli estiver indisponível; `separate_stems` no bridge (`POST /api/separate` + download por stem) pronto — render real aguarda Mirli+pesos (7.3)
+- [x] 7.6.2 Coral SATB caseiro em `synthesize_choir` (4 naipes nas notas do acorde, vibrato/detune/panning/reverb; item `"choir": true`) + **canto diurno pyworld**: spike GO (wheel `pyworld 0.3.5` Windows/py3.12) e `melody_shift_wav` (WORLD forçando F0 às notas do blueprint) com teste real de deslocamento de F0
+- [~] 7.6.3 DiffSinger/SoulX: **no-go PT por ora** — nenhuma voz acústica DiffSinger em português verificada (modelos/datasets zh/en; dataset próprio é projeto separado) e o SoulX do catálogo audio.cpp é zh/en/yue + SVC. Ficam como candidatos GPU se surgirem vozes PT; canto PT segue com ACE-Step (bridge), híbrido TTS+pyworld e coral SATB
 
 ### Sprint 7.7 — Partituras com IA + SoundFonts por estilo
 - [ ] 7.7.1 Planejador ABC via Ollama (modelo vencedor de 7.0.2) + conversor ABC→MIDI validado → alimenta `orchestra.py`/`fluidsynth_bridge.py`

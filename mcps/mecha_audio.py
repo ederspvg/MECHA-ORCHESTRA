@@ -24,7 +24,12 @@ import numpy as np
 from mcp.server.mcpserver import MCPServer
 from scipy.io import wavfile as _scipy_wav
 
-from audio_engine import synthesize_ambient, synthesize_music, synthesize_sfx
+from audio_engine import (
+    synthesize_ambient,
+    synthesize_choir,
+    synthesize_music,
+    synthesize_sfx,
+)
 from execution_profiles import mode_status, resolve_mode
 from ffmpeg_tools import (
     assemble_vocal_track,
@@ -579,7 +584,12 @@ def _gen_music_like(item: dict[str, Any], work_dir: Path, progress: Callable, ca
 
     progress(35, "sintetizando música")
     raw = str(Path(work_dir) / "music_raw.wav")
-    synthesize_music(bp, duration, raw, out_mid=str(Path(work_dir) / "music.mid"))
+    if item.get("choir"):
+        # Épico 7.6.2: coral SATB caseiro vira a base (FluidSynth/hybrid ainda mistura por cima)
+        synthesize_choir(bp, duration, raw)
+        bp["choir"] = True
+    else:
+        synthesize_music(bp, duration, raw, out_mid=str(Path(work_dir) / "music.mid"))
 
     # Épico 6.2: render aditivo via FluidSynth/SF2 (fallback DSP com aviso, nunca quebra)
     render_engine = str(item.get("render_engine") or "dsp").strip().lower()
@@ -807,6 +817,31 @@ def _parse_song_sections(lyrics: str) -> list[dict[str, Any]]:
 def _gen_song_like(item: dict[str, Any], work_dir: Path, progress: Callable, cancel_check) -> dict[str, Any]:
     lyrics = str(item.get("lyrics") or "")
     style_prompt = str(item.get("style_prompt") or item.get("prompt") or "")
+
+    # Épico 7.6.1: canção completa via ACE-Step no bridge (opt-in explícito do item;
+    # indisponível = erro claro, nunca troca silenciosa pelo método híbrido).
+    if str(item.get("song_engine") or "").strip().lower() == "ace-step":
+        try:
+            import neural_audio_bridge as nb
+
+            raw = str(Path(work_dir) / "song_ace.wav")
+            progress(35, "gerando canção via ACE-Step (bridge)")
+            result = nb.generate(
+                style_prompt, raw, model_key="ace-step-1.5-turbo",
+                duration_s=float(item.get("duration_s") or 30.0), lyrics=lyrics,
+                seed=int(item["seed"]) if item.get("seed") is not None else None,
+                commercial=bool(item.get("commercial", False)))
+            return {
+                "raw_wav": raw,
+                "blueprint": {"song_engine": "ace-step", "bridge": result},
+                "seed_used": item.get("seed"),
+                "render_engine": "ace-step",
+                "model_name": "ace-step-1.5-turbo",
+            }
+        except Exception as e:
+            raise _err("MODEL_UNAVAILABLE",
+                       f"ACE-Step via bridge indisponível: {str(e)[:400]} "
+                       "(instale/inicie o Mirli ou remova song_engine do item)") from e
     character_id = str(item.get("character_id") or "").strip()
 
     parsed = _parse_song_sections(lyrics)
@@ -1096,6 +1131,9 @@ def _resolve_item(raw: dict[str, Any], defaults: dict[str, Any], out_root: Path)
                    "(use edge|piper|kokoro|gemini|google-cloud|bridge).")
     if raw.get("voice_style") and not isinstance(raw.get("voice_style"), str):
         raise _err("INVALID_ITEM", f"Item {item_id}: voice_style deve ser texto.")
+    song_engine = str(raw.get("song_engine") or dm.get("song_engine") or "").strip().lower()
+    if song_engine and (typ != "song" or song_engine != "ace-step"):
+        raise _err("INVALID_ITEM", f"Item {item_id}: song_engine inválido '{song_engine}' (use ace-step em itens song).")
     try:
         exec_mode, exec_source = resolve_mode(raw.get("mode") or dm.get("mode"))
     except ValueError as e:
@@ -1151,6 +1189,8 @@ def _resolve_item(raw: dict[str, Any], defaults: dict[str, Any], out_root: Path)
         "soundfont": raw.get("soundfont", ""),
         "tts_engine": tts_engine,
         "voice_model": raw.get("voice_model", ""),
+        "song_engine": song_engine,
+        "choir": bool(raw.get("choir", dm.get("choir", False))),
         "mode": exec_mode,
         "mode_source": exec_source,
         "duration_s": duration,

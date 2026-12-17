@@ -110,6 +110,13 @@ Formato: `[UPD-XXX]` — Data | Tarefa | Sintoma/Falha | Causa Raiz | Ajuste Apl
 - **Validação:** 7 testes novos (dia do Pacífico/reset, Gemini c/ cache na 2ª chamada sem HTTP, 429 diário tipado, chunking + teto Cloud pré-rede, concatenação Cloud, tags por backend, pin_voice sem fallback) verdes dentro de **105/105**; ruff verde. Nenhuma chamada real ao Google (sem chave nesta máquina — aguarda a chave do Mestre via `.env`).
 - **Regra Preventiva:** Provedor pago/quota nasce desligável e com teto local menor que o do provedor; cache por hash é obrigatório antes de gastar cota; `429` diário nunca vira loop de retry (vai p/ `waiting_quota_reset` ou erro explícito).
 
+## [UPD-017] 2026-12-17 | Épico 7.6 — ACE-Step (bridge), coral SATB, pyworld e no-go DiffSinger-PT
+- **Sintoma/Falha:** Canto dependia do híbrido TTS+sleep de desafinação comum; sem caminho p/ canção completa neural nem coral; DiffSinger citado sem prova de repertório PT.
+- **Causa Raiz:** SVS neural real exige runtime/modelos externos (Mirli ainda não instalado) e datasets de canto por idioma; pyworld no Windows era incógnita.
+- **Ajuste Aplicado:** Item `song` com `"song_engine": "ace-step"` delega ao `neural_audio_bridge.generate` (prompt+letra+seed, trava de licença) e erro `MODEL_UNAVAILABLE` explícito se o bridge estiver fora; `separate_stems` no bridge (`/api/separate` + download dos stems). `audio_engine.synthesize_choir` (SATB: soprano/alto/tenor/bass nos tons do acorde, vibrato, detune sementeado, panning, reverb) via item `"choir": true`. Spike pyworld **GO**: wheel 0.3.5 no Windows/py3.12 e `melody_shift_wav` (dio/stonemask/cheaptrick/D4C) forçando o F0 da fala às notas do blueprint, com normalização −1 dBFS.
+- **Validação:** 6 testes novos (coral audível no harness, deslocamento real de F0 medido por FFT no 1º compasso, ACE via bridge mockado, ACE indisponível = erro tipado, resolução `choir`/`song_engine`, separate com downloads mockados) dentro de **111/111**; ruff verde. Render ACE real aguarda Mirli+pesos (7.3).
+- **Regra Preventiva:** Engine opt-in explícita que falha **não** cai para outro método em silêncio (só fallback com warning onde o contrato prevê); SVS sem dataset no idioma não entra no roteiro como se cantasse PT.
+
 ## [UPD-015] 2026-12-17 | Épico 7.4 — YouTube autônomo/manual + upload + quarentena
 - **Sintoma/Falha:** `youtube_refs` só baixava 1 fonte sem filtros (duração/live), sem queries do Ollama, sem via manual na UI/upload e sem limpeza dos temporários.
 - **Causa Raiz:** Download era CLI/MCP pontual pré-7.4; metadados do yt-dlp não eram sondados antes de baixar.

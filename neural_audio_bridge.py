@@ -227,6 +227,35 @@ def generate(prompt: str, out_wav: str | Path, *, model_key: str = "stable-audio
             "job_id": job_id, "sound_id": str(sounds[0]), "license": lic}
 
 
+def separate_stems(sound_id: str, out_dir: str | Path, *, model_key: str = "htdemucs",
+                   keep: list[str] | None = None, rest: str = "merge",
+                   commercial: bool = False, confirmed: bool = False,
+                   timeout_s: float = 1800.0, poll_interval_s: float = 5.0) -> dict:
+    """Separa stems de um som **da biblioteca do Mirli** (`POST /api/separate`)."""
+    models = list_models()
+    model_id = find_model_id(model_key, models)
+    lic = ensure_license(model_key, commercial=commercial, confirmed=confirmed,
+                         server_commercial=_server_commercial(models, model_id))
+    body: dict = {"model": model_id, "source_sound_id": sound_id}
+    if keep:
+        body["stems"] = {"keep": list(keep), "rest": rest}
+    status, raw, _ = _request("POST", "/api/separate", body, timeout_s=60.0)
+    if status != 202:
+        raise NeuralBridgeUnavailable(f"POST /api/separate falhou ({status}): {_detail(raw)}")
+    job_id = str(json.loads(raw.decode("utf-8", "replace")).get("job_id") or "")
+    job = _poll_job(job_id, timeout_s, poll_interval_s)
+    sounds = ((job.get("result") or {}).get("sounds") or [])
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    written = []
+    for sound in sounds:
+        dest = out / f"stem_{sound}.wav"
+        _download_sound(str(sound), dest, timeout_s)
+        written.append({"sound_id": str(sound), "path": str(dest)})
+    return {"model": model_key, "model_id": model_id, "job_id": job_id,
+            "license": lic, "stems": written}
+
+
 def speak(text: str, out_wav: str | Path, *, model_key: str = "qwen3-tts",
           voice_id: str | None = None, speaker: str | None = None,
           commercial: bool = False, confirmed: bool = False,

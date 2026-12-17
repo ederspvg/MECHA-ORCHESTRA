@@ -629,3 +629,129 @@ def synthesize_sfx(blueprint: dict[str, Any], duration: float, out_wav: str) -> 
 
     stereo = _apply_delay_reverb(stereo, delay_sec=0.18, delay_mix=0.1, reverb_mix=reverb_mix)
     return save_stereo_wav(out_wav, stereo)
+
+
+def synthesize_choir(blueprint: dict[str, Any], duration: float, out_wav: str) -> str:
+    """Coral SATB paramétrico (Épico 7.6.2): 4 naipes cantando os tons do acorde.
+
+    Cada voz = osciladores harmônicos com vibrato, desafinação sementeada por
+    naipe, envelope por compasso e panning próprio; mix + reverb leve do motor.
+    É um placeholder musical honesto (timbre vocal sintético), não um SVS neural.
+    """
+    seed = int(blueprint.get("seed", 42) or 42)
+    rng = np.random.default_rng(seed)
+    bpm = float(np.clip(float(blueprint.get("bpm", 100)), 55.0, 175.0))
+    root_offset = NOTE_BASE.get(str(blueprint.get("root_note", "A")).upper().strip(), 9)
+    scale_intervals = SCALES.get(str(blueprint.get("scale", "minor")).lower(), SCALES["minor"])
+    chords = [int(c) for c in (blueprint.get("chord_progression") or [0, 5, 3, 4])
+              if isinstance(c, (int, float))]
+    if len(chords) < 2:
+        chords = [0, 5, 3, 4]
+
+    def scale_midi(degree: int, octave: int) -> int:
+        idx = degree % len(scale_intervals)
+        return 12 * (octave + 1 + degree // len(scale_intervals)) + root_offset + scale_intervals[idx]
+
+    n_samples = int(duration * SAMPLE_RATE)
+    stereo = np.zeros((n_samples, 2), dtype=np.float64)
+    bar_sec = 60.0 / bpm * 4.0
+    total_bars = max(1, int(np.ceil(duration / bar_sec)))
+    # (grau relativo ao acorde, oitava, pan L, ganho)
+    parts = [
+        ("soprano", 4, 4, 0.35, 0.42),
+        ("alto", 2, 4, 0.65, 0.40),
+        ("tenor", 2, 3, 0.45, 0.42),
+        ("bass", 0, 2, 0.50, 0.48),
+    ]
+    detunes = {name: float(rng.uniform(-6.0, 6.0)) for name, *_ in parts}
+    harmonics = [(1.0, 1.0), (2.0, 0.45), (3.0, 0.22), (4.0, 0.10)]
+
+    for bar in range(total_bars):
+        deg = chords[bar % len(chords)]
+        start = int(bar * bar_sec * SAMPLE_RATE)
+        seg_len = min(int(bar_sec * SAMPLE_RATE), max(0, n_samples - start))
+        if seg_len <= 0:
+            break
+        t = np.arange(seg_len) / SAMPLE_RATE
+        envelope = np.minimum(1.0, np.minimum(t / 0.08, (bar_sec - t) / 0.12)).clip(0.0, 1.0)
+        for name, rel, octave, pan, gain in parts:
+            freq = midi_to_hz(scale_midi(deg + rel, octave))
+            freq *= 2 ** (detunes[name] / 1200.0)
+            vibrato = 1.0 + 0.006 * np.sin(2 * np.pi * 5.5 * t + detunes[name])
+            phase = 2 * np.pi * np.cumsum(freq * vibrato) / SAMPLE_RATE
+            tone = np.zeros(seg_len)
+            for mult, amp in harmonics:
+                tone += amp * np.sin(phase * mult)
+            tone *= envelope * gain
+            stereo[start:start + seg_len, 0] += tone * (1.0 - pan * 0.6)
+            stereo[start:start + seg_len, 1] += tone * (0.4 + pan * 0.6)
+
+    stereo = _apply_delay_reverb(
+        stereo, delay_sec=0.18, delay_mix=0.12,
+        reverb_mix=float(np.clip(float(blueprint.get("reverb_mix", 0.4)), 0.0, 0.7)))
+    return save_stereo_wav(out_wav, stereo)
+
+
+class PyWorldUnavailable(RuntimeError):
+    pass
+
+
+def melody_shift_wav(src_wav: str, out_wav: str, blueprint: dict[str, Any]) -> str:
+    """Canto diurno leve (Épico 7.6.2): força o F0 da fala às notas do blueprint.
+
+    Usa WORLD (dio/stonemask/cheaptrick/D4C): mantém envelope espectral e
+    aperiodicidade da voz sintetizada, substituindo a curva de F0 voiced pela
+    melodia (tons do acorde por batida, oitava da voz soprano). Sem pyworld,
+    levanta PyWorldUnavailable (chamador decide o fallback explícito).
+    """
+    try:
+        import pyworld as pw
+        from scipy.io import wavfile as _wav
+    except Exception as e:  # pragma: no cover - dependência opcional em runtime
+        raise PyWorldUnavailable(f"pyworld indisponível: {e}") from e
+
+    sr, data = _wav.read(str(src_wav))
+    y = data.astype(np.float64)
+    if y.ndim > 1:
+        y = y.mean(axis=1)
+    if np.issubdtype(data.dtype, np.integer):
+        y /= float(np.iinfo(data.dtype).max)
+    if float(np.max(np.abs(y))) <= 0:
+        raise PyWorldUnavailable("WAV de origem silencioso para melody shift")
+
+    f0, t = pw.dio(y, sr)
+    f0 = pw.stonemask(y, f0, t, sr)
+    sp = pw.cheaptrick(y, f0, t, sr)
+    ap = pw.d4c(y, f0, t, sr)
+
+    bpm = float(np.clip(float(blueprint.get("bpm", 100)), 55.0, 175.0))
+    beat_sec = 60.0 / bpm
+    root_offset = NOTE_BASE.get(str(blueprint.get("root_note", "A")).upper().strip(), 9)
+    intervals = SCALES.get(str(blueprint.get("scale", "minor")).lower(), SCALES["minor"])
+    chords = [int(c) for c in (blueprint.get("chord_progression") or [0, 5, 3, 4])
+              if isinstance(c, (int, float))]
+    if len(chords) < 2:
+        chords = [0, 5, 3, 4]
+
+    def scale_midi(degree: int, octave: int = 4) -> int:
+        idx = degree % len(intervals)
+        return 12 * (octave + 1 + degree // len(intervals)) + root_offset + intervals[idx]
+
+    new_f0 = f0.copy()
+    for i, frame_t in enumerate(t):
+        if f0[i] <= 0:
+            continue  # unvoiced (consoantes/ruído) fica como está
+        beat = int(frame_t / beat_sec)
+        bar = beat // 4
+        deg = chords[bar % len(chords)] + (4 if beat % 2 == 0 else 2)
+        new_f0[i] = midi_to_hz(scale_midi(deg, 4))
+
+    synthesized = pw.synthesize(new_f0, sp, ap, sr)
+    peak = float(np.max(np.abs(synthesized))) if synthesized.size else 0.0
+    if peak <= 0:
+        raise PyWorldUnavailable("síntese WORLD resultou em silêncio")
+    ceiling = 10 ** (-1.0 / 20.0)
+    if peak > ceiling:
+        synthesized = synthesized * (ceiling / peak)
+    _wav.write(str(out_wav), sr, (np.clip(synthesized, -1.0, 1.0) * 32767).astype(np.int16))
+    return str(out_wav)
