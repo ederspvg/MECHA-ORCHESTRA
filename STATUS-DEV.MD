@@ -63,6 +63,11 @@ uv run pytest; uv run ruff check
 ```
 
 Notas de máquina:
+- **Mirli: já instalado** em `%LOCALAPPDATA%\Soundbox\soundbox-desktop.exe` (v0.10.0; o instalador
+  silencioso grava como “Soundbox”, não `mirli.exe`). Servidor local na porta 17494, **sem chave**
+  (token só opcional p/ acesso em rede). Validado em 2026-12-17: catálogo com 4 modelos
+  verificados, `stable-audio-3-sfx` baixado via bridge e SFX real gerado/auditado
+  (`output/_smoke_mirli_sfx.wav`). Os demais modelos baixam pelo próprio Mirli quando usados.
 - Confira espaço em disco antes dos downloads pesados (SSO+SF2+Kokoro ≈ 2 GB;
   esta máquina tinha 38 GB livres).
 - Se o `uv` do WinGet instalar mas **não** entrar no PATH (aconteceu nas duas
