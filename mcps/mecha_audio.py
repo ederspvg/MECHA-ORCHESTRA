@@ -309,6 +309,9 @@ def character_voice_config(character_id: str, pitch_offset: str = "+0Hz", rate_o
         "effect": str(effect or char.get("voice_effect", "") or ""),
         "tts_engine": str(char.get("tts_engine", "edge") or "edge"),
         "voice_model": str(char.get("voice_model") or char.get("piper_voice") or char.get("kokoro_voice") or ""),
+        "google_voice_id": str(char.get("google_voice_id", "") or ""),
+        "google_voice_style": str(char.get("google_voice_style", "") or ""),
+        "google_provider": str(char.get("google_provider", "") or ""),
     }
 
 
@@ -730,8 +733,9 @@ def _gen_voice_like(item: dict[str, Any], work_dir: Path, progress: Callable, ca
             text=chunk, output_wav=cw, voice=cfg["voice"],
             pitch_offset=cfg["pitch_offset"], rate_offset=cfg["rate_offset"],
             effect=cfg["effect"] or None,
-            engine=str(item.get("tts_engine") or cfg.get("tts_engine") or "edge"),
-            voice_model=str(item.get("voice_model") or cfg.get("voice_model") or ""),
+            engine=str(item.get("tts_engine") or cfg.get("google_provider") or cfg.get("tts_engine") or "edge"),
+            voice_model=str(item.get("voice_model") or cfg.get("google_voice_id") or cfg.get("voice_model") or ""),
+            style=str(item.get("voice_style") or cfg.get("google_voice_style") or ""),
             pin_voice=True,
         )
         if not res.get("ok"):
@@ -866,8 +870,9 @@ def _gen_song_like(item: dict[str, Any], work_dir: Path, progress: Callable, can
             text=sec_text, output_wav=cw, voice=cfg["voice"],
             pitch_offset=cfg["pitch_offset"], rate_offset=cfg["rate_offset"],
             effect=cfg["effect"] or None,
-            engine=str(item.get("tts_engine") or cfg.get("tts_engine") or "edge"),
-            voice_model=str(item.get("voice_model") or cfg.get("voice_model") or ""),
+            engine=str(item.get("tts_engine") or cfg.get("google_provider") or cfg.get("tts_engine") or "edge"),
+            voice_model=str(item.get("voice_model") or cfg.get("google_voice_id") or cfg.get("voice_model") or ""),
+            style=str(item.get("voice_style") or cfg.get("google_voice_style") or ""),
             pin_voice=True,
         )
         if not res.get("ok"):
@@ -1084,8 +1089,13 @@ def _resolve_item(raw: dict[str, Any], defaults: dict[str, Any], out_root: Path)
     if typ == "music" and render_engine not in ("dsp", "fluidsynth", "hybrid", "orchestra"):
         raise _err("INVALID_ITEM", f"Item {item_id}: render_engine inválido '{render_engine}' (use dsp|fluidsynth|hybrid|orchestra).")
     tts_engine = str(raw.get("tts_engine") or dm.get("tts_engine") or "edge").strip().lower()
-    if typ in ("voice", "song") and tts_engine not in ("edge", "piper", "kokoro"):
-        raise _err("INVALID_ITEM", f"Item {item_id}: tts_engine inválido '{tts_engine}' (use edge|piper|kokoro).")
+    if typ in ("voice", "song") and tts_engine not in (
+            "edge", "piper", "kokoro", "gemini", "google-cloud", "google_gemini_tts", "google_cloud_tts", "bridge"):
+        raise _err("INVALID_ITEM",
+                   f"Item {item_id}: tts_engine inválido '{tts_engine}' "
+                   "(use edge|piper|kokoro|gemini|google-cloud|bridge).")
+    if raw.get("voice_style") and not isinstance(raw.get("voice_style"), str):
+        raise _err("INVALID_ITEM", f"Item {item_id}: voice_style deve ser texto.")
     try:
         exec_mode, exec_source = resolve_mode(raw.get("mode") or dm.get("mode"))
     except ValueError as e:

@@ -431,6 +431,23 @@ def _apply_pitch_shift(wav_path: Path, pitch_hz: int, gender: str = "") -> bool:
     return False
 
 
+_INLINE_TAG_RE = re.compile(r"<([a-zA-Z][a-zA-Z \-]{1,30})>")
+
+
+def normalize_tags_for_engine(text: str, engine: str) -> str:
+    """Tags vocais inline por backend (Épico 7.5): Gemini/Chatterbox leem `<gasp>`;
+    motores locais/Cloud as removeriam como texto — viram silêncio/pausa ou somem."""
+    eng = (engine or "edge").strip().lower()
+    if eng in ("gemini", "bridge"):
+        return text
+
+    def _repl(match: re.Match) -> str:
+        tag = match.group(1).strip().lower()
+        return "... " if "pause" in tag else ""
+
+    return _INLINE_TAG_RE.sub(_repl, text)
+
+
 def generate_neural_speech(
     text: str,
     output_wav: str,
@@ -442,6 +459,7 @@ def generate_neural_speech(
     engine: str = "edge",
     voice_model: str = "",
     pin_voice: bool = False,
+    style: str = "",
 ) -> dict[str, Any]:
     """
     Gera fala neural resolvendo perfil de voz + efeito. `engine` (Épico 6.3):
@@ -484,9 +502,12 @@ def generate_neural_speech(
     import time as _time
 
     engine_norm = (engine or "edge").strip().lower()
-    if engine_norm not in ("edge", "piper", "kokoro"):
+    _engine_aliases = {"google_gemini_tts": "gemini", "google_cloud_tts": "google-cloud"}
+    engine_norm = _engine_aliases.get(engine_norm, engine_norm)
+    if engine_norm not in ("edge", "piper", "kokoro", "gemini", "google-cloud", "bridge"):
         fallback_warning = f"tts_engine '{engine}' inválido; usando edge."
         engine_norm = "edge"
+    text = normalize_tags_for_engine(text, engine_norm)
     if engine_norm == "piper":
         voz_real, aviso = _try_piper_speech(text, out_path, resolved, voice_model)
         if voz_real:
@@ -505,6 +526,54 @@ def generate_neural_speech(
             _apply_pitch_shift(out_path, int(resolved.get("pitch_hz", 0) or 0), gender)
         else:
             fallback_warning = f"Kokoro indisponível ({aviso}); tentando Edge."
+
+    elif engine_norm in ("gemini", "google-cloud"):
+        # Épico 7.5B: provedores Google (REST, quota/cache em google_tts.py).
+        try:
+            from google_tts import synthesize_google
+
+            provider = "gemini" if engine_norm == "gemini" else "google-cloud"
+            synthesize_google(text, out_path, provider=provider,
+                              voice=voice_model or "", style=style)
+            engine_used, actual_voice, produced_direct_wav = provider, voice_model or provider, True
+            _normalize_peak_wav(out_path)
+            _convert_wav_44100(out_path)
+            _apply_pitch_shift(out_path, int(resolved.get("pitch_hz", 0) or 0), gender)
+        except Exception as e:
+            if pin_voice:
+                # Timbre travado: nunca troca a voz em silêncio (nem p/ Edge).
+                return {
+                    "ok": False,
+                    "path": str(out_path),
+                    **resolved,
+                    "engine": None,
+                    "requested_engine": engine_norm,
+                    "actual_voice": None,
+                    "fallback_warning": f"Google indisponível e pin_voice ativo: {e}",
+                }
+            fallback_warning = f"Google indisponível ({str(e)[:250]}); tentando Edge."
+    elif engine_norm == "bridge":
+        # Épico 7.5A: voz via bridge neural (Mirli/audio.cpp); sem servidor, cai p/ Edge.
+        try:
+            import neural_audio_bridge as nb
+
+            result = nb.speak(text, out_path, model_key=voice_model or "qwen3-tts")
+            engine_used, actual_voice, produced_direct_wav = "bridge", result.get("sound_id"), True
+            _normalize_peak_wav(out_path)
+            _convert_wav_44100(out_path)
+            _apply_pitch_shift(out_path, int(resolved.get("pitch_hz", 0) or 0), gender)
+        except Exception as e:
+            if pin_voice:
+                return {
+                    "ok": False,
+                    "path": str(out_path),
+                    **resolved,
+                    "engine": None,
+                    "requested_engine": engine_norm,
+                    "actual_voice": None,
+                    "fallback_warning": f"Bridge indisponível e pin_voice ativo: {e}",
+                }
+            fallback_warning = f"Bridge indisponível ({str(e)[:250]}); tentando Edge."
 
     if engine_used is None:
         for av in attempts:

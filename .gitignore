@@ -42,6 +42,8 @@ REFERENCIAS/*
 
 # Banco local reconstruível a partir de reference_library/schemas_catalog.jsonl
 data/reference_library.sqlite*
+data/quota_usage.sqlite*
+data/tts_cache/
 
 # Modelos e SoundFonts pesados/baixados localmente (nunca commitar)
 models/tts/
