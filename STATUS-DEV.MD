@@ -15,6 +15,12 @@
   **Sprint 6.12 (2026-12-16):** bases do YouTube p/ a Clara baixadas/ingeridas
   (Phantom 117/D minor, Blood Rave 136, Blood Code 117/D# minor; catálogo com 24
   schemas) e trilha-orquestra dela renderizada+auditada 3/3 em `output/clara_theme/`.
+  **Expansão de referências (2026-12-17):** playlists `UUH: Tapera City` (42 faixas)
+  e `UUH: Dimitri Guerra` (21) baixadas do YouTube para
+  `REFERÊNCIAS/musicas/tapera_city/` e `REFERÊNCIAS/musicas/dimitri_guerra/` e
+  ingeridas no RAG (63 novos, 0 falhas; catálogo 24 → **87 schemas**). Os MP3s
+  seguem locais/gitignored; só os schemas abstratos vão ao Git. Relatórios em
+  `output/_refs_*_20261217.json`.
   **Épico 7 (2026-12-17, commits locais a partir de `b6ae88b`, push aguarda o Mestre):**
   seletor de modo diurno/noturno/GPU, fila persistente c/ subprocesso, bridge Mirli/audio.cpp
   c/ trava de licenças, YouTube autônomo/manual+upload, Google TTS c/ quota/cache (chave no
@@ -27,9 +33,10 @@
   `output/clara_theme/**` (3 trilhas da Clara + stems da principal),
   `output/dimitri_voice_human/**`, `output/dimitri_voice_test/**` (forma bestial),
   `output/acceptance_example/**`, `output/audacity_macros/*.ny`.
-  ⚠️ Os MP3s de **referência** (`REFERÊNCIAS/`, 24 faixas comerciais) **não** vão no
-  Git de propósito: ficam locais/gitignored; só os schemas matemáticos abstratos
-  (`reference_library/schemas_catalog.jsonl`, 24 registros) estão versionados.
+  ⚠️ Os MP3s de **referência** (`REFERÊNCIAS/`, 87 faixas: 24 antigas + 42 da
+  Tapera City + 21 do Dimitri Guerra) **não** vão no Git de propósito: ficam
+  locais/gitignored; só os schemas matemáticos abstratos
+  (`reference_library/schemas_catalog.jsonl`, 87 registros) estão versionados.
 - **Pendente do Mestre (teste final — ele não teve tempo em 2026-12-15):** escutar
   (1) as 10 trilhas orquestrais do Dimitri em `output/dimitri_theme/music/`
   (conferir se ainda soam "MIDI anos 80"), (2) a trilha da Clara em
